@@ -1,0 +1,210 @@
+const { app, BrowserWindow, ipcMain, shell, dialog } = require("electron");
+require("electron").app.on("session-created", (s) => { try { s.setSpellCheckerEnabled(false); s.setSpellCheckerLanguages([]); } catch (e) {} });   // no spelling dictionary downloaded from Google when the app opens
+
+// Ctrl + / Ctrl - / Ctrl 0 change the text size (each aGolden page handles it), instead of Electron's own zoom
+app.on("web-contents-created", (_e, wc) => {
+  wc.on("before-input-event", (e, i) => {
+    if (i.type === "keyDown" && (i.control || i.meta) && !i.alt && ["+", "=", "-", "_", "0"].includes(i.key)) {
+      e.preventDefault();
+      wc.executeJavaScript(`window.agTextSize && agTextSize.key(${JSON.stringify(i.key)})`).catch(() => {});
+    }
+  });
+});
+
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { spawn } = require("child_process");
+
+const RELEASES = "https://api.github.com/repos/SirGoldenTaco/agoldennoise-public/releases/latest";
+const EXE_NAME = "aGoldenNoise.exe";
+
+let token = "";
+try {
+  token = JSON.parse(fs.readFileSync(path.join(__dirname, "update-config.json"), "utf8")).token || "";
+} catch {}
+
+let exeAssetUrl = null;
+
+function createWindow() {
+  const win = new BrowserWindow({
+    width: 480,
+    height: 860,
+    minWidth: 340, minHeight: 420,
+    minHeight: 520,
+    backgroundColor: "#14161a",
+    title: "aGoldenNoise",
+    autoHideMenuBar: true,
+    icon: path.join(__dirname, "icon.png"),
+    webPreferences: {
+      preload: path.join(__dirname, "preload.js"),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      backgroundThrottling: false,     // the sound and the sleep timer keep going while the window is minimised
+      autoplayPolicy: "no-user-gesture-required",
+    },
+  });
+
+  // Links open in the default browser, never inside the app.
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (url.startsWith("https://")) shell.openExternal(url);
+    return { action: "deny" };
+  });
+  win.webContents.on("will-navigate", (e, url) => {
+    if (!url.startsWith("file://")) {
+      e.preventDefault();
+      if (url.startsWith("https://")) shell.openExternal(url);
+    }
+  });
+
+  win.loadFile(path.join(__dirname, "web", "index.html"));
+
+  require("./tray").attach(win, { name: "aGoldenNoise", ui: {"row": "plain", "spots": [["#settings", "append"]]} });   // the "Minimize to the system tray" switch
+}
+
+// ---- saving the sound file: you pick where (the USB key...), the page sends the bytes ----
+const save = { fd: null, file: "", pending: [], stop: false };
+function saveClose() { if (save.fd !== null) { try { fs.closeSync(save.fd); } catch {} save.fd = null; } }
+ipcMain.handle("save-begin", async (e, name) => {
+  saveClose(); save.pending = []; save.stop = false;
+  const ext = path.extname(name).slice(1) || "mp3";
+  const r = await dialog.showSaveDialog(BrowserWindow.fromWebContents(e.sender), {
+    title: "Save the sound file (pick your USB key to put it straight on it)",
+    defaultPath: path.join(app.getPath("music"), name),
+    filters: [{ name: ext.toUpperCase() + " audio", extensions: [ext] }],
+  });
+  if (r.canceled || !r.filePath) return { ok: false, error: "cancelled" };
+  try { save.fd = fs.openSync(r.filePath, "w"); save.file = r.filePath; return { ok: true, path: r.filePath }; }
+  catch { return { ok: false, error: "open" }; }
+});
+ipcMain.handle("save-append", (_e, bytes) => { save.pending.push(Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)); return true; });
+// writes the waiting piece that many times in a row, then forgets it
+ipcMain.handle("save-flush", async (e, times) => {
+  const d = Buffer.concat(save.pending); save.pending = [];
+  try {
+    let last = -1;
+    for (let k = 0; k < times; k++) {
+      if (save.stop || save.fd === null) return { ok: false, error: "stopped" };
+      await new Promise((res, rej) => fs.write(save.fd, d, 0, d.length, null, (err) => (err ? rej(err) : res())));
+      const pct = Math.floor(((k + 1) * 100) / times);
+      if (times > 1 && pct !== last) { last = pct; e.sender.send("save-progress", pct); }
+    }
+    return { ok: true };
+  } catch (err) { return { ok: false, error: err && err.code === "ENOSPC" ? "full" : err && err.code === "EFBIG" ? "toobig" : "write" }; }
+});
+ipcMain.handle("save-end", () => { try { if (save.fd !== null) fs.fsyncSync(save.fd); } catch {} saveClose(); return { ok: true }; });
+ipcMain.handle("save-cancel", async () => {
+  save.stop = true; await new Promise((r) => setTimeout(r, 300)); saveClose(); save.pending = [];
+  try { if (save.file) fs.unlinkSync(save.file); } catch {} save.file = ""; return true;
+});
+ipcMain.handle("save-show", () => { if (save.file) shell.showItemInFolder(save.file); return true; });
+
+ipcMain.handle("app-version", () => app.getVersion());
+// The speaker lookup asks Claude from here (a page loaded from a file can't always reach the API). Only that one address.
+ipcMain.handle("http-post", async (_e, url, headers, body) => {
+  if (!/^https:\/\/api\.anthropic\.com\//.test(String(url))) return { ok: false, error: "not-allowed" };
+  try {
+    const r = await fetch(url, { method: "POST", headers: headers || {}, body: String(body || ""), signal: AbortSignal.timeout(180000) });
+    return { ok: true, status: r.status, body: await r.text() };
+  } catch (e) { return { ok: false, error: "network" }; }
+});
+
+const parts = (v) => String(v).replace(/^v/, "").split(".").map((x) => parseInt(x, 10) || 0);
+function newer(a, b) {
+  const x = parts(a), y = parts(b);
+  for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  return false;
+}
+const ghHeaders = (accept) => ({
+  Accept: accept,
+  ...(token ? { Authorization: "Bearer " + token } : {}),
+  "User-Agent": "aGoldenNoise-Windows",
+  "X-GitHub-Api-Version": "2022-11-28",
+});
+
+ipcMain.handle("update-check", async () => {
+  const current = app.getVersion();
+  
+  try {
+    const res = await fetch(RELEASES, { headers: ghHeaders("application/vnd.github+json") });
+    if (!res.ok) return { ok: false, error: "http-" + res.status, current };
+    const rel = await res.json();
+    const latest = String(rel.tag_name || "").replace(/^v/, "");
+    const asset = (rel.assets || []).find((a) => a.name === EXE_NAME);
+    exeAssetUrl = asset ? asset.url : null;
+    return { ok: true, current, latest, available: !!asset && newer(latest, current) };
+  } catch {
+    return { ok: false, error: "network", current };
+  }
+});
+
+ipcMain.handle("update-install", async (e) => {
+  // The portable exe's real location; not set when running unpackaged.
+  const target = process.env.PORTABLE_EXECUTABLE_FILE;
+  if (!target) return { ok: false, error: "not-portable" };
+  if (!exeAssetUrl) return { ok: false, error: "no-asset" };
+  try {
+    // GitHub redirects the asset to its file host, which must be fetched without the token.
+    let res = await fetch(exeAssetUrl, { headers: ghHeaders("application/octet-stream"), redirect: "manual" });
+    if (res.status >= 300 && res.status < 400) {
+      res = await fetch(res.headers.get("location"));
+    }
+    if (!res.ok) return { ok: false, error: "http-" + res.status };
+
+    const total = Number(res.headers.get("content-length")) || 0;
+    const tmp = path.join(os.tmpdir(), "aGoldenNoise-update.exe");
+    const out = fs.createWriteStream(tmp);
+    // A full or locked disk must fail the update (reported like any other), not crash the app.
+    let writeErr = null;
+    out.on("error", (err) => { writeErr = err; });
+    const reader = res.body.getReader();
+    let done = 0, last = -1;
+    for (;;) {
+      if (writeErr) { reader.cancel().catch(() => {}); throw writeErr; }
+      const { done: end, value } = await reader.read();
+      if (end) break;
+      out.write(Buffer.from(value));
+      done += value.length;
+      if (total) {
+        const pct = Math.floor((done * 100) / total);
+        if (pct !== last) { last = pct; e.sender.send("update-progress", pct); }
+      }
+    }
+    await new Promise((r, j) => {
+      if (writeErr) return j(writeErr);
+      out.once("error", j);
+      out.end(() => (writeErr ? j(writeErr) : r()));
+    });
+
+    // Swap the exe once this app has closed, then start the new version.
+    const script = path.join(os.tmpdir(), "aGoldenNoise-update.cmd");
+    fs.writeFileSync(
+      script,
+      [
+        "@echo off",
+        "set tries=0",
+        ":wait",
+        "timeout /t 1 /nobreak >nul",
+        `copy /y "${tmp}" "${target}" >nul 2>&1 && goto run`,
+        "set /a tries+=1",
+        "if %tries% lss 60 goto wait",
+        "exit /b 1",
+        ":run",
+        `start "" "${target}"`,
+        `del "${tmp}"`,
+        'del "%~f0"',
+      ].join("\r\n")
+    );
+    spawn("cmd.exe", ["/c", script], { detached: true, stdio: "ignore", windowsHide: true }).unref();
+    setTimeout(() => app.quit(), 300);
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err && err.syscall ? "write" : "network" };
+  }
+});
+
+if (!require("./single").claim(app, "aGoldenNoise")) return;      // one copy at a time: a second one offers to show or force-close the open one
+app.on("second-instance", () => { const w = BrowserWindow.getAllWindows()[0]; if (w) { if (w.isMinimized()) w.restore(); w.show(); w.focus(); } });
+app.whenReady().then(createWindow);
+app.on("window-all-closed", () => app.quit());

@@ -1,0 +1,1369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>aGoldenNoise</title>
+<style>
+  :root { --ink:#14161a; --panel:#1c1f25; --line:#2c3038; --text:#e8e6df; --dim:#9a9aa0; --gold:#e3b341; --gold2:#f0c95e; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { font-size:16px; }
+  html, body { margin:0; height:100%; background:var(--ink); color:var(--text); font-family:system-ui,"Segoe UI",Roboto,sans-serif; }
+  body { overflow-y:auto; overscroll-behavior-y:contain; user-select:none; -webkit-user-select:none; }
+  /* immersive scrollbar: thin, no track, only visible while you use it */
+  ::-webkit-scrollbar { width:8px; height:8px; } ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:transparent; border-radius:8px; } body:hover::-webkit-scrollbar-thumb { background:#3a3f49; }
+  main { max-width:900px; margin:0 auto; padding:1rem 1.1rem 2rem; min-height:100%; display:flex; flex-direction:column; gap:1rem; }
+  #upd { display:flex; align-items:center; gap:.6rem; font-size:.82rem; color:var(--dim); min-height:2rem; }
+  #upd button { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:.5rem; padding:.35rem .7rem; cursor:pointer; }
+  #upd button.go { background:var(--gold); color:#14161a; border-color:var(--gold); font-weight:600; }
+  #upd button:disabled { opacity:.5; cursor:default; }
+  #pull { height:0; overflow:hidden; text-align:center; color:var(--dim); font-size:.85rem; line-height:3rem; }
+  h1 { font-size:1.15rem; margin:0; font-weight:650; letter-spacing:.01em; } h1 b { color:var(--gold); font-weight:650; }
+  .lead { margin:0; color:var(--dim); font-size:.92rem; line-height:1.45; }
+  button.ghost { font:inherit; font-size:.9rem; color:var(--text); background:var(--well,#191b20); border:1px solid var(--line); border-radius:.6rem; padding:.5rem .8rem; cursor:pointer; white-space:nowrap; }
+  body.on #play { border-color:var(--gold); color:var(--gold); }
+  button.big { font:inherit; font-size:1.05rem; font-weight:650; color:#14161a; background:var(--gold); border:0; border-radius:.7rem; padding:.9rem; cursor:pointer; }
+  button.big:disabled { opacity:.45; cursor:default; }
+  #bar { height:.5rem; border-radius:.5rem; background:#343842; overflow:hidden; } #bar i { display:block; height:100%; width:0; background:var(--gold); transition:width .2s; }
+  #prog { display:flex; flex-direction:column; gap:.5rem; } #prog[hidden] { display:none; } #prog .row { justify-content:space-between; color:var(--text); }
+  #result { color:var(--text); margin:0; overflow-wrap:anywhere; } #result:empty { display:none; } #result.bad { color:#f08a7b; }
+  canvas#wave { width:100%; height:2.4rem; display:block; opacity:.9; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:.9rem; padding:.9rem 1rem; display:flex; flex-direction:column; gap:.7rem; }
+  .card h2 { margin:0; font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); font-weight:600; display:flex; justify-content:space-between; }
+  .card h2 span { text-transform:none; letter-spacing:0; color:var(--text); font-variant-numeric:tabular-nums; }
+  .seg { display:flex; gap:.4rem; flex-wrap:wrap; }
+  .seg button { flex:1 1 auto; min-width:3.6rem; font:inherit; font-size:.92rem; padding:.55rem .5rem; border-radius:.6rem; border:1px solid var(--line); background:var(--well,#191b20); color:var(--text); cursor:pointer; }
+  .seg button.sel { background:var(--gold); border-color:var(--gold); color:#14161a; font-weight:600; }
+  .hint { font-size:.8rem; color:var(--dim); margin:-.2rem 0 0; line-height:1.35; }
+  input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:1.9rem; background:transparent; margin:0; cursor:pointer; touch-action:pan-y; }
+  input[type=range]::-webkit-slider-runnable-track { height:.4rem; border-radius:.4rem; background:linear-gradient(to right,var(--gold) var(--p,50%),#343842 var(--p,50%)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:1.35rem; height:1.35rem; border-radius:50%; background:var(--gold2); border:2px solid #14161a; margin-top:-.48rem; }
+  .row { display:flex; align-items:center; gap:.6rem; font-size:.9rem; color:var(--dim); flex-wrap:wrap; }
+  .row input[type=number] { width:4.6rem; font:inherit; color:var(--text); background:var(--well,#191b20); border:1px solid var(--line); border-radius:.5rem; padding:.45rem .5rem; user-select:text; -webkit-user-select:text; }
+  .row input:focus { outline:1px solid var(--gold); }
+  .sl { display:grid; grid-template-columns:8.5rem 1fr 5.6rem; align-items:center; gap:.6rem; font-size:.88rem; color:var(--dim); }
+  .sl b { font-weight:500; color:var(--text); } .sl span { text-align:right; color:var(--text); font-variant-numeric:tabular-nums; font-size:.84rem; }
+  @media (max-width:560px) { .sl { grid-template-columns:6.5rem 1fr 4.6rem; } }
+  /* locked settings (right-click / long-press): dark red, Randomize and Nudge leave them alone */
+  /* outside what's safe for the speakers in use */
+  .sl > b { grid-column:1; grid-row:1; } .sl > input { grid-column:2; grid-row:1; } .sl > span { grid-column:3; grid-row:1; }
+  .sl > i.mk { grid-column:2; grid-row:1; position:relative; height:1.9rem; pointer-events:none; display:none; --at:calc(.675rem + (100% - 1.35rem) * var(--f,0)); }
+  .sl.safe > i.mk { display:block; }
+  .mk u { position:absolute; top:.75rem; height:.4rem; background:repeating-linear-gradient(135deg,rgba(214,69,58,.75) 0 .22rem,rgba(214,69,58,.2) .22rem .44rem); border-radius:.4rem; }
+  .mk.max u { left:var(--at); right:0; } .mk.min u { left:0; width:var(--at); }
+  .mk em { position:absolute; left:var(--at); top:.3rem; height:1.3rem; width:0; margin-left:-1px; border-left:2px dashed #4bd08a; }
+  .sl.held .mk em { border-left-style:solid; }
+  .seg button:disabled { opacity:.32; cursor:not-allowed; text-decoration:line-through; }
+  #spkLocks .tg { flex:0 1 auto; }
+  .sl.risk b, .sl.risk span { color:#f0a04b; } .sl.risk b::after { content:" ⚠"; font-size:.8em; }
+  .seg.risk button.sel { background:#b0651a; border-color:#b0651a; color:#fff; }
+  #spkWarn { border:1px solid #b0651a; background:rgba(240,160,75,.08); border-radius:.6rem; padding:.6rem .75rem; font-size:.88rem; color:var(--text); display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; } #spkWarn[hidden] { display:none; } #spkWarn span { flex:1 1 14rem; }
+  #codeTxt, .spk input[type=text], .spk input[type=password], .spk input[type=number], .spk select { font:inherit; font-size:.9rem; color:var(--text); background:var(--well,#191b20); border:1px solid var(--line); border-radius:.5rem; padding:.45rem .55rem; min-width:0; user-select:text; -webkit-user-select:text; }
+  #codeTxt { flex:1 1 12rem; font-family:ui-monospace,Consolas,monospace; font-size:.82rem; letter-spacing:.02em; } #codeTxt.bad { border-color:#c0392b; }
+  .spk { display:flex; flex-direction:column; gap:.6rem; }
+  .spk .one { border:1px solid var(--line); border-radius:.7rem; padding:.65rem .75rem; display:flex; flex-direction:column; gap:.45rem; } .spk .one.use { border-color:var(--gold); }
+  .spk .one .hd { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; } .spk .one .hd b { flex:1 1 10rem; color:var(--text); }
+  .spk .facts { font-size:.85rem; color:var(--dim); } .spk .facts b { color:var(--text); font-weight:500; }
+  .spk .recs { margin:0; padding-left:1.1rem; font-size:.86rem; color:var(--text); display:flex; flex-direction:column; gap:.25rem; } .spk .recs small { color:var(--dim); display:block; }
+  .spk .edit { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:.5rem; font-size:.82rem; color:var(--dim); } .spk .edit label { display:flex; flex-direction:column; gap:.2rem; }
+  .spk .src { font-size:.78rem; color:var(--dim); overflow-wrap:anywhere; }
+  .spk label.tg { display:flex; gap:.5rem; align-items:center; font-size:.9rem; color:var(--text); cursor:pointer; } .spk label.tg input { width:1.05rem; height:1.05rem; accent-color:var(--gold); }
+  .sl.lk b, .sl.lk span { color:#c0392b; } .sl.lk b::after { content:" 🔒"; font-size:.75em; }
+  .sl.lk input[type=range]::-webkit-slider-runnable-track { background:linear-gradient(to right,#8b1a1a var(--p,50%),#3a2224 var(--p,50%)); }
+  .sl.lk input[type=range]::-webkit-slider-thumb { background:#a32020; }
+  .seg.lk button { border-color:#5e1616; color:#c0392b; } .seg.lk button.sel { background:#8b1a1a; border-color:#8b1a1a; color:#fff; }
+  #hist { display:flex; flex-direction:column; gap:.35rem; max-height:22rem; overflow:auto; }
+  .hi { display:flex; align-items:center; gap:.5rem; padding:.45rem .55rem; border:1px solid var(--line); border-radius:.6rem; background:var(--well,#191b20); cursor:pointer; font-size:.88rem; }
+  .hi:hover { border-color:#4a4f5a; } .hi.cur { border-color:var(--gold); }
+  .hi .n { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .hi .n small { color:var(--dim); margin-left:.4rem; }
+  .hi button { font:inherit; background:none; border:0; color:var(--dim); cursor:pointer; padding:.15rem .35rem; font-size:1rem; line-height:1; }
+  .hi button.fav.on { color:var(--gold); } .hi button:hover { color:var(--text); }
+  #slSound,#slDensity,#slShape,#slChar { display:flex; flex-direction:column; gap:.15rem; }
+  footer { margin-top:auto; font-size:.75rem; color:#6d6f76; text-align:center; }
+
+/* the tab bar under the top row, Settings last: the same in every aGolden app */
+.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tabs button{flex:1;background:var(--card,#1e2127);color:var(--dim,#9aa1ad);border:1px solid var(--line,#2c3038);border-radius:8px;font:inherit;font-weight:600;padding:10px 6px;cursor:pointer}
+.tabs button.on{background:var(--gold,#e3b341);color:var(--gold-ink,#1b1503);border-color:var(--gold,#e3b341)}
+body.ag-set #tab-set ~ *:not(script):not(style):not(dialog):not([data-agkeep]):not(.agts-toast):not(.agname):not(#agname):not(#upd):not(.ptr):not(#toast):not(.toast){display:none!important}
+#tab-set[hidden]{display:none!important}
+#tab-set #textsize-slot .agts{margin:14px auto 6px}
+/* switches in Settings look the same in every aGolden app (a plain tick box is drawn as the same gold switch) */
+#tab-set input[type=checkbox]{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:999px;background:var(--line,#2c3038);border:0;position:relative;flex:none;cursor:pointer;transition:background .15s;margin:0 8px 0 0;vertical-align:middle;padding:0}
+#tab-set input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--dim,#9aa1ad);transition:transform .15s,background .15s}
+#tab-set input[type=checkbox]:checked{background:rgba(227,179,65,.35)}
+#tab-set input[type=checkbox]:checked::after{transform:translateX(18px);background:var(--gold,#e3b341)}
+#tab-set label:has(> input[type=checkbox]){display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+</style>
+<script>/* AMOLED: on a phone the dark background becomes pure black (those pixels switch off) */if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("amoled")</script><style>html.amoled{--ink:#000;--panel:#0c0d10}html.amoled,html.amoled body{background-color:#000}</style>
+<!-- aGolden UI standard: the same settings rows, section headings, inner-screen Back and Display card in every aGolden app. Same block in every app. -->
+<style id="ag-std">
+.sec{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold,#e3b341);margin:16px 2px 6px}
+.card>.sec:first-child{margin-top:0}
+h2{color:var(--gold,#e3b341)}
+.ag-row{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.ag-row .ag-t{flex:1;min-width:180px;font-size:15px}
+.ag-row .ag-t small{display:block;color:var(--dim,#9aa1ad);font-size:12.5px;margin-top:2px}
+/* on/off rows written as <label class="toggle"><input type=checkbox> text <span class="dim">detail</span></label> look like the rows above: text on the left, switch on the right */
+label.toggle{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;column-gap:12px!important;gap:0 12px!important;margin:0!important;padding:10px 0!important;border-bottom:1px solid var(--line,#2c3038);font-size:15px;color:var(--text,#eceef2);cursor:pointer}
+label.toggle:last-child{border-bottom:0}
+label.toggle>input[type=checkbox]{grid-column:2!important;grid-row:1/span 4!important;-webkit-appearance:none!important;appearance:none!important;width:46px!important;height:26px!important;border-radius:999px;background:#2c3038;position:relative;margin:0!important;cursor:pointer;transition:background .15s;flex:0 0 auto;accent-color:auto}
+label.toggle>input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#9aa1ad;transition:transform .15s,background .15s}
+label.toggle>input[type=checkbox]:checked{background:rgba(227,179,65,.35)}
+label.toggle>input[type=checkbox]:checked::after{transform:translateX(20px)!important;background:var(--gold,#e3b341)}
+label.toggle>input[type=checkbox]:disabled{opacity:.45;cursor:default}
+label.toggle>.dim,label.toggle>small{grid-column:1;display:block;font-size:12.5px;color:var(--dim,#9aa1ad);margin-top:2px}
+/* an inner screen: "← Back" on the left, its name beside it */
+.subhead{display:flex;align-items:center;gap:10px;margin:0 0 12px;min-width:0}
+.subhead>b,.subhead>.t{flex:1;min-width:0;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* the Display card in Settings */
+#textsize-slot .agts{margin:0!important;padding:6px 10px}
+#textsize-slot .agts>span:first-child{display:none}
+#textsize-slot .agts{background:transparent!important;border-color:var(--line,#2c3038)!important}
+#textsize-slot .agts .v{color:var(--text,var(--fg,#eceef2))!important}
+/* Themes: Settings → Display → Theme (Dark, Light, AMOLED). The same variables in every aGolden app. */
+html[data-agtheme=light]:not(.ag-own){color-scheme:light;--bg:#f3f4f6;--card:#ffffff;--card2:#eceef2;--line:#d3d8df;--text:#1b1f25;--fg:#1b1f25;--dim:#5b6370;--muted:#5b6370;--gold:#8c6400;--gold2:#a87a0e;--gold-ink:#ffffff;--ink:#ffffff;--bad:#c22b2b;--good:#1a7f37;--ok:#1a7f37;--warn:#8a5a00;--surface:#ffffff;--panel:#ffffff;--panel2:#eceef2;--well:#f7f8fa}
+html[data-agtheme=dark]:not(.ag-own),html[data-agtheme=amoled]:not(.ag-own){color-scheme:dark}
+html[data-agtheme=amoled]:not(.ag-own){--bg:#000;--card:#0c0d10;--card2:#15171b;--line:#24282f;--surface:#0c0d10;--panel:#0c0d10;--panel2:#15171b;--well:#000}
+html[data-agtheme],html[data-agtheme] body{background-color:var(--bg)}
+html[data-agtheme=light] body{color:var(--text,var(--fg))}
+html[data-agtheme=light]:not(.ag-own) input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),html[data-agtheme=light]:not(.ag-own) select,html[data-agtheme=light]:not(.ag-own) textarea{background-color:#fff!important;color:#1b1f25!important;border-color:#c9ced6!important}
+html[data-agtheme=light] label.toggle>input[type=checkbox]{background:#c9ced6}
+html[data-agtheme=light] label.toggle>input[type=checkbox]::after{background:#fff;box-shadow:0 1px 2px #0003}
+html[data-agtheme=light] label.toggle>input[type=checkbox]:checked{background:rgba(140,100,0,.35)}
+html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
+.agth{display:inline-flex;border:1px solid var(--line,#2c3038);border-radius:8px;overflow:hidden;flex:0 0 auto}
+.agth>button{background:transparent!important;color:var(--text,var(--fg,#eceef2))!important;border:0!important;border-radius:0!important;margin:0!important;padding:7px 13px!important;font:inherit;font-size:14px!important;font-weight:600;cursor:pointer;min-width:0;width:auto!important;box-shadow:none!important}
+.agth>button+button{border-left:1px solid var(--line,#2c3038)!important}
+.agth>button.on{background:var(--gold,var(--accent,#e3b341))!important;color:var(--gold-ink,var(--ink,var(--on-accent,#1b1503)))!important}
+</style>
+<script id="ag-std-js">
+/* Back, the same in every aGolden app (the phone's Back button, the Esc key): close the inner screen that's open,
+ * otherwise go to the first tab, otherwise leave the app (the phone does that when this answers false). */
+(function () {
+  function seen(e) { return !!(e && e.offsetParent !== null && !e.disabled); }
+  function backBtn() { var b = document.querySelectorAll("[data-back]"); for (var i = b.length - 1; i >= 0; i--) if (seen(b[i])) return b[i]; return null; }
+  window.agBack = function () {
+    var own = [window.__agBack, window.__agcBack, window.__agmBack];
+    for (var i = 0; i < own.length; i++) if (typeof own[i] === "function") { try { if (own[i]()) return true; } catch (e) {} }
+    var b = backBtn(); if (b) { b.click(); return true; }
+    var tabs = [].filter.call(document.querySelectorAll("#tabs>button, #agTabs>button, .tabs>button, nav.tabs>button, #tabs>[data-tab]"), seen);
+    if (tabs.length > 1) {
+      var on = tabs.filter(function (t) { return t.classList.contains("on") || t.classList.contains("active") || t.getAttribute("aria-selected") === "true"; })[0];
+      if (on && on !== tabs[0]) { tabs[0].click(); return true; }
+    }
+    return false;
+  };
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable) && t.value) return;
+    var b = backBtn(); if (b) { e.preventDefault(); b.click(); }
+  });
+})();
+/* Theme: Dark, Light or AMOLED (pure black, for phone screens). Phones start on AMOLED, PCs on Dark. */
+(function () {
+  var KEY = "agolden-theme", NAMES = { dark: "Dark", light: "Light", amoled: "AMOLED" };
+  var phone = /Android/i.test(navigator.userAgent);
+  function get() { var t = ""; try { t = localStorage.getItem(KEY) || ""; } catch (e) {} return NAMES[t] ? t : (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); }
+  function apply(t) {
+    var h = document.documentElement;
+    h.setAttribute("data-agtheme", t);
+    h.classList.toggle("amoled", t === "amoled");
+    if (h.classList.contains("ag-own")) h.setAttribute("data-theme", t === "light" ? "light" : "dark");
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t === "light" ? "#f3f4f6" : t === "amoled" ? "#000000" : "#14161a");
+    var b = document.querySelectorAll(".agth>button"); for (var i = 0; i < b.length; i++) b[i].classList.toggle("on", b[i].getAttribute("data-t") === t);
+    bars(t);
+  }
+  /* on Android the phone's status and navigation bars take the page's background, with dark or light icons to match */
+  function bars(t) {
+    if (!window.agAndroid || !agAndroid.theme) return;
+    var go = function () { try { agAndroid.theme(t + "|" + getComputedStyle(document.body).backgroundColor); } catch (e) {} };
+    if (document.body) setTimeout(go, 0); else document.addEventListener("DOMContentLoaded", go);
+  }
+  window.agTheme = { get: get, set: function (t) { if (!NAMES[t]) return; try { localStorage.setItem(KEY, t); } catch (e) {} apply(t); } };
+  apply(get());
+  function picker() {
+    var g = document.createElement("div"); g.className = "agth"; g.setAttribute("role", "group"); g.setAttribute("aria-label", "Theme");
+    ["dark", "light", "amoled"].forEach(function (t) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = NAMES[t]; b.setAttribute("data-t", t);
+      if (t === get()) b.className = "on";
+      b.onclick = function () { agTheme.set(t); }; g.appendChild(b);
+    });
+    return g;
+  }
+  /* the Theme row goes right under the Text size row of the Settings page (built now or later by the app) */
+  function mount() {
+    if (document.getElementById("ag-theme")) return;
+    var own = document.getElementById("theme-slot");
+    if (own) { var w = picker(); w.id = "ag-theme"; own.appendChild(w); return; }
+    var slot = document.getElementById("textsize-slot"); if (!slot || !slot.parentNode) return;
+    var row = slot.parentNode; if (!row.classList.contains("ag-row") && !row.classList.contains("setrow")) return;
+    var r = document.createElement(row.tagName); r.className = row.className; r.id = "ag-theme";
+    if (row.classList.contains("ag-row")) { var t = document.createElement("div"); t.className = "ag-t"; t.innerHTML = "Theme<small>AMOLED is pure black: on a phone screen those pixels switch off.</small>"; r.appendChild(t); }
+    else { var s = document.createElement("span"); s.textContent = /^fr/i.test(document.documentElement.lang || "") ? "Thème" : "Theme"; r.appendChild(s); }
+    r.appendChild(picker()); row.parentNode.insertBefore(r, row.nextSibling);
+  }
+  function watch() { mount(); try { new MutationObserver(mount).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
+})();
+</script>
+</head>
+<body>
+<div id="pull"></div>
+<main>
+  <div id="upd" hidden><button id="updBtn">Check for updates</button><span id="updMsg"></span></div>
+  <h1>a<b>Golden</b>Noise</h1>
+<div class="tabs" id="agTabs"><button type="button" data-t="main" class="on">Make</button><button type="button" data-t="set">Settings</button></div>
+<section id="tab-set" hidden>
+  <div class="card" id="settings">
+    <h2>Speakers</h2>
+    <div class="spk">
+      <label class="toggle"><input type="checkbox" id="spkKeep"> Keep Randomize and Nudge inside what's safe for the speakers in use</label>
+      <div id="spkLockBox">
+        <p class="hint" style="margin:0">While speakers are in use, these can't be moved past the safe line (unsafe buttons are greyed out). Untick one to move it freely; the line stays as a guide.</p>
+        <div class="row" id="spkLocks"></div>
+        <div class="row"><button id="spkLockAll" class="ghost">Lock all</button><button id="spkLockNone" class="ghost">Unlock all</button></div>
+      </div>
+      <div class="row"><input type="password" id="spkKey" placeholder="Claude API key (sk-ant-…)" autocomplete="off" style="flex:1 1 12rem"><select id="spkModel"><option value="claude-haiku-5-5">Haiku 5.5 (cheapest)</option><option value="claude-sonnet-5-5">Sonnet 5.5 (more careful)</option><option value="claude-opus-5-5">Opus 5.5</option></select></div>
+      <p class="hint" style="margin:0">The key is one from your own Claude Console account (console.anthropic.com). It stays on this device and is only sent to Anthropic. A lookup costs a few cents.</p>
+    </div>
+  </div>
+  <div class="card"><div class="sec">Display</div><div class="ag-row"><div class="ag-t">Text size<small>Click the percentage to go back to 100%. On a PC, Ctrl + mouse wheel also changes it.</small></div><div id="textsize-slot"></div></div></div>
+</section>
+<script>/* the tab bar: the app itself, and its Settings (the same place in every aGolden app) */(function(){var b=document.getElementById("agTabs").children,s=document.getElementById("tab-set");function go(t){var on=t==="set";s.hidden=!on;document.body.classList.toggle("ag-set",on);for(var i=0;i<b.length;i++)b[i].classList.toggle("on",b[i].getAttribute("data-t")===t);if(on)window.scrollTo(0,0);}for(var i=0;i<b.length;i++)(function(x){x.onclick=function(){go(x.getAttribute("data-t"));};})(b[i]);window.agTab=go;})();</script>
+
+  <p class="lead">Makes one long noise file that loops with no gap or click. Put it on a USB key and let your speakers play it on repeat.</p>
+
+  <div class="card">
+    <h2>Sound <span id="nameTxt"></span></h2>
+    <div class="seg" id="colors"></div>
+    <p class="hint" id="colorHint"></p>
+    <div id="slSound"></div>
+    <h2>Texture</h2>
+    <div class="seg" id="grains"><button data-g="smooth">Smooth</button><button data-g="flat">Flat</button><button data-g="velvet">Velvet</button><button data-g="crackle">Crackle</button></div>
+    <p class="hint" id="grainHint"></p>
+    <div id="slDensity"></div>
+    <div class="row"><button id="rand" class="ghost" title="A whole new sound (locked settings stay as they are)">🎲 Randomize</button><button id="nudge" class="ghost" title="Small changes to the current sound (locked settings stay as they are)">〰 Nudge</button><button id="reset" class="ghost">Reset</button><span style="flex:1"></span><button id="play" class="ghost"></button></div>
+    <div class="row"><span>Preview volume</span><input type="range" id="vol" min="0" max="100" step="1" aria-label="Preview volume"></div>
+    <div class="row"><input id="codeTxt" type="text" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-label="Sound code" title="This code is the whole sound. Paste one here to get its settings back."><button id="codeCopy" class="ghost">Copy code</button><button id="codeLoad" class="ghost" hidden>Load it</button></div>
+    <p class="hint">That code is this exact sound. Copy it to keep or share it, and paste one here to get its settings back. A custom sound's file is named after it, so the code is also in the file name.</p>
+    <canvas id="wave"></canvas>
+    <p class="hint">Right-click a setting (long-press on the phone) to lock it: it turns dark red and Randomize, Nudge and Reset leave it alone.</p>
+  </div>
+
+  <div class="card">
+    <h2>History <span id="histTxt"></span></h2>
+    <div class="seg" id="histTabs"><button data-v="all">All</button><button data-v="fav">★ Favorites</button></div>
+    <div id="hist"></div>
+    <div class="row"><span class="hint" style="flex:1">Every sound you settle on is kept here. ★ keeps it for good; the rest keeps the newest 50.</span><button id="histClear" class="ghost">Clear non-favorites</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Shape</h2>
+    <div id="slShape"></div>
+    <h2>Filter steepness</h2>
+    <div class="seg" id="steeps"><button data-s="0">Gentle</button><button data-s="1">Steep</button><button data-s="2">Very steep</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Character</h2>
+    <div id="slChar"></div>
+    <p class="hint">Everything here stays the same the whole way through: no rising, falling or wobbling.</p>
+  </div>
+
+  <div class="card">
+    <h2>Length <span id="lenTxt"></span></h2>
+    <div class="seg" id="lens">
+      <button data-h="1">1 h</button><button data-h="8">8 h</button><button data-h="10">10 h</button><button data-h="12">12 h</button><button data-h="24">24 h</button>
+    </div>
+    <div class="row"><label for="custom">Other:</label><input type="number" id="custom" min="0.1" max="48" step="0.5" inputmode="decimal" placeholder="hours"><span>hours</span></div>
+    <h2>File type</h2>
+    <div class="seg" id="fmts">
+      <button data-f="mp3-128">MP3</button><button data-f="mp3-192">MP3 high quality</button><button data-f="wav">WAV</button>
+    </div>
+    <p class="hint" id="fmtHint"></p>
+  </div>
+
+  <div class="card" id="makeCard">
+    <button id="make" class="big">Create the file</button>
+    <div id="prog" hidden><div id="bar"><i></i></div><div class="row"><span id="progTxt"></span><button id="cancel" class="ghost">Cancel</button></div></div>
+    <p class="hint" id="result"></p>
+    <button id="show" class="ghost" hidden>Show it in its folder</button>
+  </div>
+
+  <div class="card" id="spkCard">
+    <h2>My speakers</h2>
+    <div class="spk">
+      <p class="hint" style="margin:0">Add the speakers the file will play on. Their specs are looked up on the web by Claude, and the app works out what the settings should stay within so hours of noise don't wear them out.</p>
+      <div id="spkList"></div>
+      <div id="spkWarn" hidden><span id="spkWarnTxt"></span><button id="spkFix" class="ghost">Make it safe</button></div>
+      <div class="row"><input type="text" id="spkName" placeholder="Brand and model, e.g. MEVOSTO DS19" style="flex:1 1 12rem"><button id="spkAdd" class="ghost">Look up specs</button><button id="spkManual" class="ghost" title="Add them and type the specs yourself">Add by hand</button></div>
+      <p class="hint" id="spkMsg" style="margin:0"></p>
+    </div>
+  </div>
+
+  <footer id="foot"></footer>
+</main>
+
+<script src="lamejs.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const AN = window.AndroidNative || null, WN = window.native || null;
+  // ---------- settings ----------
+  let S = { vol: 50, hours: 12, fmt: "mp3-128" };
+  try { Object.assign(S, JSON.parse(localStorage.getItem("agn.s") || "{}")); } catch {}
+  const save = () => { try { localStorage.setItem("agn.s", JSON.stringify(S)); } catch {} };
+  const gainOf = () => (S.vol / 100) * (S.vol / 100);
+  let playing = false, making = false;
+
+  // ---------- the noise itself ----------
+  // Every setting shapes the sound the same way all the way through: nothing rises, falls or wobbles over time.
+  // The same code makes what you hear in the app and what goes in the file, so the file sounds like the preview.
+  const DEF = { tilt: -6, grain: "smooth", density: 2000, low: 20, high: 20000, steep: 1, bass: 0, mid: 0, midF: 1000, midQ: 1, treble: 0,
+                width: 100, space: 0, warmth: 0, bits: 16, hold: 1, level: 89 };
+  const COLORS = [["Deep", -9], ["Brown", -6], ["Pink", -3], ["Grey", "grey"], ["White", 0], ["Blue", 3], ["Violet", 6]];
+  const GREY = { tilt: -3, bass: 6, mid: -4, midF: 3000, midQ: 0.8, treble: 3 };       // pink, then evened out the way ears hear it
+  const SEED = (() => { let s = 0x9e3779b9 ^ Date.now(); return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }; });
+  // one-pole / biquad filter coefficients (bilinear, pre-warped)
+  const warp = (f, sr) => 2 * sr * Math.tan(Math.PI * Math.min(f, sr * 0.45) / sr);
+  function shelf1(fc, gDb, sr) {            // first-order shelf: gain gDb above fc, 0 dB below
+    const G = Math.pow(10, gDb / 20), wp = warp(fc * Math.sqrt(G), sr), wz = warp(fc / Math.sqrt(G), sr), K = 2 * sr;
+    const a0 = K / wp + 1; return [(K / wz + 1) / a0, (1 - K / wz) / a0, 0, (1 - K / wp) / a0, 0];
+  }
+  function rbj(type, f, sr, q, gDb) {
+    const A = Math.pow(10, (gDb || 0) / 40), w = 2 * Math.PI * Math.min(f, sr * 0.45) / sr, cs = Math.cos(w), sn = Math.sin(w), al = sn / (2 * q);
+    let b0, b1, b2, a0, a1, a2;
+    if (type === "lp") { b0 = (1 - cs) / 2; b1 = 1 - cs; b2 = b0; a0 = 1 + al; a1 = -2 * cs; a2 = 1 - al; }
+    else if (type === "hp") { b0 = (1 + cs) / 2; b1 = -(1 + cs); b2 = b0; a0 = 1 + al; a1 = -2 * cs; a2 = 1 - al; }
+    else if (type === "peak") { b0 = 1 + al * A; b1 = -2 * cs; b2 = 1 - al * A; a0 = 1 + al / A; a1 = -2 * cs; a2 = 1 - al / A; }
+    else { const sq = 2 * Math.sqrt(A) * (sn / (2 * 0.7071)), lo = type === "lowshelf";
+      if (lo) { b0 = A * ((A + 1) - (A - 1) * cs + sq); b1 = 2 * A * ((A - 1) - (A + 1) * cs); b2 = A * ((A + 1) - (A - 1) * cs - sq); a0 = (A + 1) + (A - 1) * cs + sq; a1 = -2 * ((A - 1) + (A + 1) * cs); a2 = (A + 1) + (A - 1) * cs - sq; }
+      else { b0 = A * ((A + 1) + (A - 1) * cs + sq); b1 = -2 * A * ((A - 1) + (A + 1) * cs); b2 = A * ((A + 1) + (A - 1) * cs - sq); a0 = (A + 1) - (A - 1) * cs + sq; a1 = 2 * ((A - 1) - (A + 1) * cs); a2 = (A + 1) - (A - 1) * cs - sq; } }
+    return [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0];
+  }
+  function chain(P, sr) {                   // every filter the settings ask for, in order
+    const F = [];
+    if (P.tilt) for (let f = 20; f < 20000; f *= 2) F.push(shelf1(f * Math.SQRT2, P.tilt, sr));     // the colour: P.tilt dB per octave
+    for (let k = 0; k < P.steep + 1; k++) {
+      if (P.low > 15) F.push(rbj("hp", P.low, sr, 0.7071));
+      if (P.high < 19500) F.push(rbj("lp", P.high, sr, 0.7071));
+    }
+    if (P.bass) F.push(rbj("lowshelf", 120, sr, 0.7071, P.bass));
+    if (P.mid) F.push(rbj("peak", P.midF, sr, P.midQ, P.mid));
+    if (P.treble) F.push(rbj("highshelf", 6000, sr, 0.7071, P.treble));
+    return F;
+  }
+  function source(P, sr, rnd) {             // raw noise, one sample per call
+    if (P.grain === "flat") return () => rnd() * 2 - 1;
+    if (P.grain === "velvet" || P.grain === "crackle") {
+      const p = Math.min(1, P.density / sr), crk = P.grain === "crackle", k = 1 / Math.sqrt(Math.max(p, 1e-4));
+      return () => { if (rnd() >= p) return 0; const s = rnd() < 0.5 ? -1 : 1; return s * k * (crk ? Math.pow(rnd(), 3) * 2.5 : 0.5); };
+    }
+    let spare = null;                         // smooth: bell-shaped (Gaussian), the most natural hiss
+    return () => { if (spare !== null) { const v = spare; spare = null; return v; }
+      let u = rnd(); if (u < 1e-12) u = 1e-12; const r = Math.sqrt(-2 * Math.log(u)) * 0.35, a = 2 * Math.PI * rnd(); spare = r * Math.sin(a); return r * Math.cos(a); };
+  }
+  // A stretch of noise, n samples per ear, that can play round and round: its end is blended into its start (no click).
+  async function render(P, n, sr, tick) {
+    const over = Math.min(sr, n >> 1), N = n + over, warm = sr, rnd = SEED(), F = chain(P, sr);
+    const ch = [new Float32Array(N), new Float32Array(N)];
+    const T = (f) => (tick ? tick(f) : null);
+    for (let c = 0; c < 2; c++) {                          // two independent noises, shaped the same way
+      const next = source(P, sr, rnd), st = F.map(() => new Float64Array(4)), g = ch[c];
+      for (let i = -warm; i < N; i++) {
+        let x = next();
+        for (let f = 0; f < F.length; f++) { const q = F[f], s = st[f], y = q[0] * x + q[1] * s[0] + q[2] * s[1] - q[3] * s[2] - q[4] * s[3]; s[1] = s[0]; s[0] = x; s[3] = s[2]; s[2] = y; x = y; }
+        if (i >= 0) g[i] = x;
+        if ((i & 0x3ffff) === 0) await T(0.6 * (c + Math.max(0, i) / N) / 2);
+      }
+    }
+    const [L, R] = ch;
+    // stereo width: 0 = the same noise in both ears, 100 = completely separate
+    const w = P.width / 100, cR = Math.cos(w * Math.PI / 2), sR = Math.sin(w * Math.PI / 2);
+    if (w < 1) for (let i = 0; i < N; i++) R[i] = cR * L[i] + sR * R[i];
+    // space: a small room around the sound (fixed echoes, no movement)
+    if (P.space > 0) {
+      const mix = P.space / 100, size = 0.6 + 0.4 * mix;
+      for (const [g, off] of [[L, 0], [R, 23]]) {
+        const combs = [1116, 1188, 1277, 1356].map((d) => ({ b: new Float32Array(Math.round((d + off) * size * sr / 44100)), i: 0 }));
+        const aps = [556, 441].map((d) => ({ b: new Float32Array(Math.round((d + off) * sr / 44100)), i: 0 }));
+        for (let i = 0; i < N; i++) {
+          const x = g[i]; let y = 0;
+          for (const cm of combs) { const o = cm.b[cm.i]; cm.b[cm.i] = x + o * (0.70 + 0.12 * mix); cm.i = (cm.i + 1) % cm.b.length; y += o; }
+          y *= 0.25;
+          for (const ap of aps) { const o = ap.b[ap.i]; ap.b[ap.i] = y + o * 0.5; ap.i = (ap.i + 1) % ap.b.length; y = o - y * 0.5; }
+          g[i] = x * (1 - 0.6 * mix) + y * mix;
+          if ((i & 0x3ffff) === 0) await T(0.6 + 0.15 * i / N);
+        }
+      }
+    }
+    // even the loudness out before the parts that depend on it
+    let rms = 0; for (let i = 0; i < N; i += 7) rms += L[i] * L[i] + R[i] * R[i]; rms = Math.sqrt(rms / (2 * N / 7)) || 1;
+    const pre = 0.25 / rms;
+    const drive = 1 + 9 * (P.warmth / 100), dn = Math.tanh(drive * 0.9);
+    const lv = Math.pow(2, P.bits - 1), hold = Math.max(1, P.hold | 0);
+    for (const g of [L, R]) {
+      let held = 0;
+      for (let i = 0; i < N; i++) {
+        let x = g[i] * pre;
+        if (P.warmth > 0) x = Math.tanh(drive * x) / dn * 0.9;                  // warmth: soft rounding of the peaks
+        if (hold > 1) { if (i % hold === 0) held = x; x = held; }               // lo-fi: fewer samples per second
+        if (P.bits < 16) x = Math.round(x * lv) / lv;                             // lo-fi: fewer steps per sample
+        g[i] = x;
+      }
+    }
+    await T(0.8);
+    const out = [new Float32Array(n), new Float32Array(n)]; let peak = 0;
+    for (let c = 0; c < 2; c++) {
+      const g = ch[c], o = out[c]; o.set(g.subarray(0, n));
+      for (let i = 0; i < over; i++) { const a = i / over * Math.PI / 2; o[i] = g[i] * Math.sin(a) + g[n + i] * Math.cos(a); }
+      for (let i = 0; i < n; i++) { const v = Math.abs(o[i]); if (v > peak) peak = v; }
+    }
+    const k = peak > 0 ? (P.level / 100) / peak : 1;      // as loud as asked, never distorted
+    for (const o of out) for (let i = 0; i < n; i++) o[i] *= k;
+    return out;
+  }
+  const params = () => Object.assign({}, DEF, S.p || {});
+
+  // ---------- preview (what you hear in the app) ----------
+  // 12 seconds are made with every setting, then played round and round by the audio system itself (never stutters).
+  // Changing a setting makes a new 12 seconds and fades over to it.
+  const web = {
+    ctx: null, src: null, srcGain: null, gain: null, an: null, job: 0, timer: 0,
+    init() {
+      if (this.ctx) return;
+      const ctx = this.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "playback" });
+      this.gain = ctx.createGain(); this.gain.gain.value = 0;
+      this.an = ctx.createAnalyser(); this.an.fftSize = 2048;
+      this.gain.connect(ctx.destination); this.gain.connect(this.an);
+    },
+    async rebuild() {
+      const ctx = this.ctx, my = ++this.job, sr = ctx.sampleRate;
+      const pcm = await render(params(), sr * 12, sr, () => pause());
+      if (my !== this.job || !playing) return;
+      const buf = ctx.createBuffer(2, pcm[0].length, sr); buf.copyToChannel(pcm[0], 0); buf.copyToChannel(pcm[1], 1);
+      const n = ctx.currentTime;
+      if (this.src) { const old = this.src, og = this.srcGain; og.gain.setTargetAtTime(0, n, 0.08); setTimeout(() => { try { old.stop(); old.disconnect(); og.disconnect(); } catch {} }, 700); }
+      const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true;
+      const g = ctx.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(1, n, 0.08);
+      s.connect(g).connect(this.gain); s.start(0, Math.random() * 6);
+      this.src = s; this.srcGain = g;
+    },
+    level(v, t) { if (this.gain) { const g = this.gain.gain, n = this.ctx.currentTime; g.cancelScheduledValues(n); g.setTargetAtTime(v, n, t); } },
+    async play() { this.init(); await this.ctx.resume(); this.level(gainOf(), 0.12); await this.rebuild(); },
+    set(soundChanged) {
+      if (!this.ctx) return;
+      this.level(playing ? gainOf() : 0, 0.12);
+      if (playing && soundChanged) { clearTimeout(this.timer); this.timer = setTimeout(() => this.rebuild(), 220); }
+    },
+    stop() { this.job++; this.level(0, 0.12); clearTimeout(this.sus); this.sus = setTimeout(() => { if (!playing && this.ctx) this.ctx.suspend(); }, 900); },
+  };
+  window.__agn = web;
+  const engine = { play: () => web.play(), stop: () => web.stop(), set: (c) => web.set(c) };
+
+  // ---------- making the file ----------
+  const SR = 44100, FR = 1152;                           // an MP3 is made of little pieces of 1152 samples
+  const fmt = () => (S.fmt === "wav" ? { ext: "wav", kbps: 1411.2, mime: "audio/wav" } : { ext: "mp3", kbps: +S.fmt.split("-")[1], mime: "audio/mpeg" });
+  const sizeOf = () => S.hours * 3600 * fmt().kbps * 1000 / 8;
+  const nice = (b) => b >= 1e9 ? (b / 1e9).toFixed(2) + " GB" : Math.max(1, Math.round(b / 1e6)) + " MB";
+  const hoursTxt = (h) => (h >= 1 || h === 0 ? +h.toFixed(2) + " h" : Math.round(h * 60) + " min");
+  const pause = () => new Promise((r) => setTimeout(r, 0));
+  let stopAsked = false;
+  class Stop extends Error {}
+
+  // the two ways of handing the bytes to the app: Windows and Android
+  const cbs = {}; let cbN = 0;
+  window.__nativeCb = (id, ok, text) => { const f = cbs[id]; delete cbs[id]; if (f) f(ok, text); };
+  const acall = (name, ...args) => new Promise((res) => { const id = "c" + (++cbN); cbs[id] = (_ok, t) => { try { res(JSON.parse(t)); } catch { res({ ok: false, error: "network" }); } }; AN[name](...args, id); });
+  function b64(u8) { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+  const out = WN ? {
+    begin: (name) => WN.saveBegin(name),
+    async append(u8) { for (let i = 0; i < u8.length; i += 4 << 20) await WN.saveAppend(u8.subarray(i, i + (4 << 20))); },
+    flush: (times) => WN.saveFlush(times), end: () => WN.saveEnd(), cancel: () => WN.saveCancel(),
+  } : AN && AN.saveBegin ? {
+    begin: (name, mime) => acall("saveBegin", name, mime),
+    async append(u8) { for (let i = 0; i < u8.length; i += 3 << 18) { AN.saveAppend(b64(u8.subarray(i, i + (3 << 18)))); await pause(); } },
+    flush: (times) => acall("saveFlush", times), end: () => acall("saveEnd"), cancel: () => AN.saveCancel(),
+  } : (() => {                                            // a plain browser (testing): builds the file in memory
+    let parts = [], pend = [], name = "";
+    return { begin: async (n) => { name = n; parts = []; pend = []; return { ok: true, path: n }; }, append: async (u8) => { pend.push(u8.slice()); },
+      flush: async (t) => { for (let k = 0; k < t; k++) parts.push(...pend); pend = []; return { ok: true }; },
+      end: async () => { window.__file = new Blob(parts); const a = document.createElement("a"); a.href = URL.createObjectURL(window.__file); a.download = name; a.click(); return { ok: true }; }, cancel: async () => {} };
+  })();
+  let progBase = 0, progSpan = 1;
+  const progress = (f, txt) => { $("bar").firstElementChild.style.width = Math.min(100, f * 100).toFixed(1) + "%"; if (txt) $("progTxt").textContent = txt; };
+  const writing = (pct) => progress(progBase + progSpan * pct / 100, "Writing the file… " + pct + "%");
+  window.__saveProgress = writing; if (WN && WN.onSaveProgress) WN.onSaveProgress(writing);
+  const step = async (f, txt) => { if (stopAsked) throw new Stop(); progress(f, txt); await pause(); };
+
+  /* MP3: a few minutes of loopable noise are turned into MP3 once, then that same run of MP3 pieces is written again and
+     again until the file is as long as asked. Each piece stands on its own, and the noise under them repeats exactly,
+     so every repeat (and the end of the file back to its start) joins with no gap. */
+  async function buildMp3(total, kbps) {
+    const loops = Math.max(1, Math.round(total / (300 * SR / FR))), seg = Math.max(40, Math.round(total / loops)), n = seg * FR;
+    const pcm = await render(params(), n, SR, (f) => step(f * 0.25, "Making the noise…"));
+    const enc = new lamejs.Mp3Encoder(2, SR, kbps), L = new Int16Array(FR), R = new Int16Array(FR), chunks = []; let bytes = 0;
+    const WARM = 40, all = WARM + seg + 8; let pos = n - WARM * FR;       // starts a little before the seam so the encoder is settled
+    for (let f = 0; f < all; f++) {
+      for (let i = 0; i < FR; i++) { const k = (pos + i) % n; L[i] = pcm[0][k] * 32767; R[i] = pcm[1][k] * 32767; }
+      pos = (pos + FR) % n;
+      const o = enc.encodeBuffer(L, R); if (o.length) { chunks.push(new Uint8Array(o)); bytes += o.length; }
+      if (f % 64 === 0) await step(0.25 + 0.6 * f / all, "Turning it into MP3… " + Math.round(100 * f / all) + "%");
+    }
+    const buf = new Uint8Array(bytes); let at = 0; for (const c of chunks) { buf.set(c, at); at += c.length; }
+    // find where each piece starts, and how much it leans on the pieces before it (0 = stands on its own)
+    const starts = [], lean = []; let p = 0;
+    const RATES = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
+    while (p + 6 <= buf.length) {
+      if (buf[p] !== 0xff || (buf[p + 1] & 0xe0) !== 0xe0) { p++; continue; }
+      const len = Math.floor(144000 * RATES[buf[p + 2] >> 4] / SR) + ((buf[p + 2] >> 1) & 1); if (len < 24) { p++; continue; }
+      const si = p + 4 + ((buf[p + 1] & 1) ? 0 : 2); starts.push(p); lean.push((buf[si] << 1) | (buf[si + 1] >> 7)); p += len;
+    }
+    starts.push(p);
+    let first = 20; while (first < starts.length - 1 - seg && lean[first] !== 0) first++;
+    if (first + seg > starts.length - 1 || lean[first] !== 0) throw new Error("mp3");
+    return { block: buf.subarray(starts[first], starts[first + seg]), loops, seconds: loops * seg * FR / SR };
+  }
+  // WAV: two minutes of loopable noise, written again and again after a header that gives the full length.
+  async function buildWav(total) {
+    const want = total * FR, loops = Math.max(1, Math.round(want / (120 * SR))), n = Math.round(want / loops);
+    const pcm = await render(params(), n, SR, (f) => step(f * 0.7, "Making the noise…"));
+    const block = new Uint8Array(n * 4), dv = new DataView(block.buffer);
+    for (let i = 0; i < n; i++) { dv.setInt16(i * 4, pcm[0][i] * 32767, true); dv.setInt16(i * 4 + 2, pcm[1][i] * 32767, true); if ((i & 0xfffff) === 0) await step(0.7 + 0.15 * i / n, "Packing…"); }
+    const size = block.length * loops, head = new Uint8Array(44), h = new DataView(head.buffer), tag = (o, t) => { for (let i = 0; i < 4; i++) head[o + i] = t.charCodeAt(i); };
+    tag(0, "RIFF"); h.setUint32(4, 36 + size, true); tag(8, "WAVE"); tag(12, "fmt "); h.setUint32(16, 16, true); h.setUint16(20, 1, true); h.setUint16(22, 2, true);
+    h.setUint32(24, SR, true); h.setUint32(28, SR * 4, true); h.setUint16(32, 4, true); h.setUint16(34, 16, true); tag(36, "data"); h.setUint32(40, size, true);
+    return { head, block, loops, seconds: loops * n / SR };
+  }
+  const WHY2 = { full: "The drive is full.", toobig: "This drive can't hold a file that big (USB keys in FAT32 stop at 4 GB). Pick MP3 or a shorter length.", write: "Couldn't write to that place. Is the USB key still plugged in?",
+                 open: "Couldn't create the file there.", picker: "Couldn't open the file picker.", stopped: "Stopped." };
+  async function make() {
+    if (making) return;
+    const F = fmt(), sn = soundName(), name = (sn === "Custom" ? codeOf(params()) : sn) + " noise " + hoursTxt(S.hours).replace(" ", "") + "." + F.ext;
+    making = true; stopAsked = false; $("result").textContent = ""; $("result").className = "hint"; $("show").hidden = true; paint();
+    let opened = false;
+    try {
+      const where = await out.begin(name, F.mime);
+      if (!where.ok) { if (where.error !== "cancelled") throw new Error(where.error); return; }
+      opened = true; $("prog").hidden = false; if (playing) stopPlay();
+      const total = Math.max(40, Math.round(S.hours * 3600 * SR / FR));
+      const made = F.ext === "wav" ? await buildWav(total) : await buildMp3(total, F.kbps);
+      await step(0.85, "Writing the file…");
+      if (made.head) { await out.append(made.head); const r = await out.flush(1); if (!r.ok) throw new Error(r.error); }
+      await out.append(made.block); progBase = 0.85; progSpan = 0.15;
+      const r = await out.flush(made.loops); if (!r.ok) throw new Error(r.error);
+      const e = await out.end(); if (!e.ok) throw new Error("write"); opened = false;
+      progress(1); $("result").textContent = "Done: " + (where.path || name) + " (" + hoursTxt(made.seconds / 3600) + ", " + nice((made.head ? 44 : 0) + made.block.length * made.loops) + "). Set your speakers to repeat one track.";
+      $("show").hidden = !(WN && WN.saveShow);
+    } catch (e) {
+      if (opened) { try { await out.cancel(); } catch {} }
+      const stop = e instanceof Stop || e.message === "stopped";
+      $("result").textContent = stop ? "Stopped. Nothing was saved." : (WHY2[e.message] || "Something went wrong while making the file.") + " Nothing was saved.";
+      $("result").className = "hint" + (stop ? "" : " bad");
+    } finally { making = false; $("prog").hidden = true; progress(0, ""); paint(); }
+  }
+  $("make").onclick = make;
+  $("cancel").onclick = () => { stopAsked = true; out.cancel(); };
+  $("show").onclick = () => WN.saveShow();
+
+  // ---------- controls ----------
+  async function startPlay() { playing = true; paint(); try { await engine.play(); } catch (e) { playing = false; paint(); } }
+  function stopPlay() { playing = false; engine.stop(); paint(); }
+  $("play").onclick = () => (playing ? stopPlay() : startPlay());
+  // ---- the sound's settings: sliders built from one list ----
+  const P0 = () => (S.p = Object.assign({}, DEF, S.p || {}));
+  if (!S.p) {                                                       // settings from the first version (3 colours + Tone)
+    S.p = Object.assign({}, DEF, { tilt: [-6, -3, 0][S.color | 0] ?? -6 });
+    if (S.tone != null && S.tone < 100) S.p.high = Math.round(80 * Math.pow(20000 / 80, S.tone / 100));
+    delete S.color; delete S.tone; save();
+  }
+  const logS = (lo, hi) => ({ to: (v) => Math.round(1000 * Math.log(v / lo) / Math.log(hi / lo)), from: (t) => lo * Math.pow(hi / lo, t / 1000) });
+  const hz = (f) => (f >= 1000 ? (f / 1000).toFixed(f >= 10000 ? 0 : 1) + " kHz" : Math.round(f) + " Hz"), db = (v) => (v > 0 ? "+" : "") + (+v).toFixed(1).replace(/\.0$/, "") + " dB";
+  const SL = {
+    slSound: [["tilt", "Colour", -10, 6, 0.5, (v) => (v > 0 ? "+" : "") + v + " dB/oct", null, "Lower is deeper and darker, higher is brighter and hissier. Brown is −6, pink −3, white 0."]],
+    slDensity: [["density", "Density", 50, 20000, 0, (v) => Math.round(v) + " /s", logS(50, 20000), ""]],
+    slShape: [["low", "Low cut", 10, 2000, 0, (v) => (v <= 15 ? "Off" : hz(v)), logS(10, 2000), "Removes the deepest rumble below this."],
+              ["high", "High cut", 150, 20000, 0, (v) => (v >= 19500 ? "Off" : hz(v)), logS(150, 20000), "Removes the hiss above this: lower is more muffled."],
+              ["bass", "Bass", -18, 18, 0.5, db], ["mid", "Middle", -18, 18, 0.5, db],
+              ["midF", "Middle at", 150, 8000, 0, hz, logS(150, 8000)], ["midQ", "Middle width", 0.3, 6, 0.1, (v) => (v < 0.8 ? "Wide" : v > 3 ? "Narrow" : "Medium") + " " + (+v).toFixed(1)],
+              ["treble", "Treble", -18, 18, 0.5, db]],
+    slChar: [["width", "Stereo width", 0, 100, 1, (v) => (v == 0 ? "Mono" : v + "%")], ["space", "Space (room)", 0, 100, 1, (v) => (v == 0 ? "Off" : v + "%")],
+             ["warmth", "Warmth", 0, 100, 1, (v) => (v == 0 ? "Off" : v + "%")], ["bits", "Lo-fi: detail", 3, 16, 1, (v) => (v >= 16 ? "Full" : v + " bit")],
+             ["hold", "Lo-fi: rate", 1, 24, 1, (v) => (v <= 1 ? "Full" : "÷" + v)], ["level", "Loudness in file", 20, 100, 1, (v) => v + "%"]],
+  };
+  const sliders = {};
+  for (const [box, list] of Object.entries(SL)) for (const [k, label, lo, hi, stp, show, lg, hint] of list) {
+    const row = document.createElement("label"); row.className = "sl"; if (hint) row.title = hint;
+    row.innerHTML = '<b>' + label + '</b><input type=range><i class="mk"><u></u><em></em></i><span></span>';
+    const r = row.querySelector("input"); r.min = lg ? 0 : lo; r.max = lg ? 1000 : hi; r.step = lg ? 1 : stp;
+    r.oninput = () => { if (making) return; const v = lg ? lg.from(+r.value) : +r.value; P0()[k] = lg ? Math.round(v) : v; save(); engine.set(true); paint(); };
+    $(box).appendChild(row); sliders[k] = { r, sp: row.querySelector("span"), lo, hi, show, lg, row, mk: row.querySelector(".mk"), hint: hint || "" };
+    row.addEventListener("contextmenu", (e) => { e.preventDefault(); lockToggle(k); });
+  }
+  $("colors").innerHTML = COLORS.map(([n, t]) => '<button data-t="' + t + '">' + n + "</button>").join("");
+  $("colors").onclick = (e) => { const b = e.target.closest("button"); if (!b || making) return;
+    const p = P0(); if (b.dataset.t === "grey") Object.assign(p, GREY); else { p.tilt = +b.dataset.t; if (isGrey(p)) Object.assign(p, { bass: 0, mid: 0, treble: 0 }); }
+    save(); engine.set(true); paint(); };
+  const isGrey = (p) => Object.entries(GREY).every(([k, v]) => p[k] === v);
+  $("grains").onclick = (e) => { const b = e.target.closest("button"); if (!b || making) return; P0().grain = b.dataset.g; save(); engine.set(true); paint(); };
+  $("steeps").onclick = (e) => { const b = e.target.closest("button"); if (!b || making) return; P0().steep = +b.dataset.s; save(); engine.set(true); paint(); };
+  // ---------- locks: right-click (long-press) a setting so Randomize / Nudge / Reset skip it ----------
+  S.locks = S.locks || {};
+  const locked = (k) => !!S.locks[k];
+  function lockToggle(k) { if (S.locks[k]) delete S.locks[k]; else S.locks[k] = 1; save(); paint(); toast((LABEL[k] || k) + (S.locks[k] ? " locked" : " unlocked")); }
+  let toastT = 0;
+  function toast(t) { let d = $("agnToast"); if (!d) { d = document.createElement("div"); d.id = "agnToast";
+      d.style.cssText = "position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#22252c;border:1px solid var(--gold);color:var(--text);padding:.5rem .9rem;border-radius:.6rem;font-size:.9rem;z-index:99;pointer-events:none;transition:opacity .2s";
+      document.body.appendChild(d); }
+    d.textContent = t; d.style.opacity = "1"; clearTimeout(toastT); toastT = setTimeout(() => (d.style.opacity = "0"), 1800); }
+  const LABEL = { tilt: "Colour", grain: "Texture", steep: "Filter steepness" };
+  for (const list of Object.values(SL)) for (const [k, label] of list) LABEL[k] = label;
+  for (const [id, k] of [["colors", "tilt"], ["grains", "grain"], ["steeps", "steep"]]) $(id).addEventListener("contextmenu", (e) => { e.preventDefault(); lockToggle(k); });
+  // apply new values, but never to a locked setting (the colour lock also keeps the Grey shaping)
+  function applyFree(n) {
+    const p = P0();
+    for (const [k, v] of Object.entries(n)) if (!locked(k) && !(locked("tilt") && isGrey(p) && k in GREY)) p[k] = v;
+    if (S.spkKeep === true) { const fix = spkClamp(p); for (const k in fix) if (!locked(k)) p[k] = fix[k]; }
+    if (p.high < p.low * 4) { if (!locked("high")) p.high = Math.min(20000, p.low * 8); else if (!locked("low")) p.low = Math.max(10, Math.round(p.high / 8)); }
+    save(); engine.set(true); paint();
+  }
+  const RANDOM_KEYS = ["tilt", "grain", "density", "low", "high", "steep", "bass", "mid", "midF", "midQ", "treble", "width", "space", "warmth", "bits", "hold"];
+  $("reset").onclick = () => { if (making) return; const n = {}; for (const k of RANDOM_KEYS) n[k] = DEF[k]; applyFree(n); };
+  // Nudge: small steps from where it is now. Each free slider has a good chance to move a little (a few % of its range,
+  // measured the way the slider moves, so Hz settings move by the same feel low and high); texture/steepness rarely change.
+  $("nudge").onclick = () => {
+    if (making) return;
+    const p = params(), n = {}, R = Math.random; let moved = 0;
+    for (const k of RANDOM_KEYS) {
+      if (locked(k)) continue;
+      const o = sliders[k];
+      if (o) {
+        if (k === "level" || R() > 0.6) continue;
+        const pos = o.lg ? o.lg.to(p[k]) : p[k], span = o.lg ? 1000 : o.hi - o.lo, lo = o.lg ? 0 : o.lo, hi = o.lg ? 1000 : o.hi;
+        let t = Math.max(lo, Math.min(hi, pos + (R() < 0.5 ? -1 : 1) * span * (0.03 + R() * 0.07)));
+        let v = o.lg ? Math.round(o.lg.from(t)) : t;
+        const st = (sliders[k].r.step && !o.lg) ? +sliders[k].r.step : 0; if (st) v = Math.round(v / st) * st;
+        v = +(+v).toFixed(2); if (v !== p[k]) { n[k] = v; moved++; }
+      } else if (k === "tilt") { if (R() < 0.6) { const v = Math.max(-10, Math.min(6, p.tilt + (R() < 0.5 ? -0.5 : 0.5) * (1 + Math.floor(R() * 2)))); n.tilt = v; moved++; } }
+      else if (k === "grain" && R() < 0.1) { n.grain = ["smooth", "flat", "velvet", "crackle"][Math.floor(R() * 4)]; moved++; }
+      else if (k === "steep" && R() < 0.1) { n.steep = Math.max(0, Math.min(2, p.steep + (R() < 0.5 ? -1 : 1))); moved++; }
+    }
+    if (!moved) { for (const k of RANDOM_KEYS) if (!locked(k) && sliders[k]) { const o = sliders[k]; const pos = o.lg ? o.lg.to(p[k]) : p[k]; const span = o.lg ? 1000 : o.hi - o.lo;
+      let t = pos + span * 0.05 * (pos > (o.lg ? 500 : (o.lo + o.hi) / 2) ? -1 : 1); n[k] = o.lg ? Math.round(o.lg.from(t)) : +(Math.round(t / (+o.r.step || 1)) * (+o.r.step || 1)).toFixed(2); break; } }
+    if (!Object.keys(n).length) { toast("Everything is locked."); return; }
+    applyFree(n);
+  };
+  // Randomize: a new combination of every setting (length, file type and loudness stay as they are)
+  $("rand").onclick = () => {
+    if (making) return;
+    const R = Math.random, pick = (a) => a[Math.floor(R() * a.length)], lg = (lo, hi) => Math.round(lo * Math.pow(hi / lo, R())), sometimes = (p, f, d) => (R() < p ? f() : d);
+    const half = (lo, hi) => Math.round((lo + R() * (hi - lo)) * 2) / 2;
+    applyFree({
+      tilt: half(-9, 4), grain: pick(["smooth", "smooth", "smooth", "flat", "velvet", "crackle"]), density: lg(300, 15000),
+      low: sometimes(0.5, () => lg(20, 300), 10), high: sometimes(0.6, () => lg(500, 16000), 20000), steep: pick([0, 1, 1, 2]),
+      bass: sometimes(0.6, () => half(-9, 9), 0), mid: sometimes(0.6, () => half(-10, 10), 0), midF: lg(200, 5000), midQ: Math.round((0.5 + R() * 2.5) * 10) / 10,
+      treble: sometimes(0.6, () => half(-10, 8), 0), width: sometimes(0.8, () => Math.round(60 + R() * 40), Math.round(R() * 60)),
+      space: sometimes(0.45, () => Math.round(10 + R() * 55), 0), warmth: sometimes(0.45, () => Math.round(10 + R() * 70), 0),
+      bits: sometimes(0.2, () => Math.round(5 + R() * 7), 16), hold: sometimes(0.15, () => Math.round(2 + R() * 6), 1),
+    });
+  };
+  const HINTS = { "-9": "Very deep: a heavy, distant rumble.", "-6": "Deep and rumbly, like a distant waterfall or strong wind. The classic for focus and sleep.",
+    "-3": "Balanced, like steady rain. Softer than white, brighter than brown.", "0": "Bright hiss, like a fan or radio static. Best at covering voices.",
+    "3": "Thin and airy, most of it up high.", "6": "Very bright, almost only the top end." };
+  const GRAIN = { smooth: "The most natural hiss.", flat: "Slightly harder and grittier.", velvet: "Made of tiny clicks: at low density it sounds like light rain on a window, at high density it blurs into smooth noise.",
+    crackle: "Uneven clicks, like a fire or an old record. Lower density, fewer crackles." };
+  function soundName() {
+    const p = params(), base = isGrey(p) ? "Grey" : (COLORS.find(([, t]) => t === p.tilt) || [])[0];
+    const plain = ["grain", "low", "high", "steep", "bass", "mid", "treble", "width", "space", "warmth", "bits", "hold"].every((k) => p[k] === DEF[k] || (isGrey(p) && k in GREY));
+    return base && plain ? base : "Custom";
+  }
+  $("lens").onclick = (e) => { const b = e.target.closest("button"); if (!b || making) return; $("custom").value = ""; S.hours = +b.dataset.h; save(); paint(); };
+  $("fmts").onclick = (e) => { const b = e.target.closest("button"); if (!b || making) return; S.fmt = b.dataset.f; save(); paint(); };
+  $("custom").onchange = () => { const h = Math.max(0, Math.min(48, +$("custom").value || 0)); if (h >= 0.1 && !making) { S.hours = Math.round(h * 100) / 100; save(); paint(); } };
+  $("custom").onkeydown = (e) => { if (e.key === "Enter") e.target.blur(); };
+  $("vol").oninput = (e) => { S.vol = +e.target.value; save(); engine.set(false); paint(); };
+
+  // ---------- history: each sound you stay on for a moment is kept; ★ keeps it for good, the rest keeps the newest 50 ----------
+  S.hist = Array.isArray(S.hist) ? S.hist : []; S.histView = S.histView || "all";
+  const sig = (p) => JSON.stringify(RANDOM_KEYS.map((k) => p[k]));
+  let histT = 0, histLast = "";
+  function histSoon() { clearTimeout(histT); histT = setTimeout(histAdd, 2500); }
+  function histAdd() {
+    const p = params(), g = sig(p); if (g === histLast) return; histLast = g;
+    const i = S.hist.findIndex((h) => sig(h.p) === g);
+    let h = i >= 0 ? S.hist.splice(i, 1)[0] : { id: Date.now().toString(36), p: {}, fav: false };
+    for (const k of RANDOM_KEYS) h.p[k] = p[k]; h.t = Date.now(); h.name = h.name || soundName();
+    S.hist.unshift(h);
+    let keep = 0; S.hist = S.hist.filter((x) => x.fav || ++keep <= 50);
+    save(); drawHist(true);
+  }
+  function desc(p) {
+    const bits = [(p.tilt > 0 ? "+" : "") + p.tilt + " dB/oct"];
+    if (p.grain !== "smooth") bits.push(p.grain);
+    if (p.low > 15) bits.push("low cut " + hz(p.low)); if (p.high < 19500) bits.push("high cut " + hz(p.high));
+    for (const [k, n] of [["bass", "bass"], ["mid", "mid"], ["treble", "treble"]]) if (p[k]) bits.push(n + " " + db(p[k]));
+    if (p.space) bits.push("space " + p.space + "%"); if (p.warmth) bits.push("warm " + p.warmth + "%"); if (p.bits < 16 || p.hold > 1) bits.push("lo-fi");
+    return bits.join(" · ");
+  }
+  const when = (t) => { const d = (Date.now() - t) / 60000; return d < 1 ? "just now" : d < 60 ? Math.round(d) + " min ago" : d < 1440 ? Math.round(d / 60) + " h ago" : new Date(t).toLocaleDateString(); };
+  let histDrawn = "";
+  function drawHist(force) {
+    const cur = sig(params()), list = S.hist.filter((h) => S.histView !== "fav" || h.fav);
+    const key = S.histView + "|" + cur + "|" + S.hist.map((h) => h.id + h.fav + h.t).join(",");
+    if (document.activeElement && document.activeElement.closest && document.activeElement.closest("#hist")) return;
+    if (!force && key === histDrawn) return; histDrawn = key;
+    for (const b of $("histTabs").children) b.classList.toggle("sel", b.dataset.v === S.histView);
+    const nf = S.hist.filter((h) => h.fav).length;
+    $("histTxt").textContent = S.hist.length ? S.hist.length + (nf ? " · " + nf + " ★" : "") : "";
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";");
+    $("hist").innerHTML = list.length ? list.map((h) => '<div class="hi' + (sig(h.p) === cur ? " cur" : "") + '" data-id="' + h.id + '" title="' + esc(desc(Object.assign({}, DEF, h.p))) + '">' +
+      '<button class="fav' + (h.fav ? " on" : "") + '" data-do="fav" title="' + (h.fav ? "Unfavorite" : "Favorite: keep it for good") + '">' + (h.fav ? "★" : "☆") + "</button>" +
+      '<span class="n">' + esc(h.name) + "<small>" + esc(desc(Object.assign({}, DEF, h.p))) + " · " + when(h.t) + "</small></span>" +
+      '<button data-do="ren" title="Rename">✎</button><button data-do="del" title="Delete">🗑</button></div>').join("")
+      : '<p class="hint">' + (S.histView === "fav" ? "No favorites yet: press ☆ on a sound to keep it." : "Sounds you try show up here.") + "</p>";
+  }
+  $("histTabs").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; S.histView = b.dataset.v; save(); drawHist(true); };
+  $("hist").onclick = (e) => {
+    const row = e.target.closest(".hi"); if (!row || making) return;
+    const h = S.hist.find((x) => x.id === row.dataset.id); if (!h) return;
+    const act = (e.target.closest("button") || {}).dataset?.do;
+    if (act === "fav") { h.fav = !h.fav; save(); drawHist(true); return; }
+    if (act === "del") { S.hist = S.hist.filter((x) => x !== h); if (sig(h.p) === histLast) histLast = sig(params()); save(); drawHist(true); toast("Deleted from history."); return; }
+    if (act === "ren") {
+      const sp = row.querySelector(".n"), inp = document.createElement("input"); inp.value = h.name; inp.maxLength = 60;
+      inp.style.cssText = "flex:1;min-width:0;font:inherit;background:var(--bg,#14161a);color:var(--text);border:1px solid var(--gold);border-radius:.4rem;padding:.2rem .4rem";
+      sp.replaceWith(inp); inp.focus(); inp.select(); inp.onclick = (ev) => ev.stopPropagation();
+      const done = (ok) => { if (ok && inp.value.trim()) h.name = inp.value.trim(); save(); drawHist(true); };
+      inp.onkeydown = (ev) => { ev.stopPropagation(); if (ev.key === "Enter") done(true); else if (ev.key === "Escape") done(false); };
+      inp.onblur = () => done(true); return;
+    }
+    Object.assign(P0(), h.p); histLast = sig(params()); save(); engine.set(true); paint();      // load it exactly (locks don't apply)
+  };
+  $("histClear").onclick = () => { const n = S.hist.filter((h) => !h.fav).length; if (!n) return; S.hist = S.hist.filter((h) => h.fav); save(); drawHist(true); toast(n + " removed; favorites kept."); };
+  setInterval(() => drawHist(true), 60000);
+
+  function paint() {
+    document.body.classList.toggle("on", playing);
+    if (!making && spkHold(P0())) { save(); engine.set(true); }       // a setting held to the speakers' safe range never goes past its line
+    $("play").textContent = playing ? "■ Stop" : "▶ Listen";
+    const p = params();
+    for (const b of $("colors").children) b.classList.toggle("sel", b.dataset.t === "grey" ? isGrey(p) : +b.dataset.t === p.tilt && !isGrey(p));
+    for (const b of $("grains").children) b.classList.toggle("sel", b.dataset.g === p.grain);
+    for (const b of $("steeps").children) b.classList.toggle("sel", +b.dataset.s === p.steep);
+    $("slDensity").hidden = !(p.grain === "velvet" || p.grain === "crackle");
+    for (const [k, o] of Object.entries(sliders)) {
+      const v = p[k]; o.r.value = o.lg ? o.lg.to(v) : v; o.sp.textContent = o.show(v);
+      o.r.style.setProperty("--p", (100 * (o.r.value - o.r.min)) / (o.r.max - o.r.min) + "%");
+    }
+    $("nameTxt").textContent = soundName();
+    codePaint(); spkPaint();
+    for (const [k, o] of Object.entries(sliders)) o.row.classList.toggle("lk", locked(k));
+    $("colors").classList.toggle("lk", locked("tilt")); $("grains").classList.toggle("lk", locked("grain")); $("steeps").classList.toggle("lk", locked("steep"));
+    histSoon(); drawHist();
+    $("grainHint").textContent = GRAIN[p.grain] || "";
+    let preset = false;
+    for (const b of $("lens").children) { const on = +b.dataset.h === S.hours; b.classList.toggle("sel", on); preset = preset || on; }
+    if (!preset && document.activeElement !== $("custom")) $("custom").value = S.hours;
+    for (const b of $("fmts").children) b.classList.toggle("sel", b.dataset.f === S.fmt);
+    $("colorHint").textContent = isGrey(p) ? "Pink, evened out the way ears hear it: no part sounds louder than another." : HINTS[String(Math.max(-9, Math.min(6, Math.round(p.tilt / 3) * 3)))] || "";
+    $("vol").value = S.vol; $("vol").style.setProperty("--p", S.vol + "%");
+    const big = S.fmt === "wav" && sizeOf() > 4e9 - 1e6;
+    $("lenTxt").textContent = hoursTxt(S.hours) + " · about " + nice(sizeOf());
+    $("fmtHint").textContent = big ? "A WAV this long is over 4 GB, more than a WAV file (or most USB keys) can hold. Pick MP3, or " + Math.floor(4e9 / (1411200 / 8) / 360) / 10 + " h or less."
+      : S.fmt === "wav" ? "WAV is the untouched sound but very large. Most speakers and TVs play MP3 from USB; not all play WAV."
+      : "MP3 plays on nearly anything with a USB port." + (S.fmt === "mp3-192" ? " High quality is a bigger file; for deep noise you are unlikely to hear the difference." : "");
+    $("make").disabled = making || big; $("make").textContent = making ? "Working…" : "Create the " + soundName().toLowerCase() + " noise file";
+  }
+
+  // ---------- the sound as a code: every setting packed into one short string (also the file name of a custom sound) ----------
+  // Each setting becomes a whole number (its step on its slider), all of them are packed into one big number, and that is
+  // written in 32 letters and digits that can't be mistaken for each other. One more character at the end catches typos.
+  var CODE_A = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  var CODE_F = [["tilt", 33, (v) => Math.round((v + 10) * 2), (n) => n / 2 - 10], ["grain", 4, (v) => ["smooth", "flat", "velvet", "crackle"].indexOf(v), (n) => ["smooth", "flat", "velvet", "crackle"][n]],
+    ["density", 19951, (v) => Math.round(v) - 50, (n) => n + 50], ["low", 1991, (v) => Math.round(v) - 10, (n) => n + 10], ["high", 19851, (v) => Math.round(v) - 150, (n) => n + 150], ["steep", 3, (v) => v, (n) => n],
+    ["bass", 73, (v) => Math.round((v + 18) * 2), (n) => n / 2 - 18], ["mid", 73, (v) => Math.round((v + 18) * 2), (n) => n / 2 - 18], ["treble", 73, (v) => Math.round((v + 18) * 2), (n) => n / 2 - 18],
+    ["midF", 7851, (v) => Math.round(v) - 150, (n) => n + 150], ["midQ", 58, (v) => Math.round((v - 0.3) * 10), (n) => Math.round((n / 10 + 0.3) * 10) / 10],
+    ["width", 101, (v) => v, (n) => n], ["space", 101, (v) => v, (n) => n], ["warmth", 101, (v) => v, (n) => n],
+    ["bits", 14, (v) => v - 3, (n) => n + 3], ["hold", 24, (v) => v - 1, (n) => n + 1], ["level", 81, (v) => v - 20, (n) => n + 20]];
+  function codeOf(p) {
+    let big = 0n;
+    for (const [k, size, enc] of CODE_F) { let n = enc(p[k]); n = Math.max(0, Math.min(size - 1, Math.round(n) || 0)); big = big * BigInt(size) + BigInt(n); }
+    let t = ""; for (let i = 0; i < 25; i++) { t = CODE_A[Number(big & 31n)] + t; big >>= 5n; }
+    let sum = 7; for (const c of t) sum = (sum * 31 + CODE_A.indexOf(c)) % 32;
+    t += CODE_A[sum];
+    return "AGN1-" + t.slice(0, 6) + "-" + t.slice(6, 11) + "-" + t.slice(11, 16) + "-" + t.slice(16, 21) + "-" + t.slice(21);
+  }
+  function codeRead(text) {                    // from a pasted code, or anything that has one in it (a file name); null when it isn't one
+    const m = /AGN1[-\s_]*((?:[0-9A-HJKMNP-TV-Z][-\s_]*){26})/i.exec(String(text || "").toUpperCase().replace(/[OIL]/g, (c) => (c === "O" ? "0" : "1")));
+    if (!m) return null;
+    const t = m[1].replace(/[-\s_]/g, "");
+    let sum = 7; for (const c of t.slice(0, 25)) sum = (sum * 31 + CODE_A.indexOf(c)) % 32;
+    if (CODE_A[sum] !== t[25]) return null;
+    let big = 0n; for (const c of t.slice(0, 25)) big = (big << 5n) | BigInt(CODE_A.indexOf(c));
+    const p = {};
+    for (let i = CODE_F.length - 1; i >= 0; i--) { const [k, size, , dec] = CODE_F[i]; const n = Number(big % BigInt(size)); big /= BigInt(size); p[k] = dec(n); }
+    if (big !== 0n || p.grain === undefined) return null;
+    return p;
+  }
+  function codePaint() { const c = $("codeTxt"); if (!c || document.activeElement === c) return; c.value = codeOf(params()); c.classList.remove("bad"); $("codeLoad").hidden = true; }
+  function codeLoad(text) {
+    const p = codeRead(text); if (!p) { toast("That isn't a sound code (or it has a typo)."); return false; }
+    if (making) return false;
+    Object.assign(P0(), p); save(); engine.set(true); $("codeTxt").blur(); paint(); toast("Sound loaded from its code"); return true;       // exactly as it was (locks don't apply)
+  }
+  $("codeCopy").onclick = async () => { const t = codeOf(params()); try { await navigator.clipboard.writeText(t); } catch { const c = $("codeTxt"); c.value = t; c.select(); try { document.execCommand("copy"); } catch {} } toast("Code copied"); };
+  $("codeTxt").onfocus = (e) => e.target.select();
+  $("codeTxt").oninput = (e) => { const ok = !!codeRead(e.target.value), same = ok && codeOf(codeRead(e.target.value)) === codeOf(params()); e.target.classList.toggle("bad", !ok && e.target.value.trim() !== ""); $("codeLoad").hidden = !ok || same; };
+  $("codeTxt").onpaste = () => setTimeout(() => { if (codeRead($("codeTxt").value)) codeLoad($("codeTxt").value); }, 0);       // pasting a good code loads it right away
+  $("codeTxt").onkeydown = (e) => { if (e.key === "Enter") codeLoad(e.target.value); else if (e.key === "Escape") e.target.blur(); };
+  $("codeTxt").onblur = () => setTimeout(codePaint, 150);
+  $("codeLoad").onclick = () => codeLoad($("codeTxt").value);
+  document.addEventListener("paste", (e) => {              // Ctrl+V anywhere else in the app
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) return;
+    const t = (e.clipboardData && e.clipboardData.getData("text")) || ""; if (codeRead(t)) { e.preventDefault(); codeLoad(t); }
+  });
+
+  // ---------- my speakers: their specs (looked up by Claude on the web, or typed), and what the settings should stay within ----------
+  S.spk = Array.isArray(S.spk) ? S.spk : [];
+  var NUM = (v) => (v === null || v === undefined || v === "" || !isFinite(+v) ? null : +v);
+  // What's safe is worked out here from the specs (never made up by the AI):
+  //   low cut   noise below what the speaker can play makes no sound, only moves the cone (and a ported box lets it flap freely there)
+  //   colour    white and brighter put most of the power in the tweeter, the part that burns out first with hours of steady noise
+  //   bass      a boost at 120 Hz asks more travel of a small woofer than it has
+  //   treble / warmth / loudness   more steady power for the tweeter, a denser signal, and room so the MP3 never clips
+  function spkLimits(sp) {
+    if (!sp) return null;
+    const wf = NUM(sp.woofer_in), lowSpec = NUM(sp.low_hz);
+    const bySize = wf ? (wf < 3 ? 110 : wf < 3.6 ? 90 : wf < 4.6 ? 70 : wf < 5.6 ? 60 : wf < 7 ? 50 : wf < 9 ? 40 : 32) : null;
+    const low = Math.round(Math.max(20, Math.min(200, lowSpec || bySize || 60)));
+    const small = wf ? wf < 4.6 : low >= 65;
+    return { low, lowFrom: lowSpec ? "its lowest note is " + low + " Hz" : bySize ? "a " + wf + '" woofer plays down to about ' + low + " Hz" : "typical for small speakers",
+      tilt: -3, bass: small ? 3 : wf && wf >= 6.5 ? 9 : 6, treble: 6, warmth: 50, level: 90, steep: 1,
+      high: NUM(sp.high_hz) && sp.high_hz < 19500 ? Math.round(sp.high_hz) : null };
+  }
+  var spkUse = () => S.spk.find((x) => x.id === S.spkOn) || null;
+  function spkClamp(p) {                        // the settings that are outside the safe range, with the value to bring each one to
+    const L = spkLimits(spkUse()), fix = {}; if (!L) return fix;
+    if (p.low < L.low) fix.low = L.low;
+    if ((fix.low || p.low) > 15 && p.steep < L.steep) fix.steep = L.steep;
+    if (p.tilt > L.tilt) fix.tilt = L.tilt;
+    if (p.bass > L.bass) fix.bass = L.bass;
+    if (p.treble > L.treble) fix.treble = L.treble;
+    if (p.warmth > L.warmth) fix.warmth = L.warmth;
+    if (p.level > L.level) fix.level = L.level;
+    return fix;
+  }
+  // ---------- hold: per setting, can it go past the safe line while speakers are in use? (Settings > My speakers) ----------
+  var SPK_KEYS = ["low", "steep", "tilt", "bass", "treble", "warmth", "level"];
+  var spkHeld = (k) => !!spkUse() && SPK_KEYS.includes(k) && (S.spkLock || {})[k] === true;
+  function spkHold(p) { const fix = spkClamp(p); let n = 0; for (const k in fix) if (spkHeld(k)) { p[k] = fix[k]; n++; }
+    if (n && p.high < p.low * 4) p.high = Math.min(20000, p.low * 8); return n; }
+  function spkMarks() {                         // the safe line on each slider (always, when speakers are in use) and the greyed-out buttons
+    const sp = spkUse(), L = spkLimits(sp), p = params();
+    for (const [k, o] of Object.entries(sliders)) {
+      const lim = L && SPK_KEYS.includes(k) ? L[k] : null, on = lim != null;
+      o.row.classList.toggle("safe", on); o.row.classList.toggle("held", on && spkHeld(k));
+      if (!on) { if (o.row.dataset.sf) { o.row.title = o.hint; delete o.row.dataset.sf; } continue; }
+      const pos = o.lg ? o.lg.to(lim) : lim, min = k === "low";
+      o.mk.className = "mk " + (min ? "min" : "max"); o.mk.style.setProperty("--f", Math.max(0, Math.min(1, (pos - o.r.min) / (o.r.max - o.r.min))));
+      o.row.dataset.sf = 1; o.row.title = (o.hint ? o.hint + "\n" : "") + "Safe for " + sp.name + ": " + o.show(lim) + (min ? " or higher" : " at most") + (spkHeld(k) ? " (locked there)" : " (not locked)") + ".";
+    }
+    const g = Object.assign({}, p, GREY), gfix = spkClamp(g);
+    for (const b of $("colors").children) { const no = !!L && (b.dataset.t === "grey" ? Object.keys(gfix).some((k) => k in GREY && spkHeld(k)) : spkHeld("tilt") && +b.dataset.t > L.tilt);
+      b.disabled = no; b.title = no ? "Locked: outside what's safe for " + sp.name + " (Settings > My speakers to unlock)" : ""; }
+    for (const b of $("steeps").children) { const no = !!L && spkHeld("steep") && p.low > 15 && +b.dataset.s < L.steep;
+      b.disabled = no; b.title = no ? "Locked: a low cut this gentle lets the rumble through to " + sp.name : ""; }
+    $("spkLockBox").hidden = !sp;
+    for (const c of $("spkLocks").querySelectorAll("input")) c.checked = (S.spkLock || {})[c.dataset.k] === true;
+  }
+  function spkPaint() {
+    spkMarks();
+    const sp = spkUse(), fix = spkClamp(params()), keys = Object.keys(fix);
+    for (const [k, o] of Object.entries(sliders)) o.row.classList.toggle("risk", k in fix);
+    $("colors").classList.toggle("risk", "tilt" in fix); $("steeps").classList.toggle("risk", "steep" in fix);
+    $("spkWarn").hidden = !keys.length;
+    if (keys.length) $("spkWarnTxt").textContent = "⚠ Outside what's safe for " + sp.name + " over many hours: " + keys.map((k) => LABEL[k] || k).join(", ") + ".";
+  }
+  $("spkFix").onclick = () => { if (making) return; Object.assign(P0(), spkClamp(params())); save(); engine.set(true); paint(); toast("Brought inside the safe range"); };
+  var spkEsc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  function spkDraw() {
+    const box = $("spkList"); box.innerHTML = "";
+    for (const sp of S.spk) {
+      const L = spkLimits(sp), on = sp.id === S.spkOn, d = document.createElement("div"); d.className = "one" + (on ? " use" : "");
+      const facts = [];
+      if (sp.kind) facts.push(sp.kind === "active" ? "Powered (amplifier built in)" : "Passive (needs an amplifier)");
+      if (NUM(sp.rms_w)) facts.push("<b>" + sp.rms_w + " W</b> RMS" + (sp.rms_each ? " (" + sp.rms_each + " W each)" : ""));
+      if (NUM(sp.low_hz) || NUM(sp.high_hz)) facts.push("plays <b>" + (NUM(sp.low_hz) ? sp.low_hz + " Hz" : "?") + " to " + (NUM(sp.high_hz) ? hz(sp.high_hz) : "?") + "</b>");
+      if (NUM(sp.woofer_in)) facts.push("<b>" + sp.woofer_in + '"</b> woofer');
+      if (NUM(sp.tweeter_in)) facts.push(sp.tweeter_in + '" tweeter');
+      if (NUM(sp.ohms)) facts.push(sp.ohms + " Ω");
+      const sustained = NUM(sp.rms_w) ? Math.max(1, Math.round((sp.rms_each || sp.rms_w / 2) / 4)) : 0;
+      d.innerHTML = '<div class="hd"><b>' + spkEsc(sp.name) + (on ? " · in use" : "") + "</b>" + (on ? "" : '<button class="ghost" data-a="use">Use these</button>') + '<button class="ghost" data-a="edit">Edit specs</button><button class="ghost" data-a="again"' + (sp.manual ? " hidden" : "") + '>Look up again</button><button class="ghost" data-a="del">Remove</button></div>' +
+        '<div class="facts">' + (facts.join(" · ") || "No specs yet: type them with Edit specs.") + (sp.confidence ? ' · <span title="How sure the lookup was">' + spkEsc(sp.confidence) + " confidence</span>" : "") + "</div>" +
+        (sp.notes ? '<div class="facts">' + spkEsc(sp.notes) + "</div>" : "") +
+        '<ul class="recs">' +
+          "<li><b>Low cut: " + L.low + " Hz or higher</b>, filter Steep or Very steep<small>" + spkEsc(L.lowFrom) + ". Below that the noise makes no sound, it only shakes the woofer.</small></li>" +
+          "<li><b>Colour: Pink or darker</b> (Deep, Brown, Pink)<small>White, Blue and Violet put most of the power in the tweeter, the first part to burn out under hours of steady noise. Fine for a short listen at low volume.</small></li>" +
+          "<li><b>Bass: +" + L.bass + " dB at most</b> · <b>Treble: +" + L.treble + " dB at most</b> · <b>Warmth: " + L.warmth + "% at most</b></li>" +
+          "<li><b>Loudness in file: " + L.level + "% at most</b><small>Leaves room so the MP3 never clips; clipping is harsh on tweeters.</small></li>" +
+          (L.high ? "<li>High cut: anything above " + hz(L.high) + " is beyond what they play (harmless, just unused).</li>" : "") +
+          "<li><b>Volume on the speakers: about half or less for all-night play</b><small>" + (sustained ? "Steady noise is far harder on a speaker than music at the same volume: for hours on end keep it around " + sustained + " W per speaker, a quarter of its rating. " : "Steady noise is far harder on a speaker than music at the same volume. ") + "If it sounds harsh or the cabinet gets warm, turn it down.</small></li>" +
+        "</ul>" +
+        (sp.editing ? '<div class="edit"><label>Lowest note (Hz)<input type="number" data-f="low_hz" min="15" max="300" value="' + (NUM(sp.low_hz) ?? "") + '"></label><label>Highest note (Hz)<input type="number" data-f="high_hz" min="2000" max="40000" value="' + (NUM(sp.high_hz) ?? "") + '"></label><label>Power, RMS, both together (W)<input type="number" data-f="rms_w" min="1" max="5000" value="' + (NUM(sp.rms_w) ?? "") + '"></label><label>Woofer size (inches)<input type="number" data-f="woofer_in" min="1" max="18" step="0.1" value="' + (NUM(sp.woofer_in) ?? "") + '"></label></div>' : "") +
+        (sp.sources && sp.sources.length ? '<div class="src">From: ' + sp.sources.slice(0, 4).map((u) => spkEsc(String(u).replace(/^https?:\/\/(www\.)?/, "").split(/[/?#]/)[0])).join(", ") + (sp.at ? " · " + new Date(sp.at).toLocaleDateString() : "") + "</div>" : "");
+      d.onclick = (e) => { const b = e.target.closest("button[data-a]"); if (!b) return; const a = b.dataset.a;
+        if (a === "use") S.spkOn = sp.id; else if (a === "del") { S.spk = S.spk.filter((x) => x !== sp); if (S.spkOn === sp.id) S.spkOn = (S.spk[0] || {}).id || null; }
+        else if (a === "edit") sp.editing = !sp.editing; else if (a === "again") { spkLook(sp.name, sp); return; }
+        save(); spkDraw(); paint(); };
+      d.onchange = (e) => { const f = e.target.dataset && e.target.dataset.f; if (!f) return; sp[f] = NUM(e.target.value); if (f === "rms_w") sp.rms_each = null; sp.edited = true; save(); spkDraw(); paint(); };
+      box.appendChild(d);
+    }
+  }
+  // one question to Claude, with web search switched on; through the app itself on Windows and Android (a page can't always reach the API)
+  async function claude(body, key) {
+    const headers = { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" };
+    const url = "https://api.anthropic.com/v1/messages", text = JSON.stringify(body);
+    let r;
+    if (WN && WN.httpPost) r = await WN.httpPost(url, headers, text);
+    else if (AN && AN.httpPost) r = await acall("httpPost", url, JSON.stringify(headers), text);
+    else { const f = await fetch(url, { method: "POST", headers, body: text }); r = { ok: true, status: f.status, body: await f.text() }; }
+    if (!r || !r.ok) throw new Error("Couldn't reach Claude. Check the internet connection.");
+    let j = null; try { j = JSON.parse(r.body); } catch {}
+    if (r.status !== 200) throw new Error(r.status === 401 ? "That Claude API key isn't accepted. Check it in Settings." : r.status === 429 || r.status === 529 ? "Claude is busy right now. Try again in a minute." : (j && j.error && j.error.message) || "Claude answered with an error (" + r.status + ").");
+    return j;
+  }
+  var spkBusy = false;
+  async function spkLook(name, into) {
+    name = String(name || "").trim(); if (!name || spkBusy) return;
+    const key = (S.spkKey || "").trim(), msg = $("spkMsg");
+    if (!key) { msg.textContent = "Add your Claude API key in the Settings tab first (or use Add by hand)."; return; }
+    spkBusy = true; $("spkAdd").disabled = true; msg.textContent = "Looking up " + name + " on the web… this takes up to a minute.";
+    try {
+      const ask = "Find the manufacturer specifications of these loudspeakers: " + name + ".\nSearch the web (the maker's page, the manual, big shop listings). Then answer with ONLY one JSON object, nothing before or after it:\n" +
+        '{"found": true or false, "name": "brand and model as the maker writes it", "kind": "active" or "passive", "rms_w": total RMS/continuous watts for the pair, "rms_each": RMS watts per speaker, "peak_w": peak watts, "low_hz": lowest frequency of the stated frequency response, "high_hz": highest, "woofer_in": woofer diameter in inches, "tweeter_in": tweeter diameter in inches, "ohms": impedance, "sensitivity_db": number, "ported": true or false, "confidence": "high", "medium" or "low", "notes": "one short sentence on anything uncertain or conflicting", "sources": ["url", ...]}\n' +
+        "Use null for anything you could not find stated for this exact model: never guess or use typical values. Numbers only, no units. If sources disagree, use the manufacturer's figure and say so in notes. If you can't find this model at all, set found to false.";
+      const messages = [{ role: "user", content: ask }];
+      let out = null;
+      for (let turn = 0; turn < 4; turn++) {
+        out = await claude({ model: S.spkModel || "claude-haiku-5-5", max_tokens: 2000, messages, tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 5 }] }, key);
+        if (out.stop_reason !== "pause_turn") break;
+        messages.push({ role: "assistant", content: out.content });          // a long search turn: hand it back unchanged and let it finish
+      }
+      const txt = (out.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
+      const m = /\{[\s\S]*\}/.exec(txt.replace(/```json|```/g, ""));
+      let j = null; try { j = JSON.parse(m[0]); } catch {}
+      if (!j) throw new Error("Claude's answer couldn't be read. Try again, or add them by hand.");
+      if (j.found === false) throw new Error("No specs were found for “" + name + "”. Check the brand and model, or add them by hand.");
+      const cites = []; for (const b of out.content || []) for (const c of b.citations || []) if (c.url && !cites.includes(c.url)) cites.push(c.url);
+      const sp = into || { id: Date.now().toString(36) };
+      Object.assign(sp, { name: String(j.name || name).slice(0, 80), kind: j.kind === "passive" ? "passive" : j.kind === "active" ? "active" : null, rms_w: NUM(j.rms_w), rms_each: NUM(j.rms_each), peak_w: NUM(j.peak_w),
+        low_hz: NUM(j.low_hz), high_hz: NUM(j.high_hz), woofer_in: NUM(j.woofer_in), tweeter_in: NUM(j.tweeter_in), ohms: NUM(j.ohms), ported: j.ported === true,
+        confidence: /^(high|medium|low)$/.test(j.confidence) ? j.confidence : null, notes: String(j.notes || "").slice(0, 300), sources: (Array.isArray(j.sources) ? j.sources : []).concat(cites).filter((u, i, a) => /^https?:\/\//.test(u) && a.indexOf(u) === i).slice(0, 6), at: Date.now(), manual: false, edited: false, editing: false });
+      if (!sp.rms_w && sp.rms_each) sp.rms_w = sp.rms_each * 2;
+      if (!into) S.spk.push(sp);
+      if (!S.spkOn || !into) S.spkOn = sp.id;
+      $("spkName").value = ""; save(); spkDraw(); paint();
+      msg.textContent = "Found " + sp.name + ". Check the numbers against the box or manual: shops don't always list them right. Edit specs fixes any of them.";
+    } catch (e) { msg.textContent = e.message || String(e); }
+    finally { spkBusy = false; $("spkAdd").disabled = false; }
+  }
+  $("spkAdd").onclick = () => spkLook($("spkName").value);
+  $("spkName").onkeydown = (e) => { if (e.key === "Enter") spkLook($("spkName").value); };
+  $("spkManual").onclick = () => { const name = $("spkName").value.trim(); if (!name) { $("spkMsg").textContent = "Type the brand and model first."; $("spkName").focus(); return; }
+    const sp = { id: Date.now().toString(36), name: name.slice(0, 80), manual: true, editing: true, at: Date.now() }; S.spk.push(sp); S.spkOn = sp.id; $("spkName").value = ""; $("spkMsg").textContent = "Added. Type what you know from the box or manual; the advice updates as you go."; save(); spkDraw(); paint(); };
+  $("spkKey").value = S.spkKey || ""; $("spkKey").onchange = (e) => { S.spkKey = e.target.value.trim(); save(); };
+  $("spkModel").value = S.spkModel || "claude-haiku-5-5"; $("spkModel").onchange = (e) => { S.spkModel = e.target.value; save(); };
+  S.spkLock = S.spkLock || {};
+  $("spkLocks").innerHTML = SPK_KEYS.map((k) => '<label class="tg"><input type="checkbox" data-k="' + k + '"> ' + (LABEL[k] || k) + "</label>").join("");
+  $("spkLocks").onchange = (e) => { const k = e.target.dataset.k; if (!k) return; S.spkLock[k] = e.target.checked; save(); paint(); toast((LABEL[k] || k) + (e.target.checked ? " locked to the safe range" : " unlocked")); };
+  $("spkLockAll").onclick = () => { S.spkLock = {}; save(); paint(); toast("All locked to the safe range"); };
+  $("spkLockNone").onclick = () => { for (const k of SPK_KEYS) S.spkLock[k] = false; save(); paint(); toast("All unlocked"); };
+  $("spkKeep").checked = S.spkKeep === true; $("spkKeep").onchange = (e) => { S.spkKeep = e.target.checked; save(); };
+  for (const sp of S.spk) sp.editing = false;
+  spkDraw();
+
+  setInterval(() => { if (playing) paint(); }, 1000);
+
+  // ---------- the moving line (just for looks; it follows the real sound on Windows) ----------
+  const cv = $("wave"), g = cv.getContext("2d"); let buf = null, ph = 0, amp = 0;
+  function size() { const d = devicePixelRatio || 1; cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(cv.clientHeight * d); }
+  addEventListener("resize", size); size();
+  let walk = new Float32Array(160), wv = 0;
+  function frame() {
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
+    const W = cv.width, H = cv.height; g.clearRect(0, 0, W, H);
+    amp += ((playing ? 1 : 0) - amp) * 0.06;
+    g.lineWidth = Math.max(1.5, H / 28); g.lineJoin = "round"; g.strokeStyle = "rgba(227,179,65," + (0.25 + 0.6 * amp) + ")"; g.beginPath();
+    if (web.an && playing) {
+      if (!buf) buf = new Float32Array(web.an.fftSize); web.an.getFloatTimeDomainData(buf);
+      const k = 1 / Math.max(0.02, gainOf());
+      for (let i = 0; i < 256; i++) { const x = i / 255 * W, y = H / 2 - Math.max(-1, Math.min(1, buf[i * 8] * k * 1.2)) * H * 0.45; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+    } else {
+      // a slow random drift, smoother for brown and busier for white
+      const bright = Math.max(0, Math.min(1, (params().tilt + 9) / 15)), step = 0.08 + 0.42 * bright;
+      walk.copyWithin(0, 1); wv = (wv + (Math.random() * 2 - 1) * step) * (0.96 - 0.46 * bright); walk[walk.length - 1] = wv;
+      for (let i = 0; i < walk.length; i++) { const x = i / (walk.length - 1) * W, y = H / 2 - Math.max(-1, Math.min(1, walk[i])) * H * 0.42 * (0.12 + 0.88 * amp); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+    }
+    g.stroke();
+  }
+  frame();
+
+  // ---------- updates: a button at the top on Windows, pull down on Android ----------
+const agAutoCheck = () => { try { return localStorage.getItem("ag-autocheck") === "1"; } catch (e) { return false; } };   // Settings → Updates: off unless turned on
+  const check = () => (WN ? WN.checkUpdate() : acall("checkUpdate"));
+  const install = () => (WN ? WN.installUpdate() : acall("installUpdate"));
+  const msg = (t) => { $("updMsg").textContent = t; if (AN) { $("upd").hidden = !t && !pending; } };
+  const WHY = { "no-token": "This build can't check for updates.", network: "Couldn't reach GitHub. Check your connection and try again.", permission: "Allow installs from aGoldenNoise, then try again.",
+                "not-portable": "Updates only work from the downloaded .exe.", "no-asset": "The new version isn't ready yet. Try again in a minute.", write: "Couldn't save the update (disk full or file locked)." };
+  const why = (e) => WHY[e] || "Couldn't check for updates (" + e + ").";
+  let pending = false, busy = false, version = "";
+  window.__updateProgress = (p) => msg("Downloading… " + p + "%");
+  if (WN && WN.onUpdateProgress) WN.onUpdateProgress((p) => msg("Downloading… " + p + "%"));
+  async function runCheck() {
+    if (busy) return; busy = true; $("updBtn").disabled = true; msg("Checking…");
+    let r; for (let i = 0; i < 2; i++) { r = await check().catch(() => ({ ok: false, error: "network" })); if (r.ok || r.error !== "network") break; await new Promise((x) => setTimeout(x, 1200)); }
+    busy = false; $("updBtn").disabled = false;
+    if (!r.ok) return msg(why(r.error));
+    if (!r.available) { pending = false; $("updBtn").textContent = "Check for updates"; $("updBtn").className = ""; msg("You have the latest version (v" + (r.current || version) + ")."); if (AN) setTimeout(() => { if (!pending && !busy) msg(""); }, 4000); return; }
+    pending = true; $("upd").hidden = false; $("updBtn").textContent = "Update to v" + r.latest; $("updBtn").className = "go"; msg("");
+  }
+  async function runInstall() {
+    if (busy) return; busy = true; $("updBtn").disabled = true; msg("Downloading…");
+    const r = await install().catch(() => ({ ok: false, error: "network" }));
+    busy = false; $("updBtn").disabled = false; msg(r.ok ? (AN ? "Tap Install when Android asks." : "Restarting…") : why(r.error));
+  }
+  // Settings → Updates (the card at the bottom of Settings, the same in every aGolden app)
+  window.agUpdates = {
+    check: async () => { await runCheck(); return $("updMsg").textContent; },
+    force: async () => { const r = await check().catch(() => ({ ok: false, error: "network" })); if (!r.ok) return why(r.error); await runInstall(); return $("updMsg").textContent; },
+  };
+  $("updBtn").onclick = () => (pending ? runInstall() : runCheck());
+  if (WN) { $("upd").hidden = false; Promise.resolve(WN.version()).then((v) => { version = v; $("foot").textContent = "v" + String(v).replace(/\.0$/, ""); }); if (agAutoCheck()) setTimeout(runCheck, 1500); }
+  else if (AN) {
+    try { version = AN.version(); $("foot").textContent = "v" + version + " · pull down to check for updates"; } catch {}
+    $("updBtn").hidden = false; if (agAutoCheck()) setTimeout(async () => { const r = await check().catch(() => null); if (r && r.ok && r.available) { pending = true; $("upd").hidden = false; $("updBtn").textContent = "Update to v" + r.latest; $("updBtn").className = "go"; } }, 1500);
+    // pull down from the top of the page
+    let y0 = null, dy = 0; const pull = $("pull");
+    addEventListener("touchstart", (e) => { y0 = scrollY <= 0 && !e.target.closest("input") ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+    addEventListener("touchmove", (e) => { if (y0 === null) return; dy = e.touches[0].clientY - y0; if (dy > 12 && scrollY <= 0) { pull.style.height = Math.min(64, (dy - 12) / 2.2) + "px"; pull.textContent = dy > 130 ? "Release to check for updates" : "Pull down to check for updates"; } else pull.style.height = "0"; }, { passive: true });
+    addEventListener("touchend", () => { if (y0 !== null && dy > 130 && scrollY <= 0) { $("upd").hidden = false; if (!pending) runCheck(); } pull.style.height = "0"; y0 = null; });
+  } else $("foot").textContent = "Preview";
+
+  paint();
+})();
+</script>
+<!-- aGolden text size: Ctrl + / Ctrl - / Ctrl 0, Ctrl + mouse wheel, and the A− A+ buttons. Same block in every aGolden app. -->
+<style>
+.agts{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 14px;padding:8px 12px;font:600 13px/1.2 system-ui,sans-serif;color:#b9ad95;width:max-content;max-width:100%;border:1px solid rgba(227,179,65,.22);border-radius:999px;background:rgba(227,179,65,.06)}
+.agts button{all:unset;cursor:pointer;min-width:34px;height:30px;padding:0 8px;border-radius:999px;text-align:center;font-weight:800;color:#17120b;background:linear-gradient(#f6cd70,#d49a3e)}
+.agts button:active{transform:scale(.95)}.agts .v{min-width:44px;text-align:center;color:#f3ecdc}
+.agts-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483647;padding:8px 16px;border-radius:999px;background:#17120bee;color:#f6cd70;border:1px solid #96702e;font:700 14px system-ui,sans-serif;pointer-events:none;opacity:0;transition:opacity .2s}
+</style>
+<script>
+(function () {
+  var KEY = "agolden-textsize", STEPS = [0.75, 0.85, 0.9, 1, 1.1, 1.25, 1.4, 1.6, 1.8], z = 1, toastT = 0;
+  try { z = parseFloat(localStorage.getItem(KEY)) || 1; } catch (e) {}
+  function idx() { var b = 0; for (var i = 0; i < STEPS.length; i++) if (Math.abs(STEPS[i] - z) < Math.abs(STEPS[b] - z)) b = i; return b; }
+  function apply(say) {
+    document.documentElement.style.zoom = z;
+    try { localStorage.setItem(KEY, z); } catch (e) {}
+    var v = document.querySelectorAll(".agts .v");
+    for (var i = 0; i < v.length; i++) v[i].textContent = Math.round(z * 100) + "%";
+    if (say && document.body) {
+      var t = document.querySelector(".agts-toast");
+      if (!t) { t = document.createElement("div"); t.className = "agts-toast"; document.body.appendChild(t); }
+      t.textContent = "Text size " + Math.round(z * 100) + "%"; t.style.opacity = 1;
+      clearTimeout(toastT); toastT = setTimeout(function () { t.style.opacity = 0; }, 1200);
+    }
+  }
+  function step(d) { z = d === 0 ? 1 : STEPS[Math.max(0, Math.min(STEPS.length - 1, idx() + d))]; apply(true); }
+  window.agTextSize = { bigger: function () { step(1); }, smaller: function () { step(-1); }, reset: function () { step(0); },
+    key: function (k) { if (k === "+" || k === "=") step(1); else if (k === "-" || k === "_") step(-1); else if (k === "0") step(0); } };
+  document.addEventListener("keydown", function (e) {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    var k = e.key, c = e.code;
+    if (k === "+" || k === "=" || c === "NumpadAdd") { e.preventDefault(); step(1); }
+    else if (k === "-" || k === "_" || c === "NumpadSubtract") { e.preventDefault(); step(-1); }
+    else if (k === "0" || c === "Numpad0") { e.preventDefault(); step(0); }
+  }, true);
+  var wheelAt = 0;
+  window.addEventListener("wheel", function (e) {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    var now = Date.now(); if (now - wheelAt < 90) return; wheelAt = now;
+    step(e.deltaY < 0 ? 1 : -1);
+  }, { passive: false, capture: true });
+  function bar() {
+    if (document.querySelector(".agts")) return;
+    var d = document.createElement("div"); d.className = "agts";
+    d.innerHTML = '<span>Text size</span><button type="button" aria-label="Smaller text">A−</button><span class="v"></span><button type="button" aria-label="Bigger text">A+</button>';
+    var b = d.querySelectorAll("button");
+    b[0].onclick = function () { step(-1); }; b[1].onclick = function () { step(1); };
+    d.querySelector(".v").onclick = function () { step(0); }; d.querySelector(".v").title = "Back to 100%";
+    var slot = document.getElementById("textsize-slot") || document.getElementById("settings") || document.body;
+    slot.appendChild(d);
+    apply(false);
+    /* agClearBottom: a bar fixed to the bottom of the window (the tabs on a phone) must never sit over the last things on
+       the page, this row included: the page gets room below it as tall as that bar, at every window size. */
+    var clearT = 0;
+    function clearBottom() {
+      clearT = 0; var H = window.innerHeight, W = window.innerWidth, need = 0, L = document.querySelectorAll("body > *, nav, footer, [class*=nav], [class*=tabbar], [class*=bottom]"), i, e, r, cs;
+      for (i = 0; i < L.length; i++) { e = L[i]; if (d.contains(e) || e.contains(d)) continue; cs = getComputedStyle(e);
+        if (cs.position !== "fixed" && cs.position !== "sticky") continue; if (cs.display === "none" || cs.visibility === "hidden") continue;
+        r = e.getBoundingClientRect(); if (r.height < 20 || r.height > H / 2 || r.width < W / 2 || r.bottom < H - 4 || r.top < H / 2) continue;
+        need = Math.max(need, r.height); }
+      var z = 1, x; for (x = d.parentNode; x && x.nodeType === 1; x = x.parentNode) z *= parseFloat(getComputedStyle(x).zoom) || 1;
+      var want = need ? Math.ceil(need / z + 12) + "px" : "";
+      if (d.style.marginBottom !== want) d.style.marginBottom = want;
+    }
+    var later = function () { if (!clearT) clearT = setTimeout(clearBottom, 120); };
+    clearBottom(); window.addEventListener("resize", later); setTimeout(clearBottom, 1500);
+    new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
+  }
+  apply(false);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bar); else bar();
+})();
+</script>
+<!-- aGolden name bar: the app's name, version and platform in the top-left corner of the window. Same block in every aGolden app. -->
+<script data-agname="aGoldenNoise">
+(function () {
+  var NAME = document.currentScript.getAttribute("data-agname"), ICON = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAMbklEQVR42sVaaYxcV5X+zr3vVZWrN7vsdOwkDk5MGscOseMFJbbJIpQFEGGbAmWYX0RIkzDWKAGNhEhU6gQMCLFFIQKUGTYJobTYNGOIIhFikmBlCHY847RwCIQsjt12utvdXet7757Dj7fd9+qVGyHNUK3qeut939m+c+65DxjwaTSg6nVo/J0/9Tp0owE16DwNumlqCgYA5KX3rjz0n7NbXn2jc3HAxv3/AF1ytL+uVn5tz87h52n3Y3N5TOcSgBoATQL83MPXXXHw6NzHj/25+Z6Tb/QuaPWYmAVE6W1UMEK6K9Zeui15BGIfE4gAShGqZYV1tfKpLRuGDtywZeTr2+48dKQBqMnwchkkgALAP7hnxyce+91s49njiyMz8x6MMAjEBAiI0psoO0BWIOpH2gc4OiTWFSIQgEREKVIYX+Vix2WjnVt2rf7MRz57eH+EMRGCUp9vqPvvu4+/cfeVX/zx02c+eej5syg5KiiXSBNANnCiPGgq9kfKYkd+NwSbEUSyUknPF9Pz2dm1aQwfePuaB/d99di+D3zwH/TU1BQDEB3710MPHeTv33PVXY88cXryqWPzwcohl7SGFgFlVDtY5ZnzZAGlDGhAKNWf5AWMhQh/ydGkKq6WF0+0zVKbr773ny41+7/1+MFGA+rgQQhJA4omIYf/fe/lX5t67bc/ffp0ZbTqkBGhJPQplYFyWs/LQUWapz4vyrhO3hqpJcINFkArkoWWz7des8bceeuGa3bve/KwNBpKT49DTU+DN100ct+BZ2av6XrGaEXadg+K8FL+WCwHRefDf0j+KPpGf0jO49wKoX5zCkBaEc8vGbc26gz98vCZnzx/3rhSU1Mw8sf62PQr7VtPzXtScpWSHNCsdq2dGEAkBeXiI0WXAkvGIEqET8YvIgjrmOuQPrPgY/rl5rv40fePT01NGQUATx44ecXrc70LjGEiSpMG5ZkmDtacQH0aJUBRSBcK4TZZ58gi4j5iICp+drTLzDIz79UeO3piW0ybODXbXd/uMIjI9IFFqp0+A9ixEQFOrs19yXafnPUoZyHKs5p9jSJudgxOzfoXAYADAL4JSkYkBUdZZsl5TdbclL1Q5dzXDtTUYpLkNpHoeSJZiqU0/5FFryoa0xN2EwsUpuRcMFHWHNkYo5wmVXRKJMquDEDAnNJSn0WtMclyLsKg5JMKVJiU+q6lflYCAEUESgkXIoJez8APGNpRaLZ83LznYjzcuB5EAhEJlSv9Fu4jjTxVF5Ruqih55rVNAyxDRPADgecFCL1AQIrwwKf2Yu9V69DuBACAC88bwls3rkKl5EAgEDCUkj4haECRlgqIcwsgA2oceyTbewLDqI25WL92CMYwGEC1rHHd9nXYeNEImBmuqxAEjGYnAAFwtYbvCx78tz247ZaNWGx5UNGgWlOfwrAMJlXkLiTFfgkAhtOKcanl46Pv24Qvf2I3AiNwdShgq9VDEDB8n+F5BpoARSFJNFseHK0wsWElLhwfgjECpQA/MJhb6EFis+TciKTYCmrZ4twCz8wouQoiDKUJioCKq7GipKAIWGx6IACOVuh6Ae6oX47b378JnZ4PAlApK1y3cx2GVmi0Oj6CgOE6BD9grB8fxp0fuhyOInAUJ0RFcGiAABZHih3wkmq+NlrG1Bfega0TNczOdxHODwReYFAbLePDN12KakXDMIMg2LNtLXZvHQcAdL0Al6wbwTfv2Yu3vGkMnm/g6PCRnW6AKydquOf2bVg5WoqoNVvkCRXrd3kLAGAWLLV9DFcdvHn9CEaHSti15TxcdvEojAndZPMlY/jcvl248Lwh9LwAjia0Oz46XR9ahRHmuIRuL4DrhNZrtn189L0TuP+OHWh3fSw0PSgAC00PfsADAjF7eFkBDDOGqw62TdQACbVlDOP+O7bjH2+5FO1uAK3CbLPY8kKwkeaUCsuImCEiOSJjh5Q6cfEYrti4CiVHgSAoOQofuWUj1q5ZAc/nwYTy1wigFaHZDnD9zrX4dmMvxoZcGMMolxQ8z0BEoAhg4TAfJNk1Sp0iAKdWjPNEvK9I0PMDdHqhlXyfUVtZxv5/2Y7tb1mNTi+Apn4JZDkB8uV8yVGAIAxglkSDlBsyTlJWNR9ucfhPxDJBPGOJCj+K7ncUsLDkwUTPifVAy1rAnmWKjSukzSSDIv1NSgWOJyQRcA63k99oO5mdRNfE+4KsdZStdOmbhy6fyISynYXQJQRCYV0j9qxJAMTHOPTr+AsLeOxWLJJel94eqSQrSMa6BcVhUo0O9rAUZPjg8GEJyOSB8eCxcKnVYG1LBlw6RjxSfE1gGJyvTotaMkWZWAqkNCzQCiErRC7FzGC23EQsTSeTXwGn8JBp6XBkEQOwicZhgTGC0SEHmhJvy7n4OSwgiTrDboFhQbXi4OCRGbz42iKabR9EQNczKDsKmgDfMEQEzEAQhIEag+FIG6HAoRWZJfyNxnc0wXUIgQmVNLvQw/7/OIajL55FpaQzrlYUyM5A80TtD0cT5pd8vHyqjbduHIOrw2H2f/cYzsx3cdtNGxAEIcjRqgPDIUWKCIzhqHayXIktIQV45VQTjib0fIYYRs9nPPyzP2Bk2EXZVRApCGApsoBYrhOBj3ndUYSRqoNWJ8DrZ1podw2efO40OCrqXA38/uVFfPY7x3DiTDvSKGNFSYEIMCYMfj8QrCgr+AEjMIxqRePBqeMgRXj37gswMuSABRgdLsFxVKQIq2NH/Yp28uQvFlXGlMoQaEWYXejhtnt/g3Y3wOqxMuaWfHAUH28s9PCdA3/C2loliZtnfz8HPwit4DqEl0+2cPdXD+OFV5fg6DBYfSNY4ShM/3kBDzxyHGeXPIAoTHyC/k6rDEhk0td16o8bIoWFVgBBWDGagBEEjMAIDAOjVRcMgR8YlF2Nr//oBXzrZy+iUg612e4Z/OLQ61hqB6i4YQUbZ/aXXm/jyz98AX4gSfkhmbhcLojFZmKrRUYUxzUUQk2KAAEDQ1UH3/vFS/jRE6/CUQTfCEoMrCgraE3QFBZDxgjYMFiA4aoLz2O8MtPC6fluqG0TZvtKSSMwnG03WkGMvEB9eSDuV0a5O07viOocJoAibiMQXEdhZr4Hnu2iUtJgFnQ9xuHjc3hlpgVS4ZRTK4rmEYLAMLQG7vracwiMYKTqwsQluwU+DzTxoUggXcRC4U0cCWFPZsKooDi4LQO5jgJRNAmJtL3vS0dARKhWNM4u+Tg938WfTjTR8zhsMqqQdeLuhNhJy+6L5vKSLOdC9iBxzwYJG0laJ5GVUcVK81GXQkVUGxhguOrgsWdm8PizKWslvSArM0u+3pHsMYn6VjKQRjNCpG5iU6pAIo3ly9aiHklKbwLACyQCHwHJK8xqy+StYddGeWJx4jUpUpS5KQaciE3ZwAasjlnGrSQrR6Rtsqwmee0OaLEXWkjCiZKjKUgEWFcrvzZcUWARLZHviBXEfVqPS+u8IEjltWv4RKiCuOxbqRGbgHLgw1hTQxWN8VWVE0ke2HP9qmNrV5VmFJHEBXB+ICkoz+0CLjYtWzWbpFOGZCqQBSfZsa3cMyCwhQh0/ip34ebt1SMAoOr1uqatB+a3XDL0X2trJfJ8w4SCZBajsYHZGpUUdabWtwFF17Dky/Ccy9jcb1nMC5jXjJaw5U0jj+obH5+p1+taPbJ5s0CAG66qPbDzspFe1xdFBOGkfs9VtHk/tTQrhQJnAYldTUs2mCU/F5HYqgJNkHbPYOfEaLBnc+0rLMAjmzeLoslJbjSgdnzsqf+5+W2rJ6/etFLNNz2jleXZ0g8ungNw3gCWK9lfW6OSYx2BVa1aY8UP14pkbskPdk6M6Zt2rP78tXc99UyjAUWTk6wB4OBBoF6v688//Ktff/JDl6xZbPHVfzzZgSIyrqJoqYty6wN2Q7Z/EbBvjaNw1UWsZSf7XoqPi2fENDtG7ZwY0/Vrz//2P3/l6N3T09PqoYempXjRlCDf+9S2e3/+zOynf3t8sXz6rAcRiFLgfGOPaJn3FpZbJy5II3HoctSpWTNWws7LRs27r179udu/ePTewAhlC5/swLFC+L+/ee2uJ46c+df/fan1zlNzXq3ZMVErsWD9gP7GlyIKV+3DhDdU0VhbK89fuWH40T1bRx/c8/FDv8nVA4Nf9mg0oCYnQ/eWp28c/+Whxa0n57z1fgA36VT9n30UXAf++bXKiRt3rDpKN/z8VB7TX/VpNKDq+Pu/bgNAnet1m78ANqV9dK+g3xcAAAAASUVORK5CYII=", ver = "";
+  var UA = navigator.userAgent, PLAT = /Android/i.test(UA) ? "Android" : /Electron|Neutralino/i.test(UA) || window.NL_OS ? "Windows" : "Web";
+  function place(d) {                       // into the window's corner, whatever column the page itself is laid out in
+    // the row is as wide as the window; the app's text size (page zoom) is undone here, or it runs off the right edge
+    var z = 1, e; for (e = d.parentNode; e && e.nodeType === 1; e = e.parentNode) z *= parseFloat(getComputedStyle(e).zoom) || 1;
+    d.style.width = Math.max(200, window.innerWidth / z - 20) + "px";
+    d.style.marginLeft = "0"; d.style.marginTop = "0";
+    var r = d.getBoundingClientRect(), top = r.top + (window.scrollY || 0);
+    // how far one pixel of margin moves it on screen: not 1 when the text size isn't 100% (the row then slid off to the left)
+    d.style.marginLeft = "-100px"; var k = (r.left - d.getBoundingClientRect().left) / 100; if (!(k > 0.2 && k < 5)) k = 1;
+    d.style.marginLeft = ((10 - r.left) / k) + "px"; d.style.marginTop = ((8 - top) / k) + "px";
+  }
+  /* the same top row in every app: name and version on the left; Settings and Check for updates on the right.
+     The app's own copies are moved here, and what's left of the box they sat in (an empty card, a repeat of the
+     name) is hidden. */
+  /* "Check for updates" says what it's doing, in every app: "Checking for updates…", then "✓ Up to date" (or "Couldn't
+     check") for a couple of seconds, then it fades back. It reads the app's own answer (its update line or pop-up);
+     when an update is available the app's own button takes over. Apps whose update code does this itself are left alone. */
+  function updFeedback(b) {
+    if (b.getAttribute("data-agfb")) return; b.setAttribute("data-agfb", "1");
+    b.addEventListener("click", function () {
+      if (typeof window.updBtnFlash === "function") return;
+      var label = b.textContent.replace(/\s+/g, " ").trim(); if (!/^check for updates$|^(rechercher|vérifier) les mises à jour$/i.test(label)) return;
+      var fr = /^(rechercher|vérifier)/i.test(label), busyTxt = fr ? "Recherche en cours…" : "Checking for updates…", done = false;
+      setTimeout(function () { if (b.textContent.trim() === label) b.textContent = busyTxt; }, 0);
+      var where = "[id*=upd],[id*=Upd],[id*=toast],[class*=toast],[id*=msg],[id*=Msg],[id*=status],[id*=Status],#verbar,[class*=upd]";
+      var mo = new MutationObserver(function (ms) {
+        if (done) return; var txt = "";
+        for (var i = 0; i < ms.length; i++) {
+          var n = ms[i].target, e = n.nodeType === 1 ? n : n.parentNode;
+          if (!e || b.contains(e) || !e.closest || !e.closest(where)) continue;
+          txt += " " + (n.nodeType === 3 ? n.textContent : e.textContent);
+        }
+        var res = /couldn'?t|failed|error|offline|no connection|impossible|échec/i.test(txt) ? "err" : /available|update to v|new version|disponible/i.test(txt) ? "avail" : /latest|up to date|no update|à jour|dernière/i.test(txt) ? "ok" : "";
+        if (res) finish(res);
+      });
+      function finish(res) {
+        done = true; mo.disconnect();
+        if (res === "avail") { if (b.textContent.trim() === busyTxt) b.textContent = label; return; }
+        b.textContent = res === "ok" ? (fr ? "✓ À jour" : "✓ Up to date") : (fr ? "Vérification impossible" : "Couldn't check");
+        b.style.transition = "opacity .35s";
+        setTimeout(function () { b.style.opacity = "0"; setTimeout(function () { b.textContent = label; b.style.opacity = ""; }, 350); }, 2500);
+      }
+      mo.observe(document.body, { subtree: true, childList: true, characterData: true });
+      setTimeout(function () { if (!done) { done = true; mo.disconnect(); if (b.textContent.trim() === busyTxt) b.textContent = label; } }, 30000);
+    }, true);
+  }
+  function topRow(d) {
+    var right = d.querySelector(".agr"); if (!right) return;
+    var L = document.querySelectorAll("button"), i, b, t, moved = false;
+    for (i = 0; i < L.length; i++) {
+      b = L[i]; if (d.contains(b) || b.getAttribute("data-agtop")) continue;
+      t = b.textContent.replace(/\s+/g, " ").trim();
+      var isUpd = /^check for updates$/i.test(t) || /^(rechercher|vérifier) les mises à jour$/i.test(t), isSet = /^⚙\s*(settings|paramètres|réglages)$/i.test(t);
+      if (!isUpd && !isSet) continue;
+      if (b.closest("#editor,#vEdit,dialog,.modal,[role=dialog],#ag-upd")) continue;      // (the Updates card in Settings keeps its own buttons)
+      var from = b.parentNode; b.setAttribute("data-agtop", "1");
+      b.style.cssText += ";margin:0;font:600 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:7px 12px;border-radius:9px;background:transparent;color:inherit;border:1px solid rgba(128,128,128,.45);cursor:pointer;width:auto;min-width:0;box-shadow:none";
+      // a page that redraws makes a new button: the old copy up here goes
+      var old = right.querySelectorAll("button[data-agkind=" + (isUpd ? "u" : "s") + "]"); for (var o = 0; o < old.length; o++) if (!document.body.contains(old[o]) || old[o] !== b) old[o].remove();
+      b.setAttribute("data-agkind", isUpd ? "u" : "s");
+      if (isSet) right.insertBefore(b, right.firstChild); else right.appendChild(b);
+      if (isUpd) updFeedback(b);
+      if (isUpd) {                                   // its status line goes with it
+        var st = document.getElementById("updMsg") || document.getElementById("updStatus") || (from && from.querySelector && from.querySelector("span[id]:not(#verbar)"));
+        if (st && !d.contains(st) && !st.querySelector("button,input")) { st.style.cssText += ";font:600 12px/1.3 system-ui,sans-serif;opacity:.75;color:inherit;max-width:42vw"; right.insertBefore(st, b); }
+      }
+      if (from) leftovers.push(from);
+      moved = true;
+    }
+    fold();
+    return moved;
+  }
+  var leftovers = [];
+  /* A control the app means to show: nothing between it and the box hides it (what this bar folded away doesn't count). */
+  function off(e) { return !e.hasAttribute("data-aghid") && (e.hidden || getComputedStyle(e).display === "none"); }
+  function wants(box) {
+    var C = box.querySelectorAll("button,input:not([type=hidden]),select,textarea,img,svg,canvas,video,a[href]"), c, e, ok;
+    for (c = 0; c < C.length; c++) { ok = true; for (e = C[c]; e && e !== box; e = e.parentNode) if (off(e)) { ok = false; break; } if (ok) return true; }
+    return false;
+  }
+  function shownText(box) {                  // the words the box would show, leaving out what is hidden inside it
+    var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), n, e, out = "", ok;
+    while ((n = w.nextNode())) { ok = true; for (e = n.parentNode; e && e !== box; e = e.parentNode) if (off(e) || e.hasAttribute("data-agver")) { ok = false; break; } if (ok) out += " " + n.textContent; }
+    return out.replace(/\s+/g, " ").trim();
+  }
+  /* The boxes the moved buttons left: folded away while nothing in them is left to see (an empty card, a repeat of the
+     name and version), and brought back as soon as the app shows something in them again (an Update button, a message). */
+  function fold() {
+    for (var q = 0; q < leftovers.length; q++) {
+      for (var k = 0, e = leftovers[q]; e && e !== document.body && k < 3; k++, e = e.parentNode) {
+        var mine = e.hasAttribute("data-aghid");
+        if (!mine && off(e)) break;                       // the app hid it itself
+        var txt = shownText(e), empty = !wants(e) && (!txt || new RegExp("^" + NAME + "( web| \\d[\\d.]*| \\?)?( ·.*)?$", "i").test(txt) || /^version \?/i.test(txt));
+        if (empty) { if (!mine) { e.setAttribute("data-aghid", e.style.display || ""); e.style.display = "none"; } }
+        else { if (mine) { e.style.display = e.getAttribute("data-aghid"); e.removeAttribute("data-aghid"); } break; }
+      }
+    }
+  }
+  function scan(d) {
+    var L = document.querySelectorAll("h1"), i, e, m, t;
+    for (i = 0; i < L.length; i++) { e = L[i];    // the page's own copy of the name, when it is nothing but the name
+      var ctl = "button,input,select,a,label", k, c;
+      if (e.textContent.replace(/\s+/g, "") === NAME && !e.querySelector(ctl)) { e.style.display = "none"; continue; }
+      for (k = 0; k < e.children.length; k++) { c = e.children[k];     // a title row that also holds buttons: only the name goes
+        if (c.textContent.replace(/\s+/g, "") === NAME && !c.matches(ctl)) { c.style.display = "none"; e.style.justifyContent = "flex-end"; } } }
+    // the version, from wherever the app already shows it; that copy is then taken away so it isn't shown twice
+    var re = new RegExp("^" + NAME + "\\s+v?(\\d+(?:\\.\\d+)+)\\s*(?:·\\s*)?(.*)$"), rest, par;
+    L = document.querySelectorAll("span,small,div,p,b,footer");
+    for (i = 0; i < L.length; i++) { e = L[i]; if (e.children.length || d.contains(e)) continue; t = e.textContent.trim(); if (!t || t.length > 160) continue;
+      m = re.exec(t); rest = m ? m[2] : "";
+      if (!m && /^(foot|verTop|ver|version)$/.test(e.id)) { m = /^v(?:ersion)?\s*(\d+(?:\.\d+)+)$/i.exec(t); rest = ""; }
+      if (!m) continue;
+      ver = m[1].replace(/\.0$/, "");
+      if (rest) { e.textContent = rest.charAt(0).toUpperCase() + rest.slice(1); if (e.style.display === "none") { e.style.display = ""; if (e.parentNode && e.parentNode.style) e.parentNode.style.display = ""; } }
+      else { e.style.display = "none"; e.setAttribute("data-agver", "1"); par = e.parentNode; if (par && par !== document.body && par.children.length === 1 && !par.textContent.replace(e.textContent, "").trim()) { par.style.display = "none"; par.setAttribute("data-agverp", "1"); } } }
+    var V = document.querySelectorAll("[data-agver]");
+    for (i = 0; i < V.length; i++) { e = V[i]; t = e.textContent.trim();
+      if (!t || re.test(t) || /^v(?:ersion)?\s*\d+(?:\.\d+)+$/i.test(t)) continue;
+      e.style.display = ""; e.removeAttribute("data-agver"); par = e.parentNode;
+      if (par && par.hasAttribute && par.hasAttribute("data-agverp")) { par.style.display = ""; par.removeAttribute("data-agverp"); } }
+    if (ver) { d.querySelector(".agv").textContent = "v" + ver; d.querySelector(".agv").style.display = ""; }
+  }
+  function bar() {
+    if (!document.body || document.getElementById("agname")) return;
+    var d = document.createElement("div"); d.id = "agname";
+    d.style.cssText = "display:flex;align-items:center;flex-wrap:wrap;gap:8px;box-sizing:border-box;padding-right:10px;padding:0 0 10px;font:800 18px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.1px;color:#f3ecdc;position:relative;z-index:2";
+    var m = /^(a)(Golden)(.*)$/.exec(NAME) || ["", NAME, "", ""];
+    d.innerHTML = '<img alt="" width="24" height="24" style="border-radius:6px;display:block"><span>' + m[1] + '<span style="color:#e3b341">' + m[2] + '</span>' + m[3] + '</span>' +
+      '<span class="agv" style="display:none;font-size:12px;font-weight:700;color:#e3b341;border:1px solid rgba(227,179,65,.45);border-radius:999px;padding:2px 8px"></span>' +
+      '<span style="font-size:12px;font-weight:600;color:inherit;opacity:.7">' + PLAT + '</span>' +
+      '<span class="agr" style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap"></span>';
+    d.firstChild.src = ICON;
+    if (getComputedStyle(document.body).backgroundColor.replace(/[^\d,]/g, "").split(",").slice(0, 3).reduce(function (a, b) { return a + +b; }, 0) > 450) d.style.color = "#17120b";   // a light page
+    document.body.insertBefore(d, document.body.firstChild);
+    place(d); scan(d); topRow(d);
+    window.addEventListener("resize", function () { place(d); });
+    new MutationObserver(function () { place(d); }).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });   // text size changed
+    var t = 0;
+    new MutationObserver(function (ms) { if (t) return;
+      for (var i = 0, any = false; i < ms.length && !any; i++) any = ms[i].type !== "attributes" || !(d.contains(ms[i].target) || ms[i].target.hasAttribute("data-aghid") || ms[i].target.hasAttribute("data-agver") || ms[i].target.hasAttribute("data-agverp"));
+      if (!any) return; t = setTimeout(function () { t = 0; scan(d); topRow(d); if (document.body.firstChild !== d) document.body.insertBefore(d, document.body.firstChild); place(d); }, 150); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden", "style", "class"] });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bar); else bar();
+})();
+</script>
+<!-- aGolden Updates card: "Check for updates" and "Force update" always at the bottom of Settings. Same block in every aGolden app. -->
+<script id="ag-updcard">
+(function () {
+  var APP = (document.querySelector("script[data-agname]") || { getAttribute: function () { return document.title; } }).getAttribute("data-agname") || document.title || "";
+  var FR = /^fr/i.test(document.documentElement.lang || "");
+  var T = FR ? { h: "Mises à jour", chk: "Rechercher les mises à jour", force: "Forcer la mise à jour", sure: "Toucher encore pour réinstaller", why: "Forcer réinstalle la toute dernière version, même si c'est déjà celle-ci (utile quand une mise à jour est restée bloquée).", busy: "Un instant…", top: "La réponse s'affiche en haut de la fenêtre.", fail: "Ça n'a pas marché : " }
+                 : { h: "Updates", chk: "Check for updates", force: "Force update", sure: "Tap again to reinstall it", why: "Force update downloads the newest version and installs it again, even when it's the one you have (handy when an update got stuck).", busy: "One moment…", top: "The answer shows at the top of the window.", fail: "That didn't work: " };
+  function has(n) { try { return typeof window[n] !== "undefined" || eval("typeof " + n + " !== 'undefined'"); } catch (e) { return false; } }
+  function g(n) { try { return eval(n); } catch (e) { return undefined; } }       // the app's own top-level names (let/const included)
+  function note(r) { return r && typeof r === "object" ? (r.note || r.message || (r.ok === false ? T.fail + (r.error || "") : "")) : typeof r === "string" ? r : ""; }
+  function topButton() {
+    var L = document.querySelectorAll("button"), i, t;
+    for (i = 0; i < L.length; i++) { if (L[i].closest("#ag-upd")) continue; t = L[i].textContent.replace(/\s+/g, " ").trim(); if (/^check for updates$|^(rechercher|vérifier) les mises à jour$|^update to v/i.test(t)) return L[i]; }
+    return null;
+  }
+  /* each app's own way to check and to install */
+  async function check() {
+    var own = window.agUpdates;
+    if (own && own.check) return note(await own.check());
+    if (has("checkUpdates") && has("NATIVE") && has("updUI")) { await g("checkUpdates")(true); return g("updUI").txt ? g("updUI").txt.textContent : ""; }
+    if (window.AGoldenApp && AGoldenApp.checkForUpdates) { AGoldenApp.checkForUpdates(); return T.busy; }
+    if (window.ffDesktopUpdate) { await ffDesktopUpdate.check(true); return ""; }
+    var b = topButton(); if (b) { b.click(); return T.top; }
+    if (window.ptrAction) { await window.ptrAction(); return ""; }
+    if (window.native && native.checkUpdate) { var r = await native.checkUpdate(); return r && r.ok ? (r.available ? "Version " + r.latest + (FR ? " est disponible." : " is available.") : (FR ? "Vous avez la dernière version (" : "You have the newest version (") + r.current + ").") : T.fail + ((r && r.error) || ""); }
+    return T.fail + "no update check in this copy.";
+  }
+  async function force() {
+    var own = window.agUpdates;
+    if (own && own.force) return note(await own.force());
+    if (has("installUpdate") && has("NATIVE") && has("updUI")) {
+      var N = g("NATIVE"), U = g("updUI");
+      if (!N.kind) return FR ? "Les mises à jour passent par l'app Windows ou Android." : "Updates come through the Windows or Android app.";
+      var r = (await N.checkUpdate()) || { ok: false };
+      if (!r.ok) return T.fail + (r.error === "no-token" ? "update checks aren't set up in this build." : "couldn't reach GitHub.");
+      U.latest = r.latest; U.info = r.info || null; U.current = r.current; U.availNow = true;
+      await g("installUpdate")(); return U.txt ? U.txt.textContent : "";
+    }
+    if (window.AGoldenApp && AGoldenApp.forceUpdate) { AGoldenApp.forceUpdate(); return T.busy; }
+    if (window.ffDesktopUpdate && ffDesktopUpdate.force) { await ffDesktopUpdate.force(); return ""; }
+    if (window.native && native.checkUpdate && native.installUpdate) {
+      var c = await native.checkUpdate(); if (!c || !c.ok) return T.fail + ((c && c.error) || "couldn't reach GitHub.");
+      var x = await native.installUpdate(); return x && x.ok ? (FR ? "Installation… l'app se rouvre d'elle-même." : "Installing… the app reopens by itself.") : T.fail + ((x && x.error) || "");
+    }
+    return T.fail + "this copy can't install updates.";
+  }
+  /* where Settings is: the page around the Text size row, or the usual names */
+  function settingsRoot() {
+    var s = document.getElementById("textsize-slot"), e;
+    if (s && s.closest) { e = s.closest("section,[id^=tab-],[id^=page-],[id^=view-],[id$=Settings],[id$=settings],[id=settings],[id=set],.page,.view,.tabpage"); if (e && e !== document.body) return e; }
+    var ids = ["tab-set", "tab-settings", "settings", "page-settings", "view-settings", "viewSettings", "set", "setPage", "pane-settings", "sec-settings"];
+    for (var i = 0; i < ids.length; i++) { e = document.getElementById(ids[i]); if (e) return e; }
+    e = document.querySelector("[data-page=settings],[data-view=settings],[data-tab-page=settings],[data-pane=app],[data-pane=settings],[data-pane=set]"); if (e) return e;
+    if (s) { e = s.closest(".card"); if (e && e.parentNode && e.parentNode !== document.body) return e.parentNode; }      // Settings drawn by the app's own code (the box around its cards)
+    return null;
+  }
+  function card() {
+    var c = document.createElement("div"); c.className = "card"; c.id = "ag-upd";
+    c.innerHTML = '<div class="sec" style="margin-top:0">' + T.h + '</div><div class="ag-row" style="padding-top:2px"><div class="ag-t"><span id="ag-upd-v"></span><small>' + T.why + '</small></div></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ghost small" id="ag-upd-c" style="flex:1 1 180px;margin:0">' + T.chk + '</button><button type="button" class="ghost small" id="ag-upd-f" style="flex:1 1 180px;margin:0">' + T.force + '</button></div>' +
+      '<label class="toggle" style="margin-top:8px"><input type="checkbox" id="ag-upd-auto"> Check for updates when the app opens<span class="dim">Off: it only checks when you ' + (/Android/i.test(navigator.userAgent) ? 'pull down' : 'press Check for updates') + '. A check asks GitHub for the newest version.</span></label>' +
+      '<div id="ag-upd-m" style="margin-top:8px;font-size:13px;opacity:.85;min-height:1em"></div>';
+    var m = c.querySelector("#ag-upd-m"), bc = c.querySelector("#ag-upd-c"), bf = c.querySelector("#ag-upd-f"), armed = 0;
+    function say(t) { m.textContent = t || ""; }
+    var au = c.querySelector("#ag-upd-auto"); try { au.checked = localStorage.getItem("ag-autocheck") === "1"; } catch (e) {}
+    au.onchange = function () { try { localStorage.setItem("ag-autocheck", au.checked ? "1" : "0"); } catch (e) {} };
+    bc.onclick = async function () { bc.disabled = true; say(T.busy); try { say(await check()); } catch (e) { say(T.fail + (e && e.message || e)); } bc.disabled = false; };
+    bf.onclick = async function () {
+      if (!armed) { armed = setTimeout(function () { armed = 0; bf.textContent = T.force; }, 4000); bf.textContent = T.sure; return; }
+      clearTimeout(armed); armed = 0; bf.textContent = T.force; bf.disabled = true; say(T.busy);
+      try { say(await force()); } catch (e) { say(T.fail + (e && e.message || e)); } bf.disabled = false;
+    };
+    return c;
+  }
+  function version() { var v = document.querySelector("#agname .agv"); return v && v.textContent ? (FR ? "Version installée : " : "You have ") + v.textContent : ""; }
+  var busyFix = 0;
+  function place() {
+    var root = settingsRoot(); if (!root) return;
+    var c = document.getElementById("ag-upd");
+    if (!c) c = card();
+    var v = c.querySelector("#ag-upd-v"); if (v) v.textContent = version();
+    if (c.parentNode !== root || root.lastElementChild !== c) { busyFix++; root.appendChild(c); }      // always the last thing in Settings
+  }
+  function go() { place(); var t = 0; new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = 0; place(); }, 200); }).observe(document.body, { childList: true, subtree: true }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+</body>
+</html>
