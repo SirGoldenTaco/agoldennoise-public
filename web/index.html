@@ -1132,7 +1132,7 @@ const agAutoCheck = () => { try { return localStorage.getItem("ag-autocheck") ==
 <script data-agname="aGoldenNoise">
 (function () {
   var NAME = document.currentScript.getAttribute("data-agname"), ICON = "data:image/png;base64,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", ver = "";
-  var UA = navigator.userAgent, PLAT = /Android/i.test(UA) ? "Android" : /Electron|Neutralino/i.test(UA) || window.NL_OS ? "Windows" : "Web";
+  var UA = navigator.userAgent, PLAT = /Android/i.test(UA) ? "Android" : /Electron|Neutralino/i.test(UA) || window.NL_OS ? (/Linux/.test(UA) ? "Linux" : "Windows") : "Web";
   function place(d) {                       // into the window's corner, whatever column the page itself is laid out in
     // the row is as wide as the window; the app's text size (page zoom) is undone here, or it runs off the right edge
     var z = 1, e; for (e = d.parentNode; e && e.nodeType === 1; e = e.parentNode) z *= parseFloat(getComputedStyle(e).zoom) || 1;
@@ -1159,17 +1159,23 @@ const agAutoCheck = () => { try { return localStorage.getItem("ag-autocheck") ==
       var where = "[id*=upd],[id*=Upd],[id*=toast],[class*=toast],[id*=msg],[id*=Msg],[id*=status],[id*=Status],#verbar,[class*=upd]";
       var mo = new MutationObserver(function (ms) {
         if (done) return; var txt = "";
+        if (/^(update to v|mettre à jour vers)/i.test(b.textContent.replace(/\s+/g, " ").trim())) return finish("avail");      // the app renamed this button: an update was found
         for (var i = 0; i < ms.length; i++) {
           var n = ms[i].target, e = n.nodeType === 1 ? n : n.parentNode;
           if (!e || b.contains(e) || !e.closest || !e.closest(where)) continue;
           txt += " " + (n.nodeType === 3 ? n.textContent : e.textContent);
         }
-        var res = /couldn'?t|failed|error|offline|no connection|impossible|échec/i.test(txt) ? "err" : /available|update to v|new version|disponible/i.test(txt) ? "avail" : /latest|up to date|no update|à jour|dernière/i.test(txt) ? "ok" : "";
+        var res = /couldn'?t|failed|error|offline|no connection|impossible|échec/i.test(txt) ? "err" : /available|update to v|new version|disponible|is out\b|est sortie/i.test(txt) ? "avail" : /latest|up to date|no update|à jour|dernière/i.test(txt) ? "ok" : "";
         if (res) finish(res);
       });
       function finish(res) {
         done = true; mo.disconnect();
-        if (res === "avail") { if (b.textContent.trim() === busyTxt) b.textContent = label; return; }
+        if (res === "avail") {
+          if (b.textContent.trim() === busyTxt) b.textContent = label;
+          // "Install right away when I press Check for updates" (the Updates card's switch): this check was started by you
+          if (window.agUpdNow && window.agUpdNow() && window.agUpdInstall) window.agUpdInstall();
+          return;
+        }
         b.textContent = res === "ok" ? (fr ? "✓ À jour" : "✓ Up to date") : (fr ? "Vérification impossible" : "Couldn't check");
         b.style.transition = "opacity .35s";
         setTimeout(function () { b.style.opacity = "0"; setTimeout(function () { b.textContent = label; b.style.opacity = ""; }, 350); }, 2500);
@@ -1278,13 +1284,22 @@ const agAutoCheck = () => { try { return localStorage.getItem("ag-autocheck") ==
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bar); else bar();
 })();
 </script>
-<!-- aGolden Updates card: "Check for updates" and "Force update" always at the bottom of Settings. Same block in every aGolden app. -->
+<!-- aGolden Updates card: "Check for updates" and "Force update" always at the bottom of Settings, and the switch
+     "Install right away when I press Check for updates". Same block in every aGolden app. -->
 <script id="ag-updcard">
 (function () {
+  /* "Install right away when I press Check for updates": on = a check you start yourself (the button, or pulling down)
+     that finds a new version installs it at once; off = it only says what it found and waits for Update.
+     A check the app makes by itself never installs anything because of this switch. Kept on this device only. */
+  var NOW_DEFAULT = false;
+  var NOW_KEY = "ag-upd-now";
+  function nowOn() { try { var v = localStorage.getItem(NOW_KEY); return v === null ? NOW_DEFAULT : v === "1"; } catch (e) { return NOW_DEFAULT; } }
+  function nowSet(on) { try { localStorage.setItem(NOW_KEY, on ? "1" : "0"); } catch (e) {} }
+  window.agUpdNow = nowOn;
   var APP = (document.querySelector("script[data-agname]") || { getAttribute: function () { return document.title; } }).getAttribute("data-agname") || document.title || "";
   var FR = /^fr/i.test(document.documentElement.lang || "");
-  var T = FR ? { h: "Mises à jour", chk: "Rechercher les mises à jour", force: "Forcer la mise à jour", sure: "Toucher encore pour réinstaller", why: "Forcer réinstalle la toute dernière version, même si c'est déjà celle-ci (utile quand une mise à jour est restée bloquée).", busy: "Un instant…", top: "La réponse s'affiche en haut de la fenêtre.", fail: "Ça n'a pas marché : " }
-                 : { h: "Updates", chk: "Check for updates", force: "Force update", sure: "Tap again to reinstall it", why: "Force update downloads the newest version and installs it again, even when it's the one you have (handy when an update got stuck).", busy: "One moment…", top: "The answer shows at the top of the window.", fail: "That didn't work: " };
+  var T = FR ? { now: "Installer tout de suite quand j'appuie sur Rechercher les mises à jour", nowWhy: "Activé : une nouvelle version trouvée par votre recherche s'installe aussitôt. Désactivé : l'app dit seulement ce qu'elle a trouvé et attend que vous appuyiez sur Mettre à jour.", h: "Mises à jour", chk: "Rechercher les mises à jour", force: "Forcer la mise à jour", sure: "Toucher encore pour réinstaller", why: "Forcer réinstalle la toute dernière version, même si c'est déjà celle-ci (utile quand une mise à jour est restée bloquée).", busy: "Un instant…", top: "La réponse s'affiche en haut de la fenêtre.", fail: "Ça n'a pas marché : " }
+                 : { now: "Install right away when I press Check for updates", nowWhy: "On: a new version found by a check you start yourself installs at once. Off: the app only says what it found and waits for you to press Update.", h: "Updates", chk: "Check for updates", force: "Force update", sure: "Tap again to reinstall it", why: "Force update downloads the newest version and installs it again, even when it's the one you have (handy when an update got stuck).", busy: "One moment…", top: "The answer shows at the top of the window.", fail: "That didn't work: " };
   function has(n) { try { return typeof window[n] !== "undefined" || eval("typeof " + n + " !== 'undefined'"); } catch (e) { return false; } }
   function g(n) { try { return eval(n); } catch (e) { return undefined; } }       // the app's own top-level names (let/const included)
   function note(r) { return r && typeof r === "object" ? (r.note || r.message || (r.ok === false ? T.fail + (r.error || "") : "")) : typeof r === "string" ? r : ""; }
@@ -1324,6 +1339,16 @@ const agAutoCheck = () => { try { return localStorage.getItem("ag-autocheck") ==
     }
     return T.fail + "this copy can't install updates.";
   }
+  /* "Install right away": installs what a check you started found (the newest version, like Force update without asking
+     twice). window.agUpdInstall is what the shared top row calls after its own button finds an update. */
+  var installing = false;
+  window.agUpdInstall = async function () { if (installing) return ""; installing = true; try { return await force(); } finally { installing = false; } };
+  function hookCommon() {        // apps with the shared update code: its check, when you start it, is followed by the install
+    if (!has("checkUpdates") || !has("installUpdate") || !has("updUI") || window.checkUpdates && window.checkUpdates.agNow) return;
+    var orig = window.checkUpdates; if (typeof orig !== "function") return;
+    var w = async function (manual) { var r = await orig.apply(this, arguments); var U = g("updUI"); if (manual && nowOn() && U && U.availNow && !U.busy) await g("installUpdate")(); return r; };
+    w.agNow = true; try { window.checkUpdates = w; } catch (e) {}
+  }
   /* where Settings is: the page around the Text size row, or the usual names */
   function settingsRoot() {
     var s = document.getElementById("textsize-slot"), e;
@@ -1336,15 +1361,27 @@ const agAutoCheck = () => { try { return localStorage.getItem("ag-autocheck") ==
   }
   function card() {
     var c = document.createElement("div"); c.className = "card"; c.id = "ag-upd";
-    c.innerHTML = '<div class="sec" style="margin-top:0">' + T.h + '</div><div class="ag-row" style="padding-top:2px"><div class="ag-t"><span id="ag-upd-v"></span><small>' + T.why + '</small></div></div>' +
+    if (!document.getElementById("agu-css")) { var st = document.createElement("style"); st.id = "agu-css"; st.textContent = "#ag-upd .agu-sw{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;padding:2px 0 10px!important;margin:0!important;border:0!important;cursor:pointer;text-align:left}#ag-upd .agu-t{flex:1 1 auto!important;min-width:0;font-size:15px}#ag-upd .agu-t small{display:block;font-weight:400;opacity:.7;font-size:12.5px;margin-top:2px}#ag-upd .agu-tg{position:relative!important;display:block!important;width:46px!important;height:26px!important;flex:0 0 auto!important;margin:0!important}#ag-upd .agu-tg input{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;opacity:0!important;cursor:pointer;z-index:1}#ag-upd .agu-tg i{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:999px;background:var(--line,#2c3038);transition:background .15s;pointer-events:none}#ag-upd .agu-tg i::after{content:\"\";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--dim,#9aa1ad);transition:transform .15s,background .15s}#ag-upd .agu-tg input:checked+i{background:rgba(227,179,65,.35)}#ag-upd .agu-tg input:checked+i::after{transform:translateX(20px);background:var(--gold,#e3b341)}#ag-upd .agu-tg input:focus-visible+i{outline:2px solid var(--gold,#e3b341);outline-offset:2px}"; document.head.appendChild(st); }   // the switch: the same toggle as the app's other switches, on the right
+    c.innerHTML = '<div class="sec" style="margin-top:0">' + T.h + '</div>' +
+      '<label class="agu-sw"><span class="agu-t">' + T.now + '<small>' + T.nowWhy + '</small></span><span class="agu-tg"><input type="checkbox" id="ag-upd-now"><i></i></span></label>' +
+      '<div class="ag-row" style="padding-top:2px"><div class="ag-t"><span id="ag-upd-v"></span><small>' + T.why + '</small></div></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ghost small" id="ag-upd-c" style="flex:1 1 180px;margin:0">' + T.chk + '</button><button type="button" class="ghost small" id="ag-upd-f" style="flex:1 1 180px;margin:0">' + T.force + '</button></div>' +
-      '<label class="toggle" style="margin-top:8px"><input type="checkbox" id="ag-upd-auto"> Check for updates when the app opens<span class="dim">Off: it only checks when you ' + (/Android/i.test(navigator.userAgent) ? 'pull down' : 'press Check for updates') + '. A check asks GitHub for the newest version.</span></label>' +
+      '<label class="agu-sw" style="margin-top:8px!important;padding:8px 0 0!important"><span class="agu-t">Check for updates when the app opens<small>Off: it only checks when you ' + (/Android/i.test(navigator.userAgent) ? 'pull down' : 'press Check for updates') + '. A check asks GitHub for the newest version.</small></span><span class="agu-tg"><input type="checkbox" id="ag-upd-auto"><i></i></span></label>' +
       '<div id="ag-upd-m" style="margin-top:8px;font-size:13px;opacity:.85;min-height:1em"></div>';
     var m = c.querySelector("#ag-upd-m"), bc = c.querySelector("#ag-upd-c"), bf = c.querySelector("#ag-upd-f"), armed = 0;
     function say(t) { m.textContent = t || ""; }
     var au = c.querySelector("#ag-upd-auto"); try { au.checked = localStorage.getItem("ag-autocheck") === "1"; } catch (e) {}
     au.onchange = function () { try { localStorage.setItem("ag-autocheck", au.checked ? "1" : "0"); } catch (e) {} };
-    bc.onclick = async function () { bc.disabled = true; say(T.busy); try { say(await check()); } catch (e) { say(T.fail + (e && e.message || e)); } bc.disabled = false; };
+    var nw = c.querySelector("#ag-upd-now"); nw.checked = nowOn(); nw.onchange = function () { nowSet(nw.checked); };
+    bc.onclick = async function () {
+      bc.disabled = true; say(T.busy);
+      try {
+        var t = await check(); say(t);
+        var found = /available|disponible|update to v/i.test(t || "") || [].some.call(document.querySelectorAll("button"), function (x) { return /^(update to v|mettre à jour vers)/i.test(x.textContent.replace(/\s+/g, " ").trim()); });
+        if (nowOn() && !has("updUI") && found) say(await window.agUpdInstall());
+      } catch (e) { say(T.fail + (e && e.message || e)); }
+      bc.disabled = false;
+    };
     bf.onclick = async function () {
       if (!armed) { armed = setTimeout(function () { armed = 0; bf.textContent = T.force; }, 4000); bf.textContent = T.sure; return; }
       clearTimeout(armed); armed = 0; bf.textContent = T.force; bf.disabled = true; say(T.busy);
@@ -1361,7 +1398,7 @@ const agAutoCheck = () => { try { return localStorage.getItem("ag-autocheck") ==
     var v = c.querySelector("#ag-upd-v"); if (v) v.textContent = version();
     if (c.parentNode !== root || root.lastElementChild !== c) { busyFix++; root.appendChild(c); }      // always the last thing in Settings
   }
-  function go() { place(); var t = 0; new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = 0; place(); }, 200); }).observe(document.body, { childList: true, subtree: true }); }
+  function go() { hookCommon(); place(); var t = 0; new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = 0; place(); }, 200); }).observe(document.body, { childList: true, subtree: true }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
 </script>

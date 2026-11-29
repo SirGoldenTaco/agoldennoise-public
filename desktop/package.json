@@ -8,7 +8,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win portable --x64 --publish never"
+    "dist": "electron-builder --win portable --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never"
   },
   "devDependencies": {
     "electron": "45.4.1",
@@ -41,7 +42,24 @@
       "icon": "icon.ico"
     },
     "portable": {
-      "artifactName": "aGoldenNoise.exe", "unpackDirName": "aGoldenNoise"
-    }
-  }
+      "artifactName": "aGoldenNoise.exe",
+      "unpackDirName": "aGoldenNoise"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.png",
+      "category": "AudioVideo",
+      "artifactName": "aGoldenNoise.AppImage",
+      "syncDesktopName": true
+    },
+    "publish": null
+  },
+  "desktopName": "aGoldenNoise.desktop"
 }

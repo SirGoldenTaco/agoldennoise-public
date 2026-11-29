@@ -1,6 +1,6 @@
 # aGoldenNoise
 
-Makes one long noise file (brown, pink, white and more) that loops with no gap or click. Put it on a USB key and let your speakers play it on repeat.
+Makes one long noise file (brown, pink, white and more) that loops with no gap or click, on Windows, Linux and Android. Put it on a USB key and let your speakers play it on repeat.
 
 Free and open source. The downloads are built from the code in this repository by GitHub, and you can check that yourself (see [Checking it yourself](#checking-it-yourself)).
 
@@ -22,8 +22,8 @@ Free and open source. The downloads are built from the code in this repository b
 - **History:** with ★ favorites.
 - **Any length, seamless:** 1, 8, 10, 12 or 24 hours or your own length, as MP3, high-quality MP3 or WAV.
 - **My speakers (optional):** add yours by hand or look up their specifications (with your own Claude API key); *Make it safe* keeps Randomize and Nudge inside what's safe for them.
-- **Updates:** *Check for updates* (Settings → Updates; Android: pull down). *Check for updates when the app opens* is optional.
-- **Your look:** Light, Dark and AMOLED themes, text size, tray options (Windows, off).
+- **Updates:** *Check for updates* (Settings → Updates; Android: pull down). *Check for updates when the app opens* is optional. *Install right away when I press Check for updates* (Settings → Updates, off) installs a version that a check you started finds.
+- **Your look:** Light, Dark and AMOLED themes, text size, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
 
 **Everything starts off.** Every switch in Settings is off the first time you open it, and the app doesn't go online until you press something. The theme follows your device's light / dark setting until you pick one.
 The speaker limits (*Keep Randomize and Nudge inside what's safe for the speakers in use*) and every per-speaker lock start off too.
@@ -34,6 +34,11 @@ The speaker limits (*Keep Randomize and Nudge inside what's safe for the speaker
 1. Download **`aGoldenNoise.exe`** from the [latest release](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest).
 2. Run it. Nothing to install.
 3. The file isn't code-signed (that costs money every year), so Windows may say *"Windows protected your PC"*: click **More info → Run anyway**. To be sure the file is really built from this code, see [Checking it yourself](#checking-it-yourself).
+
+### Linux (64-bit)
+1. Download **`aGoldenNoise.AppImage`** from the [latest release](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest).
+2. Make it runnable: right-click → Properties → *Allow executing file as program*, or `chmod +x aGoldenNoise.AppImage`.
+3. Open it. Nothing to install, no administrator rights. If it doesn't open, start it from a terminal to see why; some systems need FUSE 2 for AppImages (Ubuntu 24.04 or newer: `sudo apt install libfuse2t64`).
 
 ### Android 8 or newer
 1. Download **`aGoldenNoise.apk`** from the [latest release](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest) on your phone.
@@ -49,7 +54,15 @@ Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-publ
 |---|---|
 | **Reads** | Nothing outside its own settings. |
 | **Writes** | The noise file where you save it (Windows suggests your Music folder), and `%APPDATA%\aGoldenNoise` (settings, history, favorites, your speakers, your Claude key if you add one). |
-| **Changes to Windows** | None. |
+| **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
+| **Administrator rights** | Never asked for. |
+
+### Linux
+| | |
+|---|---|
+| **Reads** | Nothing outside its own settings. |
+| **Writes** | `~/.config/aGoldenNoise` (settings, history, favorites, your speakers, your Claude key if you add one), and the noise file where you save it (it suggests your Music folder). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
+| **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
 ### Android
@@ -61,7 +74,7 @@ Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-publ
 
 ## What it sends over the internet
 
-**By itself:** nothing. It only checks for updates when you press *Check for updates* (Windows) or pull down (Android), or each time it opens if you turn on *Check for updates when the app opens*.
+**By itself:** nothing. It only checks for updates when you press *Check for updates* (Windows and Linux) or pull down (Android), or each time it opens if you turn on *Check for updates when the app opens*. It never installs by itself: you press Update, unless you turn on *Install right away when I press Check for updates* (then a check you start installs what it finds).
 
 - **On Windows,** the built-in spell checker is off, so no spelling dictionary is downloaded when the app opens.
 
@@ -74,12 +87,13 @@ That's the complete list of addresses in the code. There's no account, no ads, n
 
 ## Checking it yourself
 
-- **The code:** everything the app runs is in this repo (`desktop/` and `web/` for Windows, `android/` for Android).
+- **The code:** everything the app runs is in this repo (`desktop/` and `web/` for Windows and Linux, `android/` for Android).
 - **Built by GitHub:** every release is made by GitHub Actions from this code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), on GitHub's own machines; nothing is uploaded by hand. Each release names the commit and links to the exact build.
 - **Signed attestations:** GitHub signs a record of which build made each file. With the [GitHub CLI](https://cli.github.com):
   ```
   gh attestation verify aGoldenNoise.exe -R SirGoldenTaco/agoldennoise-public
   gh attestation verify aGoldenNoise.apk -R SirGoldenTaco/agoldennoise-public
+  gh attestation verify aGoldenNoise.AppImage -R SirGoldenTaco/agoldennoise-public
   ```
 - **SHA-256 and VirusTotal:** every release lists each file's SHA-256 and links its VirusTotal scan (about 70 antivirus engines).
 - **No log server:** the app has no address to send logs or reports to.
@@ -93,6 +107,13 @@ That's the complete list of addresses in the code. There's no account, no ads, n
   npm install
   npm run dist
   ```
+  Linux (Node.js 22):
+  ```
+  cd desktop
+  cp -r ../web web
+  npm install
+  npm run dist:linux
+  ```
   Android (JDK 17, Android SDK, Gradle 8.9):
   ```
   cd android
@@ -103,11 +124,13 @@ That's the complete list of addresses in the code. There's no account, no ads, n
 
 **Windows:** Close it (also from the tray), delete `aGoldenNoise.exe`, then `%APPDATA%\aGoldenNoise`. The noise files you made stay where you saved them.
 
+**Linux:** Close it (also from the tray) and delete `aGoldenNoise.AppImage`, then `~/.config/aGoldenNoise`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
+
 **Android:** uninstall it like any app (long-press its icon → Uninstall); its data goes with it.
 
 ## Notes
 
-- Windows 10 / 11 (64-bit) and Android 8 or newer.
+- Windows 10 / 11 (64-bit), Linux (64-bit) and Android 8 or newer.
 - Long WAV files are very big (hundreds of MB per hour); MP3 is much smaller.
 - MP3 encoding uses lamejs (LGPL, see `web/lamejs-LICENSE.txt`).
 - A hobby project, provided as is, without warranty.
@@ -123,4 +146,4 @@ See [CHANGELOG.md](CHANGELOG.md). Each release also lists the files changed sinc
 
 ## About
 
-Makes one long brown, pink or white noise file that loops with no gap or click, on Windows and Android. No account, no tracking.
+Makes one long brown, pink or white noise file that loops with no gap or click, on Windows, Linux and Android. No account, no tracking.

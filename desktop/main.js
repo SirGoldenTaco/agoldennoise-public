@@ -17,7 +17,7 @@ const path = require("path");
 const { spawn } = require("child_process");
 
 const RELEASES = "https://api.github.com/repos/SirGoldenTaco/agoldennoise-public/releases/latest";
-const EXE_NAME = "aGoldenNoise.exe";
+const EXE_NAME = process.platform === "linux" ? "aGoldenNoise.AppImage" : "aGoldenNoise.exe";          // the file to download from a release
 
 let token = "";
 try {
@@ -141,7 +141,7 @@ ipcMain.handle("update-check", async () => {
 
 ipcMain.handle("update-install", async (e) => {
   // The portable exe's real location; not set when running unpackaged.
-  const target = process.env.PORTABLE_EXECUTABLE_FILE;
+  const target = process.env.PORTABLE_EXECUTABLE_FILE || process.env.APPIMAGE;          // the exe (Windows) or the AppImage (Linux) you run
   if (!target) return { ok: false, error: "not-portable" };
   if (!exeAssetUrl) return { ok: false, error: "no-asset" };
   try {
@@ -177,6 +177,10 @@ ipcMain.handle("update-install", async (e) => {
       out.end(() => (writeErr ? j(writeErr) : r()));
     });
 
+    if (process.platform === "linux") {           // Linux: a new file next to the AppImage, renamed over it, then started
+      const next = target + ".new"; fs.copyFileSync(tmp, next); fs.chmodSync(next, 0o755); fs.renameSync(next, target); try { fs.unlinkSync(tmp); } catch {}
+      spawn(target, [], { detached: true, stdio: "ignore" }).unref(); setTimeout(() => app.quit(), 300); return { ok: true };
+    }
     // Swap the exe once this app has closed, then start the new version.
     const script = path.join(os.tmpdir(), "aGoldenNoise-update.cmd");
     fs.writeFileSync(
