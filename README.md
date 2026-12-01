@@ -4,6 +4,10 @@ Makes one long noise file (brown, pink, white and more) that loops with no gap o
 
 Free and open source. The downloads are built from the code in this repository by GitHub, and you can check that yourself (see [Checking it yourself](#checking-it-yourself)).
 
+## Thanks to
+
+- **B.K** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): testing and ideas.
+
 ## Preview
 
 <table>
