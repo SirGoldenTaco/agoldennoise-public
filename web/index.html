@@ -223,6 +223,8 @@ html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
   <div class="card" id="settings">
     <h2>Speakers</h2>
     <div class="spk">
+      <label class="toggle"><input type="checkbox" id="safeBass"> Keep the bass safe when no speakers are added (cuts below 40 Hz)</label>
+      <p class="hint" style="margin:0">Without speakers added, nothing else limits the deepest bass: below what speakers can play it makes no sound, only moves and heats the woofer. Adding your speakers gives limits made for them.</p>
       <label class="toggle"><input type="checkbox" id="spkKeep"> Keep Randomize and Nudge inside what's safe for the speakers in use</label>
       <div id="spkLockBox">
         <p class="hint" style="margin:0">While speakers are in use, these can't be moved past the safe line (unsafe buttons are greyed out). Untick one to move it freely; the line stays as a guide.</p>
@@ -292,6 +294,7 @@ html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
   <div class="card" id="makeCard">
     <button id="make" class="big">Create the file</button>
     <div id="prog" hidden><div id="bar"><i></i></div><div class="row"><span id="progTxt"></span><button id="cancel" class="ghost">Cancel</button></div></div>
+    <p class="hint" id="safeBassHint" hidden></p>
     <p class="hint" id="result"></p>
     <button id="show" class="ghost" hidden>Show it in its folder</button>
   </div>
@@ -431,6 +434,10 @@ html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
     return out;
   }
   const params = () => Object.assign({}, DEF, S.p || {});
+  // what you hear and what goes in the file: the settings, with the deepest bass cut at 40 Hz while no speakers are added
+  // (Settings → Speakers → Keep the bass safe); the low cut setting itself isn't changed
+  const SAFE_LOW = 40, safeBassOn = () => S.safeBass === true && !(typeof spkUse === "function" && spkUse());
+  const heard = () => { const p = params(); if (safeBassOn() && p.low < SAFE_LOW) p.low = SAFE_LOW; return p; };
 
   // ---------- preview (what you hear in the app) ----------
   // 12 seconds are made with every setting, then played round and round by the audio system itself (never stutters).
@@ -446,7 +453,7 @@ html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
     },
     async rebuild() {
       const ctx = this.ctx, my = ++this.job, sr = ctx.sampleRate;
-      const pcm = await render(params(), sr * 12, sr, () => pause());
+      const pcm = await render(heard(), sr * 12, sr, () => pause());
       if (my !== this.job || !playing) return;
       const buf = ctx.createBuffer(2, pcm[0].length, sr); buf.copyToChannel(pcm[0], 0); buf.copyToChannel(pcm[1], 1);
       const n = ctx.currentTime;
@@ -508,7 +515,7 @@ html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
      so every repeat (and the end of the file back to its start) joins with no gap. */
   async function buildMp3(total, kbps) {
     const loops = Math.max(1, Math.round(total / (300 * SR / FR))), seg = Math.max(40, Math.round(total / loops)), n = seg * FR;
-    const pcm = await render(params(), n, SR, (f) => step(f * 0.25, "Making the noise…"));
+    const pcm = await render(heard(), n, SR, (f) => step(f * 0.25, "Making the noise…"));
     const enc = new lamejs.Mp3Encoder(2, SR, kbps), L = new Int16Array(FR), R = new Int16Array(FR), chunks = []; let bytes = 0;
     const WARM = 40, all = WARM + seg + 8; let pos = n - WARM * FR;       // starts a little before the seam so the encoder is settled
     for (let f = 0; f < all; f++) {
@@ -534,7 +541,7 @@ html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
   // WAV: two minutes of loopable noise, written again and again after a header that gives the full length.
   async function buildWav(total) {
     const want = total * FR, loops = Math.max(1, Math.round(want / (120 * SR))), n = Math.round(want / loops);
-    const pcm = await render(params(), n, SR, (f) => step(f * 0.7, "Making the noise…"));
+    const pcm = await render(heard(), n, SR, (f) => step(f * 0.7, "Making the noise…"));
     const block = new Uint8Array(n * 4), dv = new DataView(block.buffer);
     for (let i = 0; i < n; i++) { dv.setInt16(i * 4, pcm[0][i] * 32767, true); dv.setInt16(i * 4 + 2, pcm[1][i] * 32767, true); if ((i & 0xfffff) === 0) await step(0.7 + 0.15 * i / n, "Packing…"); }
     const size = block.length * loops, head = new Uint8Array(44), h = new DataView(head.buffer), tag = (o, t) => { for (let i = 0; i < 4; i++) head[o + i] = t.charCodeAt(i); };
@@ -779,6 +786,9 @@ html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
     $("fmtHint").textContent = big ? "A WAV this long is over 4 GB, more than a WAV file (or most USB keys) can hold. Pick MP3, or " + Math.floor(4e9 / (1411200 / 8) / 360) / 10 + " h or less."
       : S.fmt === "wav" ? "WAV is the untouched sound but very large. Most speakers and TVs play MP3 from USB; not all play WAV."
       : "MP3 plays on nearly anything with a USB port." + (S.fmt === "mp3-192" ? " High quality is a bigger file; for deep noise you are unlikely to hear the difference." : "");
+    { const h = $("safeBassHint"), on = safeBassOn() && params().low < SAFE_LOW; h.hidden = !on;
+      if (paint.sb !== undefined && paint.sb !== on && !making) engine.set(true); paint.sb = on;      // speakers added or removed: the preview follows
+      if (on) h.textContent = "No speakers added: the bass is cut below " + SAFE_LOW + " Hz (not " + (params().low <= 15 ? "off" : params().low + " Hz") + ") so it can't overheat your speakers. Add your speakers in Settings → Speakers for limits made for them, or turn this off there."; }
     $("make").disabled = making || big; $("make").textContent = making ? "Working…" : "Create the " + soundName().toLowerCase() + " noise file";
   }
 
@@ -985,6 +995,7 @@ html[data-agtheme=light] ::-webkit-scrollbar-thumb{background:#c3c8cf}
   $("spkLocks").onchange = (e) => { const k = e.target.dataset.k; if (!k) return; S.spkLock[k] = e.target.checked; save(); paint(); toast((LABEL[k] || k) + (e.target.checked ? " locked to the safe range" : " unlocked")); };
   $("spkLockAll").onclick = () => { S.spkLock = {}; save(); paint(); toast("All locked to the safe range"); };
   $("spkLockNone").onclick = () => { for (const k of SPK_KEYS) S.spkLock[k] = false; save(); paint(); toast("All unlocked"); };
+  $("safeBass").checked = S.safeBass === true; $("safeBass").onchange = (e) => { S.safeBass = e.target.checked; save(); if (!making) engine.set(true); paint(); };
   $("spkKeep").checked = S.spkKeep === true; $("spkKeep").onchange = (e) => { S.spkKeep = e.target.checked; save(); };
   for (const sp of S.spk) sp.editing = false;
   spkDraw();

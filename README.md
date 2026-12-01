@@ -4,6 +4,9 @@ Makes one long noise file (brown, pink, white and more) that loops with no gap o
 
 Free and open source. The downloads are built from the code in this repository by GitHub, and you can check that yourself (see [Checking it yourself](#checking-it-yourself)).
 
+> [!WARNING]
+> **Used the wrong way, this can damage your speakers.** Hours of noise, especially brown noise with deep bass, loud volume or a low cut set lower than your speakers can play, push the woofer and the amplifier hard. They can overheat, crackle or be damaged for good. To stay safe: add your speakers under **My speakers** and turn on *Keep Randomize and Nudge inside what's safe for the speakers in use* (off at first), or, without speakers added, turn on *Keep the bass safe when no speakers are added* (Settings → Speakers, off at first), start at a low volume, and stop if you hear crackling, rattling or distortion (let them cool down before playing again). Speakers left playing for hours should be in an open, airy spot. You are responsible for the volume and settings you choose.
+
 ## Special thanks
 
 - **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): human brain, testing & ideas
@@ -32,11 +35,12 @@ The first time you open it (and once after an update), a short **Start setup** g
 - **History:** with ★ favorites.
 - **Any length, seamless:** 1, 8, 10, 12 or 24 hours or your own length, as MP3, high-quality MP3 or WAV.
 - **My speakers (optional):** add yours by hand or look up their specifications (with your own Claude API key); *Make it safe* keeps Randomize and Nudge inside what's safe for them.
+- **Keep the bass safe when no speakers are added (optional, off):** Settings → Speakers. While it's on and no speakers are in use, the preview and the file cut the deepest bass below 40 Hz (a line under **Create the file** says so); your Low cut setting itself isn't changed. Below what speakers can play, the deepest bass makes no sound and only moves and heats the woofer.
 - **Updates:** *Check for updates* (Settings → Updates; Android: pull down). *Check for updates when the app opens* is optional. *Install right away when I press Check for updates* (Settings → Updates, off) installs a version that a check you started finds.
 - **Your look:** Light, Dark and AMOLED themes, text size, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
 
 **Everything starts off.** Every switch in Settings is off the first time you open it, and the app doesn't go online until you press something. The theme follows your device's light / dark setting until you pick one.
-The speaker limits (*Keep Randomize and Nudge inside what's safe for the speakers in use*) and every per-speaker lock start off too.
+The speaker limits (*Keep Randomize and Nudge inside what's safe for the speakers in use*), *Keep the bass safe when no speakers are added* and every per-speaker lock start off too.
 
 ## Download and run
 

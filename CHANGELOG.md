@@ -2,6 +2,11 @@
 
 Newest first. Each release on GitHub also lists the files changed since the one before.
 
+## 1.5
+
+- **New: Keep the bass safe when no speakers are added** (Settings → Speakers, off at first). When on, the preview and the file cut the deepest bass below 40 Hz until you add your speakers, so hours of noise can't overheat them; a line under **Create the file** says when it applies, and your Low cut setting itself isn't changed.
+- **Page:** a warning at the top about what hours of noise can do to speakers, and how to stay safe.
+
 ## 1.4
 
 - **Fixed:** when opened from another app (for example [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public)), the app could take that app's file for its own: its Danger zone showed the wrong file, and Uninstall or a self-update could have acted on it. It now always checks and uses its own file.
