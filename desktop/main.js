@@ -1,3 +1,6 @@
+// this app's own portable/AppImage settings: kept (checked) in self.js, removed from the environment so nothing it
+// starts (apps it opens, tools, games) takes this app's file for its own
+require("./self").clean();
 const { app, BrowserWindow, ipcMain, shell, dialog } = require("electron");
 require("electron").app.on("session-created", (s) => { try { s.setSpellCheckerEnabled(false); s.setSpellCheckerLanguages([]); } catch (e) {} });   // no spelling dictionary downloaded from Google when the app opens
 
@@ -141,7 +144,7 @@ ipcMain.handle("update-check", async () => {
 
 ipcMain.handle("update-install", async (e) => {
   // The portable exe's real location; not set when running unpackaged.
-  const target = process.env.PORTABLE_EXECUTABLE_FILE || process.env.APPIMAGE;          // the exe (Windows) or the AppImage (Linux) you run
+  const target = require("./self").file();          // the exe (Windows) or the AppImage (Linux) you run
   if (!target) return { ok: false, error: "not-portable" };
   if (!exeAssetUrl) return { ok: false, error: "no-asset" };
   try {

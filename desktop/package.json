@@ -20,6 +20,7 @@
     "appId": "ca.sirgoldentaco.agoldennoise.public",
     "productName": "aGoldenNoise",
     "files": [
+      "self.js",
       "single.js",
       "main.js",
       "preload.js",
