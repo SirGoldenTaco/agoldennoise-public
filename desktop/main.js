@@ -3,6 +3,7 @@
 require("./self").clean();
 const { app, BrowserWindow, ipcMain, shell, dialog } = require("electron");
 require("electron").app.on("session-created", (s) => { try { s.setSpellCheckerEnabled(false); s.setSpellCheckerLanguages([]); } catch (e) {} });   // no spelling dictionary downloaded from Google when the app opens
+require("./home").setup();      // everything in C:\Users\<you>\aGolden\<app> (Settings, Files, bin), wherever the .exe is; the old settings folder is moved there once
 
 // Ctrl + / Ctrl - / Ctrl 0 change the text size (each aGolden page handles it), instead of Electron's own zoom
 app.on("web-contents-created", (_e, wc) => {
@@ -63,7 +64,7 @@ function createWindow() {
 
   win.loadFile(path.join(__dirname, "web", "index.html"));
 
-  require("./tray").attach(win, { name: "aGoldenNoise", ui: {"row": "plain", "spots": [["#settings", "append"]]} });   // the "Minimize to the system tray" switch
+  require("./tray").attach(win, { name: "aGoldenNoise", ui: {"row": "card", "spots": [["#aiCard", "after"]]} });   // the "Minimize to the system tray" switch
 }
 
 // ---- saving the sound file: you pick where (the USB key...), the page sends the bytes ----

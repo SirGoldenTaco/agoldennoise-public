@@ -62,13 +62,34 @@ The speaker limits (*Keep Randomize and Nudge inside what's safe for the speaker
 
 Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), which installs and updates every aGolden app.
 
+The .exe and the AppImage run from any folder you put them in, and you can move them any time: what the app keeps is in
+its own folder (see [Where it keeps things](#where-it-keeps-things)), never next to it.
+
+## Where it keeps things
+
+- **Windows:** everything the app keeps is in one folder of your own Windows account, `C:\Users\<you>\aGolden\aGoldenNoise`:
+  `Settings` (its settings, history, favorites, your speakers, your Claude key if you add one) and, if the app needs a helper program, `bin` (checked against its
+  SHA-256 before every start; nothing is run from a temporary folder). Only your account can open it, so each account
+  on a shared PC has its own.
+- **Linux:** the same, in `~/aGolden/aGoldenNoise`.
+- **Android:** settings and keys stay inside the app; a noise file goes where you save it.
+- **The .exe (or AppImage) can sit in any folder** and you can move it any time: nothing depends on where it is. It never
+  moves by itself.
+- **Coming from an earlier version:** its settings are moved here once from `%APPDATA%\aGoldenNoise` (Linux `~/.config/aGoldenNoise`);
+  the old folder is removed only after the copy is checked. A files folder an earlier version used that still holds
+  files keeps being used (nothing moves by itself).
+- **Keys (your Claude API key) are kept encrypted:** on Windows with Windows' own protection for your account (DPAPI), on Linux in the
+  system keyring (without a keyring: only while the app runs, so you enter it again next time), on Android in the Android Keystore.
+  One an earlier version kept in plain text is encrypted the first time it's read.
+- **Noise files** go where you save them (it suggests your Music folder).
+
 ## What it touches on your PC
 
 ### Windows
 | | |
 |---|---|
 | **Reads** | Nothing outside its own settings. |
-| **Writes** | The noise file where you save it (Windows suggests your Music folder), and `%APPDATA%\aGoldenNoise` (settings, history, favorites, your speakers, your Claude key if you add one). |
+| **Writes** | The noise file where you save it (Windows suggests your Music folder), and `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (settings, history, favorites, your speakers, your Claude key if you add one, encrypted). |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -76,7 +97,7 @@ Or install it from [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-publ
 | | |
 |---|---|
 | **Reads** | Nothing outside its own settings. |
-| **Writes** | `~/.config/aGoldenNoise` (settings, history, favorites, your speakers, your Claude key if you add one), and the noise file where you save it (it suggests your Music folder). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
+| **Writes** | `~/aGolden/aGoldenNoise/Settings` (settings, history, favorites, your speakers, your Claude key if you add one, encrypted), and the noise file where you save it (it suggests your Music folder). While an update you chose installs: the new `.AppImage` is downloaded next to the one you run and renamed over it. |
 | **Changes to your system** | Only if you turn on *Start when I sign in*: one file in `~/.config/autostart`, removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 
@@ -98,7 +119,19 @@ Everything else happens only when you use the feature:
 - **Update checks:** `api.github.com`: this repo's newest release, and its download when you update.
 - **Look up specs (optional):** the speaker brand / model you typed to `api.anthropic.com` (with Claude's web search) and your own Claude API key.
 
+- **The aGoldenHub card and bar** (Settings → aGoldenHub): the card shows one of the other public aGolden apps, with a link to
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Show the aGoldenHub bar at the bottom of the app** (off at first) adds a bar that goes through them. Both are
+  plain links: nothing is loaded or sent until you click one.
+
 That's the complete list of addresses in the code. There's no account, no ads, no analytics and no log server. A Claude API key, if you add one, stays on your device and goes only to `api.anthropic.com` (each answer costs a few cents on your own Claude Console account).
+
+## Pop-ups and command windows
+
+Every question and message is the app's own pop-up, in its own look. A command window shows only in two cases, and an
+in-app pop-up says so first, with what it does: while an update installs (**Update to v…**, **Force update**, or
+**Install right away when I press Check for updates**: Windows' own command prompt waits for the app to close, puts the
+new version in place of the old .exe, opens the app again and closes itself), and for **Reset the app** / **Uninstall**
+in the Danger zone (it finishes the job once the app has closed).
 
 ## Checking it yourself
 
@@ -137,17 +170,30 @@ That's the complete list of addresses in the code. There's no account, no ads, n
 
 ## Removing it
 
-> ⚠️ **Reset the app** and **Uninstall and delete its settings** can't be undone: they delete your history, favorites, saved speakers and your Claude key if you added one (noise files you saved stay). Plain **Uninstall** keeps them, so you get them back if you install the app again.
+> ⚠️ **Reset the app** and **Uninstall** can't be undone: they delete your history, favorites, saved speakers, your Claude key and its settings. **Files you saved stay** unless you tick the box below.
 
-**From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app asks once more and shows what will be deleted; nothing happens unless you say Yes. **Reset the app** deletes its settings and opens it again; **Uninstall** removes the app's own file (or, in an unzipped copy, only the files on its own list that are still exactly as built: same name, size and SHA-256), its Start menu shortcuts and starting with Windows; **Uninstall and delete its settings** does both. Folders go only if nothing else is left in them. One plain, visible command window does what only works once the app has closed. Files you saved with it always stay. On Android, Uninstall opens Android's own uninstall screen.
+**From the app:** Settings → **Danger zone** (dark red, folded until you open it). Press a button 3 times, then the app
+asks once more and shows exactly what goes and what stays; nothing happens unless you say Yes.
+
+- **Reset the app** empties its `Settings` folder and opens it again.
+- **Uninstall** removes its `Settings` and `bin`, its shortcuts and starting with Windows (Linux: at sign-in), then tells you
+  where the .exe is (it is deleted too only when it sits inside the app's folder; otherwise delete it yourself).
+  **Noise files you made stay**, unless you tick **Also delete my saved files (N files, X MB)** (unticked at first). A folder you
+  picked yourself always stays. The app's folder goes only if nothing is left in it.
 
 **By hand:**
 
-**Windows:** Close it (also from the tray), delete `aGoldenNoise.exe`, then `%APPDATA%\aGoldenNoise`. The noise files you made stay where you saved them.
+**Windows:** Close it (also from the tray) and delete `aGoldenNoise.exe` wherever you put it, then `C:\Users\<you>\aGolden\aGoldenNoise`
+(its `Files` folder holds what you saved: keep it if you want it). If you turned on *Start with Windows*, turn it off first.
 
-**Linux:** Close it (also from the tray) and delete `aGoldenNoise.AppImage`, then `~/.config/aGoldenNoise`. If you turned on *Start when I sign in*, turn it off first (or delete its file in `~/.config/autostart`).
+**Linux:** Close it (also from the tray) and delete `aGoldenNoise.AppImage`, then `~/aGolden/aGoldenNoise`. If you turned on *Start when I sign in*,
+turn it off first (or delete its file in `~/.config/autostart`). A key kept in your system keyring stays there until you remove
+it with your desktop's keyring app.
 
-**Android:** uninstall it like any app (long-press its icon → Uninstall); its data goes with it.
+**Android:** Settings → Danger zone → **Uninstall** (with the same box: when ticked, your saved files in
+`Documents/aGoldenApps/aGoldenNoise` are deleted right away, even if you then cancel Android's own uninstall), or uninstall it
+like any app (long-press its icon → Uninstall): its settings and keys go with it; files you saved in
+`Documents/aGoldenApps/aGoldenNoise` stay.
 
 ## Notes
 
