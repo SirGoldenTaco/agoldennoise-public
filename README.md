@@ -83,6 +83,8 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
   One an earlier version kept in plain text is encrypted the first time it's read.
 - **Noise files** go where you save them (it suggests your Music folder).
 
+**A note from aGoldenHub (Windows).** Only if you use [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) and click this app there while it is already open, and Windows won't let the Hub bring the window up itself (the app sits in the tray, for example): the Hub writes `C:\Users\<you>\aGolden\aGoldenNoise\Settings\raise.txt`, holding a time stamp and nothing else. The app looks for that file about twice a second, deletes it and brings its window to the front. If the app hasn't taken it after about a second, the Hub deletes it itself; the app also deletes a leftover one when it starts. Nothing is read from the note and nothing goes online.
+
 ## What it touches on your PC
 
 ### Windows
