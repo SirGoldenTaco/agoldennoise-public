@@ -1,6 +1,5 @@
 node_modules/
 desktop/dist/
 desktop/web/
-desktop/update-config.json
 android/.gradle/
 android/app/build/
