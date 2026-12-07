@@ -7,6 +7,18 @@ Free and open source. The downloads are built from the code in this repository b
 > [!WARNING]
 > **Used the wrong way, this can damage your speakers.** Hours of noise, especially brown noise with deep bass, loud volume or a low cut set lower than your speakers can play, push the woofer and the amplifier hard. They can overheat, crackle or be damaged for good. To stay safe: add your speakers under **My speakers** and turn on *Keep Randomize and Nudge inside what's safe for the speakers in use* (off at first), or, without speakers added, turn on *Keep the bass safe when no speakers are added* (Settings → Speakers, off at first), start at a low volume, and stop if you hear crackling, rattling or distortion (let them cool down before playing again). Speakers left playing for hours should be in an open, airy spot. You are responsible for the volume and settings you choose.
 
+## Languages
+
+[English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
+
+15 languages: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
+Українська, Türkçe, 日本語, 한국어, 简体中文 and 繁體中文. All but English were translated with a local AI model and then
+checked: a few lines may stay in English or read a little stiffly. Corrections welcome (open an issue).
+
+The app opens in your device's language when it has it, in English otherwise. **Settings → Language** changes it any
+time: a menu you can fold, with a search box, each language written in its own name. Every text is in the app itself
+(`web/lang/`): nothing is translated online and nothing is downloaded.
+
 ## Special thanks
 
 - **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): human brain, testing & ideas
@@ -134,6 +146,8 @@ in-app pop-up says so first, with what it does: while an update installs (**Upda
 **Install right away when I press Check for updates**: Windows' own command prompt waits for the app to close, puts the
 new version in place of the old .exe, opens the app again and closes itself), and for **Reset the app** / **Uninstall**
 in the Danger zone (it finishes the job once the app has closed).
+
+**Force close** (offered when you open a second copy while one is already open): if the open copy runs as administrator and Windows refuses to close it, a pop-up says so and asks first. Only after **Yes** does the app start Windows PowerShell once, without a window, to ask Windows for administrator rights (Windows shows its own question) and close that copy; nothing else is run. **No** leaves everything as it is.
 
 The **Quit …?** question (shown when **Ask before quitting** is on) has a **Don't ask again** box: ticking it and pressing **Quit** turns **Ask before quitting** off, and Settings turns it back on. No other pop-up has such a box; the Danger zone and anything that moves or deletes files ask every time.
 
