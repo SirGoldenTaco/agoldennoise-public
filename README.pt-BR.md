@@ -1,4 +1,4 @@
-<!-- source-sha256: 8e72b625225a69d7c84dff6c1a2e6ad39999486294487f0c194f7aab0e85243c -->
+<!-- source-sha256: f92a7265d82b215426cd41d9afec7c165d1dec4d18c221588cf1a4d7103bab35 -->
 > Esta página foi traduzida automaticamente e pode conter erros. A página em inglês é a referência: [README.md](README.md).
 
 # aGoldenNoise
@@ -23,7 +23,7 @@ qualquer momento: um menu que pode ser recolhido, com uma caixa de pesquisa, cad
 
 ## Agradecimentos especiais
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): cérebro humano, testes e ideias
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): cérebro humano, testes e ideias
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): cérebro humano, testes e ideias
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): cérebro humano, testes e ideias
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): cérebro humano, testes e ideias

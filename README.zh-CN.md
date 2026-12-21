@@ -1,4 +1,4 @@
-<!-- source-sha256: 8e72b625225a69d7c84dff6c1a2e6ad39999486294487f0c194f7aab0e85243c -->
+<!-- source-sha256: f92a7265d82b215426cd41d9afec7c165d1dec4d18c221588cf1a4d7103bab35 -->
 > 本页面为机器翻译，可能存在错误。以英文页面为准：[README.md](README.md)
 
 # aGoldenNoise
@@ -22,7 +22,7 @@
 
 ## 特别感谢
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): 人类大脑，测试与想法
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): 人类大脑，测试与想法
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): 人类大脑，测试与想法
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): 人类大脑，测试与想法
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): 人类大脑，测试与想法

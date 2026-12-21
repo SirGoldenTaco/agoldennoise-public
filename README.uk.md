@@ -1,4 +1,4 @@
-<!-- source-sha256: 8e72b625225a69d7c84dff6c1a2e6ad39999486294487f0c194f7aab0e85243c -->
+<!-- source-sha256: f92a7265d82b215426cd41d9afec7c165d1dec4d18c221588cf1a4d7103bab35 -->
 > Цю сторінку перекладено автоматично, вона може містити помилки. Основною є сторінка англійською: [README.md](README.md).
 
 # aGoldenNoise
@@ -21,7 +21,7 @@
 
 ## Особлива подяка
 
-- **Leyley** ([@blankedblaze-a11y](https://github.com/blankedblaze-a11y)): людський мозок, тестування та ідеї
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): людський мозок, тестування та ідеї
 - **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): людський мозок, тестування та ідеї
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): людський мозок, тестування та ідеї
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): людський мозок, тестування та ідеї
