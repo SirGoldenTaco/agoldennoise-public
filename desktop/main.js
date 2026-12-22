@@ -4,6 +4,7 @@ require("./self").clean();
 const { app, BrowserWindow, ipcMain, shell, dialog } = require("electron");
 require("electron").app.on("session-created", (s) => { try { s.setSpellCheckerEnabled(false); s.setSpellCheckerLanguages([]); } catch (e) {} });   // no spelling dictionary downloaded from Google when the app opens
 require("./home").setup();      // everything in C:\Users\<you>\aGolden\<app> (Settings, Files, bin), wherever the .exe is; the old settings folder is moved there once
+require("./backup").setup();      // Backup: the save icon next to Settings (kit backup.js)
 
 // Ctrl + / Ctrl - / Ctrl 0 change the text size (each aGolden page handles it), instead of Electron's own zoom
 app.on("web-contents-created", (_e, wc) => {
@@ -66,9 +67,35 @@ function createWindow() {
 // ---- saving the sound file: you pick where (the USB key...), the page sends the bytes ----
 const save = { fd: null, file: "", pending: [], stop: false };
 function saveClose() { if (save.fd !== null) { try { fs.closeSync(save.fd); } catch {} save.fd = null; } }
-ipcMain.handle("save-begin", async (e, name) => {
+/* Save to USB: the key is chosen once (its folder and which drive it is are kept in usb.json); after that the file goes
+   straight onto it, with no picker. "Plugged in" = that folder is there and it is still the same drive. */
+const usbFile = () => path.join(app.getPath("userData"), "usb.json");
+const usbRead = () => { try { return JSON.parse(fs.readFileSync(usbFile(), "utf8")) || {}; } catch { return {}; } };
+function usbState() {
+  const u = usbRead(); if (!u.path) return { path: "" };
+  let present = false, free = 0;
+  try { const st = fs.statSync(u.path); present = st.isDirectory() && (u.dev == null || String(st.dev) === String(u.dev)); } catch {}
+  if (present) { try { const f = fs.statfsSync(u.path); free = Number(f.bavail) * Number(f.bsize); } catch {} }
+  const root = path.parse(u.path).root, name = process.platform === "win32" ? root.replace(/\\$/, "") : path.basename(u.path) || u.path;
+  return { path: u.path, name, present, free };
+}
+ipcMain.handle("usb-get", () => usbState());
+ipcMain.handle("usb-choose", async (e) => {
+  const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), { title: "Choose your USB key (or a folder on it)", properties: ["openDirectory"] });
+  if (r.canceled || !r.filePaths[0]) return { ok: false };
+  let dev = null; try { dev = String(fs.statSync(r.filePaths[0]).dev); } catch {}
+  try { fs.writeFileSync(usbFile(), JSON.stringify({ path: r.filePaths[0], dev })); } catch { return { ok: false }; }
+  return { ok: true };
+});
+ipcMain.handle("save-begin", async (e, name, to) => {
   saveClose(); save.pending = []; save.stop = false;
   const ext = path.extname(name).slice(1) || "mp3";
+  if (to === "usb") {
+    const u = usbState(); if (!u.path || !u.present) return { ok: false, error: "nokey" };
+    const safe = String(name).replace(/[<>:"/\\|?*\x00-\x1f]/g, "_"), base = safe.slice(0, safe.length - ext.length - 1);
+    let file = path.join(u.path, safe); for (let k = 2; fs.existsSync(file) && k < 200; k++) file = path.join(u.path, base + " (" + k + ")." + ext);      // never writes over a file that is already there
+    try { save.fd = fs.openSync(file, "w"); save.file = file; return { ok: true, path: file }; } catch { return { ok: false, error: "open" }; }
+  }
   const r = await dialog.showSaveDialog(BrowserWindow.fromWebContents(e.sender), {
     title: "Save the sound file (pick your USB key to put it straight on it)",
     defaultPath: path.join(app.getPath("music"), name),
@@ -178,6 +205,10 @@ ipcMain.handle("update-install", async (e) => {
       spawn(target, [], { detached: true, stdio: "ignore" }).unref(); setTimeout(() => app.quit(), 300); return { ok: true };
     }
     // Swap the exe once this app has closed, then start the new version.
+    // the whole program or nothing (12-17 sweep): a dropped connection must never copy a cut-off file over the app
+    { let sz = -1, mz = ""; try { sz = fs.statSync(tmp).size; const fd = fs.openSync(tmp, "r"), b = Buffer.alloc(2); fs.readSync(fd, b, 0, 2, 0); fs.closeSync(fd); mz = b.toString("latin1"); } catch {}
+      if (sz <= 0 || (total && sz !== total) || mz !== (process.platform === "linux" ? "\x7fE" : "MZ")) { try { fs.rmSync(tmp, { force: true }); } catch {} return { ok: false, error: "incomplete" }; } }
+    if (/[%^&|<>!"]/.test(target) || /[%^&|<>!"]/.test(os.tmpdir())) return { ok: false, error: "odd-path" };      // these break the update script
     const script = path.join(os.tmpdir(), "aGoldenNoise-update.cmd");
     fs.writeFileSync(
       script,
@@ -206,5 +237,6 @@ ipcMain.handle("update-install", async (e) => {
 
 if (!require("./single").claim(app, "aGoldenNoise")) return;      // one copy at a time: a second one offers to show or force-close the open one
 app.on("second-instance", () => { const w = BrowserWindow.getAllWindows()[0]; if (w) { if (w.isMinimized()) w.restore(); w.show(); w.focus(); } });
+app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");   // the schedule (Settings → Play) starts the sound with no click
 app.whenReady().then(createWindow);
 app.on("window-all-closed", () => app.quit());

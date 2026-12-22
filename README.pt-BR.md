@@ -1,25 +1,24 @@
-<!-- source-sha256: f92a7265d82b215426cd41d9afec7c165d1dec4d18c221588cf1a4d7103bab35 -->
+<!-- source-sha256: 3d04fa3d28f73fd8a67272500b623b195feefe21a1ed060bf19fcacb10b87f35 -->
 > Esta página foi traduzida automaticamente e pode conter erros. A página em inglês é a referência: [README.md](README.md).
 
 # aGoldenNoise
 
-Cria um único arquivo de ruído longo (marrom, rosa, branco e mais) que entra em loop sem interrupção ou clique, em Windows, Linux e Android. Coloque-o em um pen drive e deixe seus alto-falantes tocá-lo em repetição.
+Cria um único arquivo de ruído longo (marrom, rosa, branco e outros) que faz loop sem lacunas ou cliques, no Windows, Linux e Android. Coloque-o em uma chave USB e deixe seus alto-falantes tocá-lo em repetição.
 
-Gratuito e de código aberto. Os downloads são construídos a partir do código neste repositório pelo GitHub, e você pode verificar isso por conta própria (veja [Checking it yourself](#checking-it-yourself)).
+Gratuito e de código aberto. Os downloads são gerados a partir do código deste repositório pelo GitHub, e você pode verificar isso por conta própria (veja [Verificando por conta própria](#checking-it-yourself)).
 
 > [!WARNING]
-> **Se usado incorretamente, isso pode danificar seus alto-falantes.** Horas de ruído, especialmente ruído marrom com graves profundos, volume alto ou um corte grave definido abaixo do que seus alto-falantes podem reproduzir, forçam o woofer e o amplificador. Eles podem superaquecer, estalar ou serem danificados permanentemente. Para se manter seguro: adicione seus alto-falantes em **My speakers** e ative *Keep Randomize and Nudge inside what's safe for the speakers in use* (desativado por padrão), ou, sem alto-falantes adicionados, ative *Keep the bass safe when no speakers are added* (Configurações → Speakers, desativado por padrão), comece com um volume baixo e pare se ouvir estalos, ruídos ou distorção (deixe-os esfriar antes de tocar novamente). Alto-falantes deixados tocando por horas devem estar em um local aberto e arejado. Você é responsável pelo volume e pelas configurações que escolher.
+> **Usado da maneira errada, isso pode danificar seus alto-falantes.** Horas de ruído, especialmente ruído marrom com graves profundos, volume alto ou um corte de graves definido abaixo do que seus alto-falantes podem reproduzir, sobrecarregam o woofer e o amplificador. Eles podem superaquecer, estalar ou ser danificados permanentemente. Para se manter seguro: adicione seus alto-falantes em **Meus alto-falantes** e ative *Manter Randomize e Nudge dentro do que é seguro para os alto-falantes em uso* (desativado inicialmente) ou, sem alto-falantes adicionados, ative *Manter os graves seguros quando nenhum alto-falante é adicionado* (Configurações → Alto-falantes, desativado inicialmente), comece com um volume baixo e pare se ouvir estalos, trepidações ou distorção (deixe-os esfriar antes de tocar novamente). Alto-falantes deixados tocando por horas devem estar em um local aberto e arejado. Você é responsável pelo volume e pelas configurações que escolher.
 
-## Languages
+## Idiomas
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 15 idiomas: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
-Українська, Türkçe, 日本語, 한국어, 简体中文 e 繁體中文. Todos exceto o English foram traduzidos com um modelo de IA local e então
+Українська, Türkçe, 日本語, 한국어, 简体中文 and 繁體中文. Todos, exceto o English, foram traduzidos com um modelo de IA local e depois
 verificados: algumas linhas podem permanecer em English ou soar um pouco rígidas. Correções são bem-vindas (abra uma issue).
 
-O app abre no idioma do seu dispositivo quando disponível, em English caso contrário. **Configurações → Idioma** permite alterá-lo a
-qualquer momento: um menu que pode ser recolhido, com uma caixa de pesquisa, cada idioma escrito em seu próprio nome. Todo o texto está dentro do app (`web/lang/`): nada é traduzido online e nada é baixado.
+O app abre no idioma do seu dispositivo, se disponível, ou em inglês caso contrário. **Configurações → Idioma** altera isso a qualquer momento: um menu que pode ser recolhido, com uma caixa de pesquisa, cada idioma escrito em seu próprio nome. Todo o texto está no próprio app (`web/lang/`): nada é traduzido online e nada é baixado.
 
 ## Agradecimentos especiais
 
@@ -28,129 +27,139 @@ qualquer momento: um menu que pode ser recolhido, com uma caixa de pesquisa, cad
 - **licorecoil** ([@licorecoil](https://github.com/licorecoil)): cérebro humano, testes e ideias
 - **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): cérebro humano, testes e ideias
 
-## Prévia
+## Pré-visualização
 
 <table>
-<tr><td align="center" valign="top"><a href="docs/screenshots/noise-make-dark.png"><img src="docs/screenshots/noise-make-dark.png" width="420" alt="Make a sound"></a><br><b>Criar um som</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-make-light.png"><img src="docs/screenshots/noise-make-light.png" width="420" alt="Light theme"></a><br><b>Tema claro</b></td></tr>
-<tr><td align="center" valign="top"><a href="docs/screenshots/noise-settings-dark.png"><img src="docs/screenshots/noise-settings-dark.png" width="420" alt="Settings"></a><br><b>Configurações</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-phone-amoled.png"><img src="docs/screenshots/noise-phone-amoled.png" width="220" alt="On Android (AMOLED)"></a><br><b>No Android (AMOLED)</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/noise-make-dark.png"><img src="docs/screenshots/noise-make-dark.png" width="420" alt="Criar um som"></a><br><b>Criar um som</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-make-light.png"><img src="docs/screenshots/noise-make-light.png" width="420" alt="Tema claro"></a><br><b>Tema claro</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/noise-settings-dark.png"><img src="docs/screenshots/noise-settings-dark.png" width="420" alt="Configurações"></a><br><b>Configurações</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-phone-amoled.png"><img src="docs/screenshots/noise-phone-amoled.png" width="220" alt="No Android (AMOLED)"></a><br><b>No Android (AMOLED)</b></td></tr>
 </table>
 
-<sub>As capturas de tela são a própria interface do aplicativo criada a partir deste código (o pequeno rótulo *Web* / *Android* ao lado do seu nome é o modo de visualização em que foram tiradas).</sub>
+<sub>As capturas de tela são a própria interface do aplicativo criada a partir deste código (o pequeno rótulo *Web* / *Android* ao lado do nome é o modo de pré-visualização em que foram tiradas).</sub>
 
 ## Primeira inicialização
 
-Na primeira vez que você abrir o aplicativo (e uma vez após uma atualização), um breve **Assistente de Configuração Inicial** percorre cada configuração, uma tela por vez. Nada muda a menos que você altere; **Pular o assistente de configuração inicial** deixa tudo como está, e Configurações → Assistente de Configuração Inicial → **Executar o assistente de configuração inicial novamente** o exibe novamente. **Perguntar antes de sair** (Configurações, desativado) faz com que o botão X e Sair perguntem primeiro.
+Na primeira vez que você abrir o aplicativo (e uma vez após uma atualização), um breve **Iniciar configuração** percorre cada configuração, uma tela de cada vez. Nada muda a menos que você mude; **Pular a configuração inicial** deixa tudo como está, e Configurações → Iniciar configuração → **Executar a configuração inicial novamente** exibe novamente. **Perguntar antes de sair** (Configurações, desativado) faz com que o X e Sair perguntem primeiro.
 
 ## O que ele faz
 
 - **Sete sons:** Profundo, Marrom, Rosa, Cinza, Branco, Azul e Violeta, com um controle deslizante de *Cor* (dB por oitava).
-- **Textura e forma:** Suave, Plano, Veludo ou Crepitação com *Densidade*; inclinação e caráter do filtro.
-- **🎲 Randomizar, 〰 Ajustar, Resetar:** e bloquear qualquer configuração (clique com o botão direito / toque longo) para que Randomizar a deixe em paz; **▶ Ouvir** uma prévia.
-- **Códigos de som:** cada som tem um código como `AGN1-…`: copie-o para manter ou compartilhar, cole um para recuperar suas configurações. O arquivo de um som personalizado é nomeado com seu código.
-- **Histórico:** com ★ favoritos.
-- **Qualquer duração, contínuo:** 1, 8, 10, 12 ou 24 horas ou sua própria duração, como MP3, MP3 de alta qualidade ou WAV.
-- **Meus alto-falantes (opcional):** adicione os seus manualmente ou procure suas especificações (com sua própria chave de API Claude); *Tornar seguro* mantém Randomizar e Ajustar dentro do que é seguro para eles.
-- **A IA permanece fora de vista até que você queira.** Configurações → **Mostrar recursos de IA** começa desativado: até que você o ative, nada sobre IA aparece em lugar nenhum no aplicativo, todas as configurações de IA estão desativadas e nada é enviado para uma IA.
-- **Mantenha os graves seguros quando nenhum alto-falante for adicionado (opcional, desativado):** Configurações → Alto-falantes. Enquanto estiver ligado e nenhum alto-falante estiver em uso, a prévia e o arquivo cortam os graves mais profundos abaixo de 40 Hz (uma linha abaixo de **Criar o arquivo** diz isso); sua configuração de Corte de graves não é alterada. Abaixo do que os alto-falantes podem reproduzir, os graves mais profundos não produzem som e apenas movem e aquecem o woofer.
-- **Atualizações:** *Verificar atualizações* (Configurações → Atualizações; Android: arraste para baixo). *Verificar atualizações quando o aplicativo abrir* é opcional. *Instalar imediatamente quando eu pressionar Verificar atualizações* (Configurações → Atualizações, desativado) instala uma versão que uma verificação iniciada por você encontra.
-- **Sua aparência:** Temas Claro, Escuro e AMOLED, tamanho do texto, opções da bandeja e *Iniciar com o Windows* (Linux: *Iniciar quando eu fizer login*), tudo desativado. No Linux, o ícone da bandeja precisa de suporte AppIndicator (no GNOME, uma extensão).
+- **Textura e forma:** Suave, Plano, Veludo ou Estalo com *Densidade*; inclinação e caráter do filtro.
+- **🎲 Aleatorizar, 〰 Ajustar, Restaurar:** e bloquear qualquer configuração (clique com o botão direito / toque longo) para que o Aleatorizar não a altere; **▶ Ouvir** uma prévia.
+- **Códigos de som:** cada som tem um código como `AGN1-…`: copie-o para guardar ou compartilhar, cole um para recuperar suas configurações. O arquivo de um som personalizado é nomeado com base em seu código.
+- **Histórico:** com favoritos ★.
+- **▶ Reproduzir a partir do app:** a aba Reproduzir toca o som atual sem arquivo e continua tocando na bandeja do sistema: volume, ⛶ Tela cheia e um temporizador de sono que faz o fade out. **Reproduzir em um horário, todos os dias** (desligado): de um horário a outro; o app precisa estar em execução (a bandeja conta), nada é instalado no Windows para acordá-lo. **Nota de resfriamento** (desligado): após 3 a 5 horas sem uma pausa, sugere uma pausa de 15 minutos e nunca para o som por conta própria.
+- **Misture um segundo som** com seu nível, e **🔁 Ouça a emenda do loop** (os últimos 3 segundos direto para os primeiros 3) antes de criar um arquivo.
+- **💾 Salvar em USB:** escolha sua pen drive uma vez; depois disso, o arquivo vai direto para ela, sem seletor de arquivo (o app avisa quando ela não está conectada).
+- **Qualquer duração, sem emendas:** 1, 8, 10, 12 ou 24 horas ou sua própria duração, como MP3, MP3 de alta qualidade ou WAV.
+- **Meus alto-falantes (opcional):** adicione os seus manualmente ou verifique suas especificações (✨ Verificar especificações: uma IA que pode pesquisar na web, Claude com sua própria chave); *Tornar seguro* mantém o Aleatorizar e o Ajustar dentro do que é seguro para eles.
+- **✨ IA (opcional, desligado: Configurações → IA/Internet começa em Desligado).** ✨ Verificar especificações precisa de uma que possa pesquisar na web (Claude). Quem responde é sua escolha: **Claude** (sua própria chave, `api.anthropic.com`), **OpenRouter** (sua própria chave, `openrouter.ai`; modelos gratuitos são executados por provedores que podem reter o que você envia, e o cartão diz isso), **Outro serviço** (qualquer endereço e chave compatíveis com OpenAI que você digitar) ou **Neste PC** (Ollama em `127.0.0.1:11434`: nada sai do seu computador). Cada cartão diz para onde vai e o que é enviado.
+- **A IA fica fora de vista até você querer.** Configurações → **Mostrar recursos de IA** começa desligado: até você ativá-lo, nada sobre IA aparece em lugar nenhum no app, todas as configurações de IA estão desligadas e nada é enviado para uma IA.
+- **Mantenha os graves seguros quando nenhum alto-falante é adicionado (opcional, desligado):** Configurações → Alto-falantes. Enquanto estiver ligado e nenhum alto-falante estiver em uso, a prévia e o arquivo cortam o grave mais profundo abaixo de 40 Hz (uma linha sob **Criar o arquivo** diz isso); sua própria configuração de Corte baixo não é alterada. Abaixo do que os alto-falantes podem reproduzir, o grave mais profundo não faz som e apenas move e aquece o woofer.
+- **Backup (opcional, desligado):** cópias das configurações deste app nos lugares que você escolher: uma pasta (pastas do OneDrive, Google Drive e Dropbox também funcionam), uma pen drive, ou WebDAV / Nextcloud (um endereço que você digita). Suas chaves vão para uma cópia apenas quando você a bloqueia com uma senha (AES-256-GCM).
+- **Configurações → Logs:** o app mantém uma lista curta de seus próprios erros apenas neste computador (`Settings\logs\errors.txt`, no máximo 512 KB); nada é enviado. **Exportar meus logs** salva uma cópia com seu nome de usuário, o nome deste computador, sua pasta inicial, e com e-mails e endereços de internet e chaves removidos, e mostra antes de você salvar.
+- **Atualizações:** *Verificar atualizações* (Configurações → Atualizações; Android: puxe para baixo). *Verificar atualizações ao abrir o app* é opcional. *Instalar imediatamente quando eu pressionar Verificar atualizações* (Configurações → Atualizações, desligado) instala uma versão que uma verificação iniciada por você encontra.
+- **Seu visual:** temas Claro, Escuro e AMOLED, tamanho do texto, opções da bandeja e *Iniciar com o Windows* (Linux: *Iniciar quando eu fizer login*), todos desligados. No Linux, o ícone da bandeja precisa de suporte a AppIndicator (no GNOME, uma extensão).
 
-**Tudo começa desativado.** Cada interruptor em Configurações está desativado na primeira vez que você o abre, e o aplicativo não entra online até que você pressione algo. O tema segue a configuração clara/escura do seu dispositivo até que você escolha um.
-Os limites do alto-falante (*Manter Randomizar e Ajustar dentro do que é seguro para os alto-falantes em uso*), *Manter os graves seguros quando nenhum alto-falante for adicionado* e cada bloqueio por alto-falante também começam desativados.
+**Tudo começa desligado.** Todas as chaves em Configurações estão desligadas na primeira vez que você abre o app, e o app não vai para a internet até você pressionar algo. O tema segue a configuração de claro / escuro do seu dispositivo até você escolher um.
+Os limites do alto-falante (*Manter Randomize e Nudge dentro do que é seguro para os alto-falantes em uso*), *Manter os graves seguros quando nenhum alto-falante é adicionado* e todos os bloqueios por alto-falante também começam desligados.
 
 ## Baixar e executar
 
 ### Windows 10 / 11 (64-bit)
-1. Baixe **`aGoldenNoise.exe`** da [última versão](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest).
-2. Execute-o. Nada para instalar.
-3. O arquivo não é assinado digitalmente (isso custa dinheiro a cada ano), então o Windows pode exibir *"O Windows protegeu seu computador"*: clique em **Mais informações → Executar de qualquer forma**. Para ter certeza de que o arquivo foi realmente construído a partir deste código, veja [Verificando por conta própria](#checking-it-yourself).
+1. Baixe **`aGoldenNoise.exe`** do [último lançamento](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest).
+2. Execute-o. Nada a instalar.
+3. O arquivo não possui assinatura de código (isso custa dinheiro todos os anos), então o Windows pode exibir *"O Windows protegeu seu PC"*: clique em **Mais informações → Executar assim mesmo**. Para ter certeza de que o arquivo foi realmente compilado a partir deste código, veja [Verificando por conta própria](#checking-it-yourself).
 
 ### Linux (64-bit)
 1. Baixe **`aGoldenNoise.AppImage`** da [última versão](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest).
-2. Torne-o executável: clique com o botão direito → Propriedades → *Permitir executar o arquivo como programa*, ou `chmod +x aGoldenNoise.AppImage`.
-3. Abra-o. Nada para instalar, sem necessidade de direitos de administrador. Se não abrir, inicie-o a partir de um terminal para ver o motivo; alguns sistemas precisam do FUSE 2 para AppImages (Ubuntu 24.04 ou mais recente: `sudo apt install libfuse2t64`).
+2. Torne-o executável: clique com o botão direito → Propriedades → *Permitir executar arquivo como programa*, ou `chmod +x aGoldenNoise.AppImage`.
+3. Abra-o. Nada para instalar, sem privilégios de administrador. Se não abrir, inicie-o a partir de um terminal para ver o motivo; alguns sistemas precisam do FUSE 2 para AppImages (Ubuntu 24.04 ou mais novo: `sudo apt install libfuse2t64`).
 
-### Android 8 ou mais recente
-1. Baixe **`aGoldenNoise.apk`** da [última versão](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest) no seu telefone.
+### Android 8 ou mais novo
+1. Baixe **`aGoldenNoise.apk`** da [última versão](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest) no seu celular.
 2. Abra-o e permita que seu navegador instale aplicativos quando o Android solicitar.
 3. Instale. As atualizações vêm apenas deste repositório.
 
-Ou instale a partir do [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), que instala e atualiza todos os aplicativos aGolden.
+Ou instale-o pelo [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), que instala e atualiza todos os aplicativos aGolden.
 
-O .exe e o AppImage são executados de qualquer pasta que você os colocar, e você pode movê-los a qualquer momento: o que o aplicativo mantém está em
-sua própria pasta (veja [Onde ele guarda as coisas](#where-it-keeps-things)), nunca ao lado dele.
+O .exe e o AppImage são executados a partir de qualquer pasta em que você os coloque, e você pode movê-los a qualquer momento: o que o aplicativo mantém está em
+sua própria pasta (veja [Onde ele guarda as coisas](#where-it-keeps-things)), nunca ao lado dela.
 
 ## Onde ele guarda as coisas
 
-- **Windows:** tudo que o app guarda fica em uma pasta da sua conta Windows, `C:\Users\<you>\aGolden\aGoldenNoise`:
-  `Settings` (suas configurações, histórico, favoritos, seus alto-falantes, sua chave Claude se você adicionar uma) e, se o app precisar de um programa auxiliar, `bin` (verificado com seu
-  SHA-256 antes de cada inicialização; nada é executado de uma pasta temporária). Somente sua conta pode abri-la, então cada conta
+- **Windows:** tudo o que o app guarda fica em uma única pasta da sua conta do Windows, `C:\Users\<you>\aGolden\aGoldenNoise`:
+  `Settings` (suas configurações, histórico, favoritos, seus alto-falantes, suas chaves de IA, se você adicionar alguma, a chave USB para a qual o Save to USB grava (`usb.json`), sua lista de erros (`logs`) e cópias de backup mantidas neste computador) e, se o app precisar de um programa auxiliar, `bin` (verificado contra seu
+  SHA-256 antes de cada inicialização; nada é executado a partir de uma pasta temporária). Apenas sua conta pode abri-la, então cada conta
   em um PC compartilhado tem a sua própria.
 - **Linux:** o mesmo, em `~/aGolden/aGoldenNoise`.
-- **Android:** configurações e chaves ficam dentro do app; um arquivo de ruído vai para onde você o salva.
+- **Android:** configurações e chaves ficam dentro do app; um arquivo de ruído vai para onde você o salvar.
 - **O .exe (ou AppImage) pode ficar em qualquer pasta** e você pode movê-lo a qualquer momento: nada depende de onde ele está. Ele nunca
   se move sozinho.
-- **Vindo de uma versão anterior:** suas configurações são movidas para cá uma vez de `%APPDATA%\aGoldenNoise` (Linux `~/.config/aGoldenNoise`);
-  a pasta antiga é removida somente após a cópia ser verificada. Uma pasta de arquivos que uma versão anterior usava e que ainda contém
+- **Vindo de uma versão anterior:** suas configurações são movidas para cá uma vez a partir de `%APPDATA%\aGoldenNoise` (Linux `~/.config/aGoldenNoise`);
+  a pasta antiga é removida apenas após a cópia ser verificada. Uma pasta de arquivos usada por uma versão anterior que ainda contém
   arquivos continua sendo usada (nada se move sozinho).
-- **Chaves (sua chave Claude API) são mantidas criptografadas:** no Windows com a própria proteção do Windows para sua conta (DPAPI), no Linux no
-  keyring do sistema (sem um keyring: apenas enquanto o app está em execução, então você a insere novamente na próxima vez), no Android no Android Keystore.
-  Uma chave de uma versão anterior mantida em texto simples é criptografada na primeira vez que é lida.
-- **Arquivos de ruído** vão para onde você os salva (ele sugere sua pasta Música).
+- **Chaves (suas chaves de IA) são mantidas criptografadas:** no Windows com a própria proteção do Windows para sua conta (DPAPI), no Linux no
+  cofre de chaves do sistema (sem cofre de chaves: apenas enquanto o app está em execução, então você insere novamente na próxima vez), no Android no Android Keystore.
+  Uma chave mantida em texto simples por uma versão anterior é criptografada na primeira vez que é lida.
+- **Arquivos de Ruído** vão para onde você os salva (ele sugere sua pasta Música).
 
-## O que ele afeta no seu PC
+## O que ele acessa no seu PC
 
 ### Windows
 | | |
 |---|---|
 | **Reads** | Nada fora de suas próprias configurações. |
-| **Notes from aGoldenHub** | Enquanto o app está rodando, ele verifica a cada dois segundos dois pequenos arquivos de anotação em sua própria pasta `Settings`: `quit.txt`, deixado por [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) antes de atualizar, desinstalar ou fechar o app, ou por uma segunda cópia deste app quando você escolhe **Forçar fechamento** (a cópia aberta então fecha da maneira normal), e `raise.txt`, deixado por aGoldenHub quando você clica no app lá enquanto ele já está aberto (ele vem para a frente). O app exclui a anotação e não lê nada dela; ele também exclui uma anotação restante quando inicia. Nada é enviado online. |
-| **Writes** | O arquivo de ruído onde você o salva (o Windows sugere sua pasta Música), e `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (configurações, histórico, favoritos, seus alto-falantes, sua chave Claude se você adicionar uma, criptografada). |
-| **Changes to Windows** | Apenas se você ativar *Iniciar com o Windows*: uma entrada na lista de inicialização do seu usuário (Gerenciador de Tarefas → Aplicativos de inicialização), removida quando você desativá-lo. |
-| **Administrator rights** | Nunca solicitado. |
+| **Notes from aGoldenHub** | Enquanto o app está em execução, ele verifica cerca de duas vezes por segundo dois pequenos arquivos de nota na própria pasta `Configurações`: `quit.txt`, deixado pelo [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) antes de atualizar, desinstalar ou fechar o app, ou por uma segunda cópia deste app quando você escolhe seu **Force close** (a cópia aberta então sai da maneira normal), e `raise.txt`, deixado pelo aGoldenHub quando você clica no app lá enquanto ele já está aberto (ele vem para a frente). O app exclui a nota e não lê nada dela; ele também exclui uma nota restante quando inicia. Nada vai para a internet. |
+| **Writes** | O arquivo de ruído onde você o salva (o Windows sugere sua pasta Música) e `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (configurações, histórico, favoritos, seus alto-falantes, sua chave Claude se você adicionar uma, criptografada). |
+| **Changes to Windows** | Apenas se você ativar *Start with Windows*: uma entrada na lista de inicialização do seu usuário (Gerenciador de Tarefas → Aplicativos de inicialização), removida quando você desativa. |
+| **Administrator rights** | Nunca solicitadas. |
 
 ### Linux
 | | |
 |---|---|
-| **Reads** | Nada fora de suas próprias configurações. |
-| **Writes** | `~/aGolden/aGoldenNoise/Settings` (configurações, histórico, favoritos, seus alto-falantes, sua chave Claude se você adicionar uma, criptografado) e o arquivo de ruído onde você o salva (sugere sua pasta Música). Durante uma atualização que você escolheu instalar: o novo `.AppImage` é baixado ao lado do que você está executando e o substitui. |
-| **Changes to your system** | Apenas se você ativar *Iniciar quando eu fizer login*: um arquivo em `~/.config/autostart`, removido quando você desativar. |
-| **Administrator rights** | Nunca solicitado. |
+| **Reads** | Nada fora de suas próprias Configurações. |
+| **Writes** | `~/aGolden/aGoldenNoise/Settings` (configurações, histórico, favoritos, seus alto-falantes, sua chave Claude se você adicionar uma, criptografada) e o arquivo de ruído onde você o salva (ele sugere sua pasta Música). Durante uma atualização que você escolhe instalar: o novo `.AppImage` é baixado ao lado do que você executa e renomeado por cima dele. |
+| **Changes to your system** | Apenas se você ativar *Start when I sign in*: um arquivo em `~/.config/autostart`, removido quando você o desativa. |
+| **Administrator rights** | Nunca solicitadas. |
 
 ### Android
 | | |
 |---|---|
-| **Lê** | Nada fora de suas próprias configurações. |
-| **Escreve** | O arquivo de ruído onde você o salva e seu próprio armazenamento privado. |
-| **Permissões** | Internet (verificações de atualização e pesquisa do alto-falante); instalar suas próprias atualizações (o Android pergunta). |
+| **Leituras** | Nada fora de suas próprias configurações. |
+| **Escritas** | O arquivo de ruído onde você o salva e seu próprio armazenamento privado. |
+| **Permissões** | Internet (verificações de atualização e consulta do alto-falante); instalação de suas próprias atualizações (o Android solicita). |
 
 ## O que ele envia pela internet
 
-**Por si só:** nada. Ele só verifica se há atualizações quando você pressiona *Verificar atualizações* (Windows e Linux) ou arrasta para baixo (Android), ou toda vez que ele abre se você ativar *Verificar atualizações quando o aplicativo abrir*. Ele nunca instala sozinho: você pressiona Atualizar, a menos que ative *Instalar imediatamente quando eu pressionar Verificar atualizações* (então uma verificação que você inicia instala o que encontra).
+**Por si só:** nada. Ele apenas verifica atualizações quando você pressiona *Verificar atualizações* (Windows e Linux) ou puxa para baixo (Android), ou a cada vez que abre se você ativar *Verificar atualizações ao abrir o app*. Ele nunca instala por conta própria: você pressiona Atualizar, a menos que ative *Instalar imediatamente quando eu pressionar Verificar atualizações* (então uma verificação que você inicia instala o que encontrar).
 
-- **No Windows,** o corretor ortográfico integrado está desativado, então nenhum dicionário de ortografia é baixado quando o aplicativo abre.
+- **No Windows,** o verificador de ortografia embutido está desativado, então nenhum dicionário de ortografia é baixado quando o app abre.
 
 Tudo o mais acontece apenas quando você usa o recurso:
 
-- **Verificações de atualização:** `github.com`: onde o endereço de "lançamento mais recente" deste repositório aponta (ou seja, a versão mais recente) e o link de download simples do arquivo quando você atualiza. O GitHub não conta nenhum dos dois para seu limite de hora em hora; se algum dia disser "muitos", o aplicativo informa a você o horário para tentar novamente.
-- **Pesquisar especificações (opcional):** a marca / modelo do alto-falante que você digitou para `api.anthropic.com` (com a pesquisa na web do Claude) e sua própria chave de API do Claude.
+- **Verificações de atualização:** `github.com`: onde o endereço de "última liberação" deste repositório aponta (que é a versão mais recente), e o link de download simples do arquivo quando você atualiza. O GitHub não conta nenhum dos dois contra seu limite horário; se ele disser "muitas requisições", o app informa a hora para tentar novamente.
+- **Verificar especificações (opcional):** a marca/modelo do alto-falante que você digitou para `api.anthropic.com` (com a busca web da Claude) e sua própria chave de API da Claude.
+- **✨ IA, quando você usa:** o que o botão ✨ diz que envia vai para a IA que você escolheu: `api.anthropic.com` (Claude), `openrouter.ai` (OpenRouter), o endereço que você digitou (Outro serviço) ou para fora deste computador (Neste PC, `127.0.0.1:11434`). **Testar** e **Atualizar** pedem a esse serviço sua lista de modelos.
+- **Backup para WebDAV / Nextcloud (apenas se você adicionar esse local):** a cópia das configurações vai para o endereço que você digitou, com o nome de usuário e a senha do app que você forneceu.
 
-- **O cartão e a barra aGoldenHub** (Configurações → aGoldenHub): o cartão mostra um dos outros aplicativos aGolden públicos, com um link para [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Mostrar a barra aGoldenHub na parte inferior do aplicativo** (desativado por padrão) adiciona uma barra que percorre eles. Ambos são links simples: nada é carregado ou enviado até que você clique em um.
+- **O cartão e a barra do aGoldenHub** (Configurações → aGoldenHub): o cartão mostra um dos outros apps públicos da aGolden, com um link para
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Mostrar a barra do aGoldenHub na parte inferior do app** (desativada inicialmente) adiciona uma barra que percorre esses apps. Ambos são
+  links simples: nada é carregado ou enviado até você clicar em um.
 
-Esta é a lista completa de endereços no código. Não há conta, sem anúncios, sem análises e sem servidor de registro. Uma chave de API do Claude, se você adicionar uma, permanece em seu dispositivo e vai apenas para `api.anthropic.com` (cada resposta custa alguns centavos em sua própria conta do Console Claude).
+Essa é a lista completa de endereços no código, incluindo os que você digita você mesmo. Não há conta, anúncios, análise ou servidor de logs. Uma chave de IA, se você adicionar uma, permanece no seu dispositivo e vai apenas para o serviço ao qual pertence (uma resposta da Claude custa alguns centavos na sua própria conta da Claude Console).
 
-## Pop-ups e janelas de comando
+## Pop-ups and command windows
 
-Toda pergunta e mensagem é uma pop-up própria do app, com sua própria aparência. Uma janela de comando aparece apenas em dois casos, e uma pop-up interna avisa antes, explicando o que faz: durante a instalação de uma atualização (**Atualizar para v…**, **Forçar atualização** ou **Instalar agora ao pressionar Verificar atualizações**: o prompt de comando do Windows aguarda o fechamento do app, coloca a nova versão no lugar do .exe antigo, abre o app novamente e fecha a si mesmo) e para **Restaurar o app** / **Desinstalar** na Zona de Perigo (ele finaliza o trabalho assim que o app for fechado).
+Cada pergunta e mensagem é um pop-up próprio do aplicativo, com sua própria aparência. Uma janela de comando aparece apenas em dois casos, e um pop-up interno do aplicativo avisa antes, explicando o que ela faz: durante a instalação de uma atualização (**Update to v…**, **Force update**, ou **Install right away when I press Check for updates**: o próprio prompt de comando do Windows aguarda o fechamento do aplicativo, substitui o antigo .exe pela nova versão, reabre o aplicativo e fecha-se automaticamente) e para **Reset the app** / **Uninstall** na Danger zone (ele conclui a tarefa após o fechamento do aplicativo).
 
-**Forçar fechamento** (oferecido ao abrir uma segunda cópia enquanto uma já está aberta): se a cópia aberta estiver rodando como administrador e o Windows se recusar a fechá-la, uma pop-up informa isso e pergunta primeiro. Somente após **Sim** o app inicia o Windows PowerShell uma vez, sem janela, para pedir ao Windows direitos de administrador (o Windows exibe sua própria pergunta) e fecha essa cópia; nada mais é executado. **Não** deixa tudo como está.
+**Force close** (oferecido quando você abre uma segunda cópia enquanto uma já está aberta): se a cópia aberta estiver executando como administrador e o Windows se recusar a fechá-la, um pop-up informa isso e pergunta primeiro. Somente após **Yes** o aplicativo inicia o Windows PowerShell uma vez, sem janela, para solicitar ao Windows permissões de administrador (o Windows exibe sua própria pergunta) e fechar aquela cópia; nada mais é executado. **No** mantém tudo como está.
 
-A pergunta **Sair…?** (exibida quando **Perguntar antes de sair** está ativada) tem uma caixa **Não perguntar novamente**: marcar essa caixa e pressionar **Sair** desativa **Perguntar antes de sair**, e as Configurações a reativam. Nenhuma outra pop-up tem essa caixa; a Zona de Perigo e qualquer coisa que mova ou exclua arquivos perguntam a cada vez.
+A pergunta **Quit …?** (exibida quando **Ask before quitting** está ativado) possui uma caixa **Don't ask again**: marcá-la e pressionar **Quit** desativa **Ask before quitting**, e as Configurações a reativam. Nenhum outro pop-up possui tal caixa; a Danger zone e qualquer ação que mova ou exclua arquivos perguntam sempre.
 
-## Verificando por si mesmo
+## Verifique você mesmo
 
-- **O código:** tudo que o app executa está neste repositório (`desktop/` e `web/` para Windows e Linux, `android/` para Android).
-- **Construído pelo GitHub:** cada lançamento é feito pelo GitHub Actions a partir deste código ([`.github/workflows/build.yml`](.github/workflows/build.yml)), nas próprias máquinas do GitHub; nada é enviado manualmente. Cada lançamento nomeia o commit e vincula ao build exato.
+- **O código:** tudo o que o app executa está neste repositório (`desktop/` e `web/` para Windows e Linux, `android/` para Android).
+- **Construído pelo GitHub:** cada release é gerada pelo GitHub Actions a partir deste código ([`.github/workflows/build.yml`](.github/workflows/build.yml)), nas próprias máquinas do GitHub; nada é enviado manualmente. Cada release indica o commit e faz link para o build exato.
 - **Atestações assinadas:** o GitHub assina um registro de qual build gerou cada arquivo. Com o [GitHub CLI](https://cli.github.com):
 
   ```
@@ -159,9 +168,9 @@ A pergunta **Sair…?** (exibida quando **Perguntar antes de sair** está ativad
   gh attestation verify aGoldenNoise.AppImage -R SirGoldenTaco/agoldennoise-public
   ```
 
-- **SHA-256 e VirusTotal:** cada lançamento lista o SHA-256 de cada arquivo e vincula a sua análise no VirusTotal (aproximadamente 70 mecanismos antivírus).
-- **Sem servidor de logs:** o aplicativo não possui endereço para enviar logs ou relatórios.
-- **A chave de assinatura do Android** pertence apenas às edições públicas do aGolden; o nome do seu certificado não identifica nenhuma pessoa (`CN=aGolden public edition`).
+- **SHA-256 and VirusTotal:** cada release lista o SHA-256 de cada arquivo e faz link para a varredura no VirusTotal (cerca de 70 motores de antivírus).
+- **Sem servidor de logs:** o aplicativo não possui nenhum endereço para enviar logs ou relatórios.
+- **A chave de assinatura do Android** pertence apenas às edições públicas do aGolden; seu certificado não nomeia nenhuma pessoa (`CN=aGolden public edition`).
 - **Compile você mesmo:** faça um fork do repositório e execute o workflow *Build apps*, ou no seu PC:
 
   Windows (Node.js 22):
@@ -173,7 +182,7 @@ A pergunta **Sair…?** (exibida quando **Perguntar antes de sair** está ativad
   npm run dist
   ```
 
-Linux (Node.js 22):
+  Linux (Node.js 22):
 
   ```
   cd desktop
@@ -182,56 +191,56 @@ Linux (Node.js 22):
   npm run dist:linux
   ```
 
-Android (JDK 17, Android SDK, Gradle 8.9):
+  Android (JDK 17, Android SDK, Gradle 8.9):
 
   ```
   cd android
   gradle :app:assembleRelease
   ```
 
-## Removing it
+## Removendo-o
 
-> ⚠️ **Reset the app** e **Uninstall** não podem ser desfeitos: eles excluem seu histórico, favoritos, alto-falantes salvos, sua chave Claude e suas configurações. **Arquivos que você salvou permanecem** a menos que você marque a caixa abaixo.
+> ⚠️ **Restaurar** e **Desinstalar** não podem ser desfeitos: eles apagam seu histórico, favoritos, falantes salvos, sua chave do Claude e suas configurações. **Os arquivos que você salvou permanecem**, a menos que você marque a caixa abaixo.
 
-**No app:** Configurações → **Zona de Perigo** (vermelho escuro, recolhido até que você o abra). Pressione um botão 3 vezes, então o app
-pergunta mais uma vez e mostra exatamente o que vai e o que permanece; nada acontece a menos que você diga Sim.
+**Pelo aplicativo:** Configurações → **Zona de perigo** (vermelho escuro, recolhida até você abri-la). Pressione um botão 3 vezes, então o aplicativo
+pergunta mais uma vez e mostra exatamente o que vai e o que fica; nada acontece a menos que você diga Sim.
 
-- **Reset the app** esvazia sua pasta `Settings` e a abre novamente.
-- **Uninstall** remove suas pastas `Settings` e `bin`, seus atalhos e ao iniciar com Windows (Linux: ao fazer login), então informa
-  onde o .exe está (ele também é excluído apenas quando estiver dentro da pasta do app; caso contrário, exclua-o você mesmo).
-  **Arquivos de ruído que você criou permanecem**, a menos que você marque **Também excluir meus arquivos salvos (N arquivos, X MB)** (desmarcado por padrão). Uma pasta que
-  você escolheu permanece sempre. A pasta do app só é excluída se não houver nada nela.
+- **Restaurar** esvazia sua pasta `Settings` e a abre novamente.
+- **Desinstalar** remove suas pastas `Settings` e `bin`, seus atalhos e o início com o Windows (Linux: ao fazer login), então informa
+  onde o .exe está (ele também é excluído apenas quando está dentro da pasta do aplicativo; caso contrário, exclua-o você mesmo).
+  **Os arquivos de Ruído que você criou permanecem**, a menos que você marque **Também excluir meus arquivos salvos (N arquivos, X MB)** (desmarcado inicialmente). Uma pasta que
+  você escolheu você mesmo sempre permanece. A pasta do aplicativo é removida apenas se nada ficar nela.
 
 **Manualmente:**
 
-**Windows:** Feche-o (também da bandeja) e exclua `aGoldenNoise.exe` onde quer que você o tenha colocado, então `C:\Users\<you>\aGolden\aGoldenNoise`
-(sua pasta `Files` contém o que você salvou: mantenha-a se quiser). Se você ativou *Iniciar com Windows*, desative-o primeiro.
+**Windows:** Feche-o (também da bandeja) e exclua `aGoldenNoise.exe` onde você o colocou, depois `C:\Users\<you>\aGolden\aGoldenNoise`
+(sua pasta `Files` contém o que você salvou: mantenha-a se quiser). Se você ativou *Iniciar com o Windows*, desative-o primeiro.
 
-**Linux:** Feche-o (também da bandeja) e exclua `aGoldenNoise.AppImage`, então `~/aGolden/aGoldenNoise`. Se você ativou *Iniciar ao fazer login*,
-desative-o primeiro (ou exclua seu arquivo em `~/.config/autostart`). Uma chave mantida no seu gerenciador de chaves do sistema permanece lá até que você a remova
-com o app de gerenciamento de chaves da sua área de trabalho.
+**Linux:** Feche-o (também da bandeja) e exclua `aGoldenNoise.AppImage`, depois `~/aGolden/aGoldenNoise`. Se você ativou *Iniciar quando eu fizer login*,
+desative-o primeiro (ou exclua seu arquivo em `~/.config/autostart`). Uma chave mantida em seu cofre de chaves do sistema permanece lá até você removê-la
+com o aplicativo de cofre de chaves do seu desktop.
 
-**Android:** Configurações → Zona de Perigo → **Uninstall** (com a mesma caixa: quando marcada, seus arquivos salvos em
-`Documents/aGoldenApps/aGoldenNoise` são excluídos imediatamente, mesmo que você então cancele a desinstalação do próprio Android), ou desinstale-o
-como qualquer app (pressione e segure seu ícone → Desinstalar): suas configurações e chaves são excluídas com ele; arquivos que você salvou em
+**Android:** Configurações → Zona de perigo → **Desinstalar** (com a mesma caixa: quando marcada, seus arquivos salvos em
+`Documents/aGoldenApps/aGoldenNoise` são excluídos imediatamente, mesmo que você cancele a desinstalação própria do Android depois), ou desinstale-o
+como qualquer aplicativo (pressione e segure seu ícone → Desinstalar): suas configurações e chaves vão com ele; os arquivos que você salvou em
 `Documents/aGoldenApps/aGoldenNoise` permanecem.
 
-## Notes
+## Observações
 
-- Windows 10 / 11 (64-bit), Linux (64-bit) e Android 8 ou mais recente.
+- Windows 10 / 11 (64 bits), Linux (64 bits) e Android 8 ou mais recente.
 - Arquivos WAV longos são muito grandes (centenas de MB por hora); MP3 é muito menor.
 - A codificação MP3 usa lamejs (LGPL, veja `web/lamejs-LICENSE.txt`).
-- Um projeto hobby, fornecido como está, sem garantia.
-- Encontrou um bug? [Abrir uma issue](../../issues/new/choose) (mantenha detalhes pessoais fora dele). Um problema de segurança? Veja [SECURITY.md](.github/SECURITY.md).
+- Um projeto de hobby, fornecido como está, sem garantia.
+- Encontrou um bug? [Abra uma issue](../../issues/new/choose) (mantenha detalhes pessoais fora dela). Um problema de segurança? Veja [SECURITY.md](.github/SECURITY.md).
 
 ## O que mudou
 
 Veja [CHANGELOG.md](CHANGELOG.md). Cada lançamento também lista os arquivos alterados desde o anterior, com um link para a comparação linha a linha.
 
-## Licence
+## Licença
 
 [MIT](LICENSE).
 
-## About
+## Sobre
 
-Cria um único arquivo longo de ruído marrom, rosa ou branco que entra em loop sem interrupção ou clique, no Windows, Linux e Android. Sem conta, sem rastreamento.
+Gera um único arquivo longo de ruído marrom, rosa ou branco que faz loop sem lacunas ou estalos, no Windows, Linux e Android. Sem conta, sem rastreamento.

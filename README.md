@@ -46,10 +46,16 @@ The first time you open it (and once after an update), a short **Start setup** g
 - **🎲 Randomize, 〰 Nudge, Reset:** and lock any setting (right-click / long-press) so Randomize leaves it alone; **▶ Listen** to a preview.
 - **Sound codes:** every sound has a code like `AGN1-…`: copy it to keep or share it, paste one to get its settings back. A custom sound's file is named after its code.
 - **History:** with ★ favorites.
+- **▶ Play it from the app:** the Play tab plays the current sound with no file and keeps playing in the system tray: volume, ⛶ Fullscreen and a sleep timer that fades out. **Play on a schedule, every day** (off): from one time to another; the app has to be running (the tray counts), nothing is installed in Windows to wake it. **Cool-down note** (off): after 3 to 5 hours without a stop it suggests a 15 minute pause, and never stops the sound by itself.
+- **Mix a second sound** with its level, and **🔁 Hear the loop seam** (the last 3 seconds straight into the first 3) before making a file.
+- **💾 Save to USB:** choose your USB key once; after that the file goes straight onto it, with no file picker (the app says so when it isn't plugged in).
 - **Any length, seamless:** 1, 8, 10, 12 or 24 hours or your own length, as MP3, high-quality MP3 or WAV.
-- **My speakers (optional):** add yours by hand or look up their specifications (with your own Claude API key); *Make it safe* keeps Randomize and Nudge inside what's safe for them.
+- **My speakers (optional):** add yours by hand or look up their specifications (✨ Look up specs: an AI that can search the web, Claude with your own key); *Make it safe* keeps Randomize and Nudge inside what's safe for them.
+- **✨ AI (optional, off: Settings → AI/Internet starts at Off).** ✨ Look up specs needs one that can search the web (Claude). Who answers is your pick: **Claude** (your own key, `api.anthropic.com`), **OpenRouter** (your own key, `openrouter.ai`; free models are run by providers that may keep what you send, and the card says so), **Other service** (any OpenAI-compatible address and key you type) or **On this PC** (Ollama at `127.0.0.1:11434`: nothing leaves your computer). Each card says where it goes and what is sent.
 - **AI stays out of sight until you want it.** Settings → **Show AI features** starts off: until you turn it on, nothing about AI shows anywhere in the app, every AI setting is off, and nothing is ever sent to an AI.
 - **Keep the bass safe when no speakers are added (optional, off):** Settings → Speakers. While it's on and no speakers are in use, the preview and the file cut the deepest bass below 40 Hz (a line under **Create the file** says so); your Low cut setting itself isn't changed. Below what speakers can play, the deepest bass makes no sound and only moves and heats the woofer.
+- **Backup (optional, off):** copies of this app's settings in the places you pick: a folder (OneDrive, Google Drive and Dropbox folders work too), a USB key, or WebDAV / Nextcloud (an address you type). Your keys go in a copy only when you lock it with a password (AES-256-GCM).
+- **Settings → Logs:** the app keeps a short list of its own errors on this computer only (`Settings\logs\errors.txt`, at most 512 KB); nothing is sent. **Export my logs** saves a copy with your user name, this computer's name, your home folder, email and internet addresses and keys taken out, and shows it before you save it.
 - **Updates:** *Check for updates* (Settings → Updates; Android: pull down). *Check for updates when the app opens* is optional. *Install right away when I press Check for updates* (Settings → Updates, off) installs a version that a check you started finds.
 - **Your look:** Light, Dark and AMOLED themes, text size, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
 
@@ -81,7 +87,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 ## Where it keeps things
 
 - **Windows:** everything the app keeps is in one folder of your own Windows account, `C:\Users\<you>\aGolden\aGoldenNoise`:
-  `Settings` (its settings, history, favorites, your speakers, your Claude key if you add one) and, if the app needs a helper program, `bin` (checked against its
+  `Settings` (its settings, history, favorites, your speakers, your AI keys if you add any, which USB key Save to USB writes to (`usb.json`), its error list (`logs`) and backup copies kept on this computer) and, if the app needs a helper program, `bin` (checked against its
   SHA-256 before every start; nothing is run from a temporary folder). Only your account can open it, so each account
   on a shared PC has its own.
 - **Linux:** the same, in `~/aGolden/aGoldenNoise`.
@@ -91,7 +97,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 - **Coming from an earlier version:** its settings are moved here once from `%APPDATA%\aGoldenNoise` (Linux `~/.config/aGoldenNoise`);
   the old folder is removed only after the copy is checked. A files folder an earlier version used that still holds
   files keeps being used (nothing moves by itself).
-- **Keys (your Claude API key) are kept encrypted:** on Windows with Windows' own protection for your account (DPAPI), on Linux in the
+- **Keys (your AI keys) are kept encrypted:** on Windows with Windows' own protection for your account (DPAPI), on Linux in the
   system keyring (without a keyring: only while the app runs, so you enter it again next time), on Android in the Android Keystore.
   One an earlier version kept in plain text is encrypted the first time it's read.
 - **Noise files** go where you save them (it suggests your Music folder).
@@ -132,12 +138,14 @@ Everything else happens only when you use the feature:
 
 - **Update checks:** `github.com`: where this repo's "newest release" address points (that is the newest version), and the file's plain download link when you update. GitHub doesn't count either one against its hourly limit; if it ever says "too many", the app tells you the time to try again.
 - **Look up specs (optional):** the speaker brand / model you typed to `api.anthropic.com` (with Claude's web search) and your own Claude API key.
+- **✨ AI, when you use it:** what the ✨ button says it sends goes to the AI you picked: `api.anthropic.com` (Claude), `openrouter.ai` (OpenRouter), the address you typed (Other service), or nowhere off this computer (On this PC, `127.0.0.1:11434`). **Test** and **Refresh** ask that service for its list of models.
+- **Backup to WebDAV / Nextcloud (only if you add that place):** the settings copy goes to the address you typed, with the user name and app password you gave.
 
 - **The aGoldenHub card and bar** (Settings → aGoldenHub): the card shows one of the other public aGolden apps, with a link to
   [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Show the aGoldenHub bar at the bottom of the app** (off at first) adds a bar that goes through them. Both are
   plain links: nothing is loaded or sent until you click one.
 
-That's the complete list of addresses in the code. There's no account, no ads, no analytics and no log server. A Claude API key, if you add one, stays on your device and goes only to `api.anthropic.com` (each answer costs a few cents on your own Claude Console account).
+That's the complete list of addresses in the code, with the ones you type yourself. There's no account, no ads, no analytics and no log server. An AI key, if you add one, stays on your device and goes only to the service it belongs to (a Claude answer costs a few cents on your own Claude Console account).
 
 ## Pop-ups and command windows
 

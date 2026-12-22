@@ -1,149 +1,161 @@
-<!-- source-sha256: f92a7265d82b215426cd41d9afec7c165d1dec4d18c221588cf1a4d7103bab35 -->
+<!-- source-sha256: 3d04fa3d28f73fd8a67272500b623b195feefe21a1ed060bf19fcacb10b87f35 -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
 
 # aGoldenNoise
 
-Windows, Linux ve Android'de boşluk veya tıklama olmadan sürekli döngüde çalan uzun bir gürültü dosyası (kahverengi, pembe, beyaz ve daha fazlası) oluşturur. Bir USB belleğe koyun ve hoparlörlerinizin tekrar tekrar çalmasına izin verin.
+Windows, Linux ve Android'de kesintisiz ve tıkırtısız döngüde çalınabilen tek bir uzun gürültü dosyası (kahverengi, pembe, beyaz ve daha fazlası) oluşturur. USB belleğe koyun ve hoparlörlerinizin bunu tekrar tekrar çalmasına izin verin.
 
-Ücretsiz ve açık kaynaklıdır. İndirmeler, bu depodaki koddan GitHub tarafından oluşturulmuştur ve bunu kendiniz kontrol edebilirsiniz ([Kendiniz Kontrol Etme](#checking-it-yourself)).
+Ücretsiz ve açık kaynaklıdır. İndirmeler, bu depodaki koddan GitHub tarafından derlenir ve bunu kendiniz de kontrol edebilirsiniz (bkz. [Kendiniz kontrol edin](#checking-it-yourself)).
 
 > [!WARNING]
-> **Yanlış kullanıldığında, hoparlörlerinize zarar verebilir.** Özellikle derin baslara sahip kahverengi gürültü, yüksek ses veya hoparlörlerinizin çalabileceğinden daha düşük bir alçak kesim ayarı gibi saatlerce süren gürültü, woofer'ı ve amplifikatörü zorlar. Aşırı ısınabilir, cızırdama yapabilir veya kalıcı olarak hasar görebilir. Güvenli kalmak için: hoparlörlerinizi **Hoparlörlerim** bölümüne ekleyin ve *Kullanılan hoparlörler için güvenli sınırlar içinde rastgeleleştirme ve hafif ayarlamayı etkinleştir* (başlangıçta kapalı) seçeneğini açın veya hoparlör eklenmediyse *Hoparlör eklenmediğinde bası güvenli tut* (Ayarlar → Hoparlörler, başlangıçta kapalı) seçeneğini açın, düşük bir ses seviyesinden başlayın ve cızırdama, tıkırtı veya bozulma duyarsanız durun (tekrar çalmadan önce soğumasına izin verin). Saatlerce çalmaya bırakılan hoparlörler açık ve havadar bir yerde olmalıdır. Seçtiğiniz ses seviyesi ve ayarlardan siz sorumlusunuz.
+> **Yanlış kullanıldığında hoparlörlerinize zarar verebilir.** Saatlerce gürültü, özellikle derin baslı kahverengi gürültü, yüksek ses veya hoparlörlerinizin çalabileceğinden daha düşük ayarlanmış bir kesme frekansı, woofer'ı ve amplifikatörü zorlar. Aşırı ısınabilir, çatırtı yapabilir veya kalıcı olarak hasar görebilir. Güvenli kalmak için: hoparlörlerinizi **Hoparlörlerim** altında ekleyin ve *Kullanılan hoparlörler için güvenli sınırlar içinde Randomize ve Nudge'u koru* seçeneğini açın (ilk olarak kapalıdır) veya, eklenmiş hoparlör yoksa, *Hoparlör eklenmediğinde bası güvenli tut* seçeneğini açın (Ayarlar → Hoparlörler, ilk olarak kapalıdır), düşük sesle başlayın ve çatırtı, gıcırtı veya bozulma duyarsanız durdurun (tekrar çalmadan önce soğumalarına izin verin). Saatlerce çalmaya bırakılan hoparlörler açık ve havadar bir alanda olmalıdır. Seçtiğiniz ses düzeyi ve ayarlardan siz sorumlusunuz.
 
-## Languages
+## Diller
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 15 dil: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
-Українська, Türkçe, 日本語, 한국어, 简体中文 ve 繁體中文. English dışındaki tüm diller yerel bir yapay zeka modeliyle çevrildi ve ardından
-kontrol edildi: birkaç satır İngilizce kalabilir veya biraz garip okunabilir. Düzeltmeler bekliyoruz (bir sorun açın).
+Українська, Türkçe, 日本語, 한국어, 简体中文 ve 繁體中文. English dışındaki tüm diller yerel bir yapay zeka modeliyle çevrildikten sonra
+kontrol edildi: birkaç satır İngilizce kalabilir veya biraz sert okunabilir. Düzeltmeler memnuniyetle karşılanır (bir issue açın).
 
-Uygulama, cihazınızda varsa cihazınızın dilinde açılır, aksi takdirde İngilizce olarak açılır. **Ayarlar → Dil** istediğiniz zaman değiştirir: bir arama kutusu içeren, katlanabilir bir menü, her dil kendi adıyla yazılmıştır. Tüm metin uygulamanın kendisindedir (`web/lang/`): hiçbir şey çevrimiçi çevrilmez ve hiçbir şey indirilmez.
+Uygulama, cihazınızın diline sahipse o dilde, yoksa İngilizce olarak açılır. **Ayarlar → Dil** bunu her zaman değiştirir: katlanabilir bir menü, bir arama kutusu ve her dil kendi adıyla yazılmış. Tüm metinler uygulamanın kendisinde (`web/lang/`): çevrimiçi çeviri yapılmaz ve hiçbir şey indirilmez.
 
-## Özel Teşekkürler
+## Özel teşekkürler
 
-- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): insan beyni, testler ve fikirler
-- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): insan beyni, testler ve fikirler
-- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): insan beyni, testler ve fikirler
-- **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): insan beyni, testler ve fikirler
+- **Leyley** ([@ThatGirlLeyley](https://github.com/ThatGirlLeyley)): insan beyni, test ve fikirler
+- **ryuuko-kryoto** ([@ryuuko-kryoto](https://github.com/ryuuko-kryoto)): insan beyni, test ve fikirler
+- **licorecoil** ([@licorecoil](https://github.com/licorecoil)): insan beyni, test ve fikirler
+- **paranoid.K** ([@ParanoidKryoTo](https://github.com/ParanoidKryoTo)): insan beyni, test ve fikirler
 
 ## Önizleme
 
 <table>
-<tr><td align="center" valign="top"><a href="docs/screenshots/noise-make-dark.png"><img src="docs/screenshots/noise-make-dark.png" width="420" alt="Ses Üret"></a><br><b>Ses Üret</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-make-light.png"><img src="docs/screenshots/noise-make-light.png" width="420" alt="Açık Tema"></a><br><b>Açık Tema</b></td></tr>
-<tr><td align="center" valign="top"><a href="docs/screenshots/noise-settings-dark.png"><img src="docs/screenshots/noise-settings-dark.png" width="420" alt="Ayarlar"></a><br><b>Ayarlar</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-phone-amoled.png"><img src="docs/screenshots/noise-phone-amoled.png" width="220" alt="Android'de (AMOLED)"></a><br><b>Android'de (AMOLED)</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/noise-make-dark.png"><img src="docs/screenshots/noise-make-dark.png" width="420" alt="Bir ses oluştur"></a><br><b>Bir ses oluştur</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-make-light.png"><img src="docs/screenshots/noise-make-light.png" width="420" alt="Açık tema"></a><br><b>Açık tema</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/noise-settings-dark.png"><img src="docs/screenshots/noise-settings-dark.png" width="420" alt="Ayarlar"></a><br><b>Ayarlar</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-phone-amoled.png"><img src="docs/screenshots/noise-phone-amoled.png" width="220" alt="Android'da (AMOLED)"></a><br><b>Android'da (AMOLED)</b></td></tr>
 </table>
 
-<sub>Ekran görüntüleri, bu koddan oluşturulan uygulamanın kendi arayüzüdür (adının yanındaki küçük *Web* / *Android* etiketi, çekildikleri önizleme modudur).</sub>
+<sub>Ekran görüntüleri, bu kodla oluşturulan uygulamanın kendi arayüzüdür (adının yanındaki küçük *Web* / *Android* etiketi, görüntülerin alındığı önizleme modudur).</sub>
 
-## İlk Başlatma
+## İlk başlatma
 
-Uygulamayı ilk açışınızda (ve bir güncellemeden sonra bir kez), kısa bir **Başlangıç Ayarı** her ayarı tek tek ekranlarda size sunar. Değiştirmediğiniz sürece hiçbir şey değişmez; **Başlangıç Ayarını Atla** her şeyi olduğu gibi bırakır ve Ayarlar → Başlangıç Ayarı → **Başlangıç Ayarını Tekrar Çalıştır** tekrar gösterir. **Çıkışta Onayla** (Ayarlar, kapalı) X ve Çıkış'ın önce sormasını sağlar.
+İlk kez açtığınızda (ve bir güncellemeden sonra bir kez daha), kısa bir **Başlangıç kurulumu** her ayarı tek tek, ekran ekran işler. Değiştirmedikçe hiçbir şey değişmez; **Başlangıç kurulumunu atla** her şeyi olduğu gibi bırakır ve Ayarlar → Başlangıç kurulumu → **Başlangıç kurulumunu tekrar çalıştır** bunu tekrar gösterir. **Çıkıştan önce sor** (Ayarlar, kapalı) X ve Çıkış'a önce sormayı sağlar.
 
-## Ne İşe Yarar
+## Ne işe yarar
 
-- **Yedi ses:** Derin, Kahverengi, Pembe, Gri, Beyaz, Mavi ve Mor, *Renk* kaydırıcısı (oktav başına dB) ile.
-- **Doku ve şekil:** Pürüzsüz, Düz, Kadife veya Çatırdama; *Yoğunluk*; filtre dikliği ve karakter.
-- **🎲 Rastgeleleştir, 〰 İt, Sıfırla:** ve herhangi bir ayarı kilitleyin (sağ tıklayın / uzun basın) böylece Rastgeleleştir onu yalnız bıraksın; **▶ Dinle** önizleme için.
-- **Ses kodları:** her ses `AGN1-…` gibi bir koda sahiptir: kaydetmek veya paylaşmak için kopyalayın, ayarlarını geri getirmek için bir kod yapıştırın. Özel bir sesin dosyası, koduna göre adlandırılır.
+- **Yedi ses:** Derin, Kahverengi, Pembe, Gri, Beyaz, Mavi ve Mor, bir *Renk* kaydırıcısıyla (oktav başına dB).
+- **Doku ve şekil:** Pürüzsüz, Düz, Kadife veya Çatırtı, *Yoğunluk* ile; filtre eğimi ve karakteri.
+- **🎲 Rastgeleleştir, 〰 Ayarla, Sıfırla:** ve herhangi bir ayarı kilitleyin (sağ tık / uzun basma) ki Rastgeleleştir onu değiştirmesin; önizlemeyi dinlemek için **▶ Dinle**.
+- **Ses kodları:** her sesin `AGN1-…` gibi bir kodu vardır: kaydetmek veya paylaşmak için kopyalayın, ayarlarını geri almak için bir kodu yapıştırın. Özel bir sesin dosyası koduna göre adlandırılır.
 - **Geçmiş:** ★ favorilerle.
-- **Her uzunlukta, kesintisiz:** 1, 8, 10, 12 veya 24 saat veya kendi uzunluğunuz, MP3, yüksek kaliteli MP3 veya WAV olarak.
-- **Hoparlörlerim (isteğe bağlı):** hoparlörlerinizi elle ekleyin veya özelliklerini arayın (kendi Claude API anahtarınızla); *Güvenli hale getir* Rastgeleleştir ve İt'i onlar için güvenli olanın içinde tutar.
-- **AI, istediğiniz zamana kadar gözden uzak kalır.** Ayarlar → **AI özelliklerini göster** başlangıçta kapalıdır: siz açana kadar uygulamada hiçbir yerde AI görünmez, her AI ayarı kapalıdır ve hiçbir şey asla bir AI'ye gönderilmez.
-- **Hoparlör eklenmediğinde bası güvenli tutun (isteğe bağlı, kapalı):** Ayarlar → Hoparlörler. Açıkken ve hoparlör kullanılmadığında, önizleme ve dosya en derin bası 40 Hz'nin altında keser (**Dosyayı oluştur** altındaki bir satır bunu söyler); Kendi Düşük kesme ayarınız değişmez. Hoparlörlerin çalabileceği şeyin altında, en derin bas ses çıkarmaz ve yalnızca wooferi hareket ettirir ve ısıtır.
-- **Güncellemeler:** *Güncellemeleri kontrol et* (Ayarlar → Güncellemeler; Android: aşağı çekin). *Uygulama açıldığında güncellemeleri kontrol et* isteğe bağlıdır. *Güncellemeleri kontrol ettiğimde hemen yükle* (Ayarlar → Güncellemeler, kapalı) başlattığınız bir kontrolün bulduğu bir sürümü yükler.
-- **Görünümünüz:** Açık, Koyu ve AMOLED temaları, metin boyutu, tepsi seçenekleri ve *Windows ile Başlat* (Linux: *Oturum açtığımda başlat*), hepsi kapalı. Linux'ta tepsi simgesi AppIndicator desteği gerektirir (GNOME'da bir uzantı).
+- **▶ Uygulamadan çalın:** Çal sekmesi, dosya olmadan mevcut sesi çalar ve sistem tepsisinde çalmaya devam eder: ses düzeyi, ⛶ Tam ekran ve kademeli olarak kısarak kapanan bir uyku zamanlayıcısı. **Her gün, zamanlamaya göre çal** (kapalı): bir saatten diğerine; uygulamanın çalışıyor olması gerekir (tepe sayacı), Windows'ta uyandırmak için hiçbir şey kurulmaz. **Soğuma notu** (kapalı): 3 ila 5 saat boyunca durdurulmadan sonra 15 dakikalık bir mola önerir ve asla sesi kendiliğinden durdurmaz.
+- **İkinci bir ses karıştırın** düzeyiyle ve dosya oluşturmadan önce **🔁 Döngü dikişini duyun** (son 3 saniye doğrudan ilk 3 saniyeye).
+- **💾 USB'ye kaydet:** USB anahtarınızı bir kez seçin; sonrasında dosya doğrudan üzerine gider, dosya seçici olmadan (takılı değilse uygulama bunu belirtir).
+- **Herhangi bir uzunluk, dikişsiz:** 1, 8, 10, 12 veya 24 saat veya kendi uzunluğunuz, MP3, yüksek kaliteli MP3 veya WAV olarak.
+- **Hoparlörlerim (isteğe bağlı):** kendi hoparlörlerinizi elle ekleyin veya spesifikasyonlarını kontrol edin (✨ Özellikleri kontrol et: web'de arama yapabilecek bir yapay zeka, kendi anahtarınızla Claude); *Güvenli hale getir*, Rastgeleleştir ve Ayarla işlemlerini onlar için güvenli olan sınırlar içinde tutar.
+- **✨ Yapay Zeka (isteğe bağlı, kapalı: Ayarlar → Yapay Zeka/İnternet Kapalı olarak başlar).** ✨ Özellikleri kontrol et, web'de arama yapabilen bir yapay zeka gerektirir (Claude). Kimin yanıt vereceğini siz seçersiniz: **Claude** (kendi anahtarınız, `api.anthropic.com`), **OpenRouter** (kendi anahtarınız, `openrouter.ai`; ücretsiz modeller, gönderdiklerinizi saklayabilecek sağlayıcılar tarafından çalıştırılır ve kartta bu belirtilir), **Diğer hizmet** (girdiğiniz herhangi bir OpenAI uyumlu adres ve anahtar) veya **Bu bilgisayarda** (Ollama `127.0.0.1:11434`'te: hiçbir şey bilgisayarınızdan çıkmaz). Her kart nereye gittiğini ve neyin gönderildiğini belirtir.
+- **Yapay Zeka, istemediğiniz sürece görünmez kalır.** Ayarlar → **Yapay Zeka özelliklerini göster** kapalı olarak başlar: açana kadar, uygulamanın hiçbir yerinde yapay zekaya dair hiçbir şey görünmez, tüm yapay zeka ayarları kapalıdır ve hiçbir zaman bir yapay zekaya hiçbir şey gönderilmez.
+- **Hoparlör eklenmediğinde bası güvenli tutun (isteğe bağlı, kapalı):** Ayarlar → Hoparlörler. Açıkken ve hoparlör kullanılmadığında, önizleme ve dosya 40 Hz'in altındaki en derin bası keser (**Dosyayı oluştur** altında bir satır bunu belirtir); kendi Düşük kesim ayarınız değiştirilmez. Hoparlörlerin çalabileceğinin altında, en derin bas ses yapmaz ve sadece woofer'ı hareket ettirir ve ısıtır.
+- **Yedekleme (isteğe bağlı, kapalı):** bu uygulamanın ayarlarının kopyaları, seçtiğiniz yerlerde: bir klasör (OneDrive, Google Drive ve Dropbox klasörleri de çalışır), bir USB anahtarı veya WebDAV / Nextcloud (girdiğiniz bir adres). Anahtarlarınız, bir şifreyle kilitlediğinizde yalnızca bir kopyada saklanır (AES-256-GCM).
+- **Ayarlar → Kayıtlar:** uygulama, kendi hatalarının kısa bir listesini yalnızca bu bilgisayarda tutar (`Settings\logs\errors.txt`, en fazla 512 KB); hiçbir şey gönderilmez. **Kayıtlarımı dışa aktar**, kullanıcı adınızla, bu bilgisayarın adıyla, ana dizininizle, e-posta ve internet adreslerinizle ve anahtarlarınız çıkarılmış bir kopyayı kaydeder ve kaydetmeden önce gösterir.
+- **Güncellemeler:** *Güncellemeleri kontrol et* (Ayarlar → Güncellemeler; Android: aşağı çekin). *Uygulama açıldığında güncellemeleri kontrol et* isteğe bağlıdır. *Güncellemeleri kontrol et'e bastığımda hemen yükle* (Ayarlar → Güncellemeler, kapalı), sizin başlattığınız bir kontrolün bulduğu bir sürümü yükler.
+- **Görünümünüz:** Açık, Koyu ve AMOLED temaları, metin boyutu, tepsi seçenekleri ve *Windows ile başlat* (Linux: *Giriş yaptığımda başlat*), tümü kapalı. Linux'ta tepsi simgesi AppIndicator desteğine ihtiyaç duyar (GNOME'da bir eklenti).
 
-**Her şey kapalı başlar.** Ayarlardaki her anahtar, uygulamayı ilk açtığınızda kapalıdır ve uygulama siz bir şeye tıklayana kadar çevrimiçi olmaz. Tema, bir tane seçene kadar cihazınızın açık/koyu ayarını izler.
-Hoparlör limitleri (*Kullanılan hoparlörler için güvenli olanın içinde Rastgeleleştir ve İt'i tut*), *Hoparlör eklenmediğinde bası güvenli tut* ve her hoparlör başına kilit de kapalı başlar.
+**Her şey kapalı başlar.** Ayarlar'daki her anahtar, uygulamayı ilk açtığınızda kapalıdır ve bir şeye basmadığınız sürece uygulama çevrimiçi olmaz. Tema, bir seçim yapana kadar cihazınızın açık / koyu ayarını takip eder.
+Hoparlör sınırları (*Kullanılan hoparlörler için güvenli olan sınırlar içinde Randomize ve Nudge'u tut*), *Hoparlör eklenmediğinde bası güvenli tut* ve hoparlör başına her kilit de kapalı başlar.
 
-## İndirin ve çalıştırın
+## İndir ve çalıştır
 
 ### Windows 10 / 11 (64-bit)
-1. En son sürümü [indirin](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest) **`aGoldenNoise.exe`** dosyasını.
-2. Çalıştırın. Kurulum gerektirmez.
-3. Dosya kod imzalı değil (her yıl para tutuyor), bu yüzden Windows *"Windows bilgisayarınızı korudu"* uyarısı verebilir*: **Diğer Bilgiler → Yine de Çalıştır**'a tıklayın. Dosyanın gerçekten bu koddan oluşturulduğundan emin olmak için [kendiniz kontrol edin](#checking-it-yourself).
+1. [En son sürüm](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest) adresinden **`aGoldenNoise.exe`** dosyasını indirin.
+2. Çalıştırın. Kurulacak bir şey yok.
+3. Dosya kod imzalı değildir (bu her yıl para maliyeti gerektirir), bu nedenle Windows *"Windows bilgisayarınızı korudu"* mesajını gösterebilir: **Daha fazla bilgi → Yine de çalıştır** seçeneğine tıklayın. Dosyanın gerçekten bu koddan derlendiğinden emin olmak için [Kendiniz kontrol edin](#checking-it-yourself) bölümüne bakın.
 
 ### Linux (64-bit)
-1. **`aGoldenNoise.AppImage`** dosyasını [en son sürümden](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest) indirin.
-2. Çalıştırma izni verin: sağ tıklayın → Özellikler → *Dosyanın program olarak çalışmasına izin ver*, veya `chmod +x aGoldenNoise.AppImage`.
-3. Açın. Kurulum gerektirmez, yönetici hakları gerekmez. Açılmazsa, nedeni görmek için bir terminalden başlatın; bazı sistemlerin AppImage'ler için FUSE 2'ye ihtiyacı vardır (Ubuntu 24.04 veya daha yeni: `sudo apt install libfuse2t64`).
+1. [En son sürüm](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest) adresinden **`aGoldenNoise.AppImage`** dosyasını indirin.
+2. Çalıştırılabilir hale getirin: sağ tıklayın → Özellikler → *Dosyayı program olarak çalıştırmaya izin ver*, ya da `chmod +x aGoldenNoise.AppImage` komutunu çalıştırın.
+3. Dosyayı açın. Kurulacak bir şey yok, yönetici yetkisi gerekmiyor. Açmazsa, nedenini görmek için terminalden başlatın; bazı sistemlerde AppImage dosyaları için FUSE 2 gereklidir (Ubuntu 24.04 veya daha yeni: `sudo apt install libfuse2t64`).
 
-### Android 8 veya daha yenisi
-1. **`aGoldenNoise.apk`** dosyasını [en son sürümden](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest) telefonunuza indirin.
-2. Açın ve Android sorunca tarayıcınızın uygulamaları yüklemesine izin verin.
-3. Yükleyin. Güncellemeler yalnızca bu depodan gelir.
+### Android 8 veya üzeri
+1. Telefonunuzda [son sürüm](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest) üzerinden **`aGoldenNoise.apk`** dosyasını indirin.
+2. Dosyayı açın ve Android sorduğunda tarayıcınızın uygulama kurmasına izin verin.
+3. Kurulumu tamamlayın. Güncellemeler yalnızca bu repodan gelir.
 
-Veya her aGolden uygulamasını yükleyen ve güncelleyen [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) üzerinden yükleyin.
+Veya her aGolden uygulamasını kuran ve güncelleyen [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) üzerinden kurabilirsiniz.
 
-.exe ve AppImage, koyduğunuz herhangi bir klasörden çalışır ve istediğiniz zaman taşıyabilirsiniz: uygulamanın sakladığı şeyler kendi klasöründe (bkz. [Nereye saklar](#where-it-keeps-things)), asla yanında değil.
+.exe ve AppImage dosyaları, bunları koyduğunuz herhangi bir klasörden çalışır ve istediğiniz zaman taşıyabilirsiniz: uygulamanın sakladığı veriler kendi klasöründedir (bkz. [Verileri nerede saklar](#where-it-keeps-things)), asla yanında değil.
 
-## Neleri Saklar
+## Şeyleri nerede saklar
 
-- **Windows:** Uygulamanın sakladığı her şey, kendi Windows hesabınızdaki tek bir klasörde bulunur: `C:\Users\<you>\aGolden\aGoldenNoise`:
-  `Settings` (ayarları, geçmişi, favorileri, hoparlörleriniz, bir tane eklerseniz Claude anahtarınız) ve uygulama yardımcı bir programa ihtiyaç duyarsa `bin` (her başlatmada SHA-256 ile kontrol edilir; hiçbir şey geçici bir klasörden çalıştırılmaz). Sadece hesabınız bunu açabilir, böylece paylaşımlı bir bilgisayardaki her hesabın kendi klasörü olur.
-- **Linux:** Aynı şekilde, `~/aGolden/aGoldenNoise` içinde.
-- **Android:** Ayarlar ve anahtarlar uygulama içinde kalır; bir gürültü dosyası ise kaydettiğiniz yere gider.
-- **.exe (veya AppImage) herhangi bir klasörde bulunabilir** ve istediğiniz zaman taşıyabilirsiniz: hiçbir şey bulunduğu yere bağlı değildir. Kendiliğinden hareket etmez.
-- **Daha eski bir sürümden geçiş:** Ayarları bir kez `%APPDATA%\aGoldenNoise` (Linux `~/.config/aGoldenNoise`) konumundan buraya taşır; eski klasör sadece kopyalama kontrol edildikten sonra kaldırılır. Daha eski bir sürümün hala dosya tuttuğu bir dosya klasörü kullanılmaya devam eder (hiçbir şey kendiliğinden hareket etmez).
-- **Anahtarlar (Claude API anahtarınız) şifreli olarak saklanır:** Windows'ta hesabınız için Windows'un kendi korumasıyla (DPAPI), Linux'ta sistem anahtar halkasında (anahtar halkası yoksa: sadece uygulama çalışırken, böylece bir sonraki sefer tekrar girersiniz), Android'de Android Keystore'da. Daha eski bir sürümde düz metin olarak saklanan ilk okunduğunda şifrelenir.
-- **Gürültü dosyaları** kaydettiğiniz yere gider (Müzik klasörünüzü önerir).
+- **Windows:** Uygulamanın sakladığı her şey, kendi Windows hesabınızın tek bir klasöründedir: `C:\Users\<you>\aGolden\aGoldenNoise`:
+  `Settings` (ayarları, geçmişi, favorileri, hoparlörleriniz, eklerseniz yapay zeka anahtarlarınız, Save to USB'nin hangi USB anahtara yazdığını belirten `usb.json`, hata listesi (`logs`) ve bu bilgisayarda tutulan yedek kopyalar) ve uygulama bir yardımcı programa ihtiyaç duyarsa `bin` (her başlatmadan önce SHA-256 ile kontrol edilir; geçici bir klasörden hiçbir şey çalıştırılmaz). Sadece hesabınız açabilir, bu yüzden paylaşılan bir PC'deki her hesabın kendine ait olanı vardır.
+- **Linux:** Aynı şey, `~/aGolden/aGoldenNoise` içinde.
+- **Android:** Ayarlar ve anahtarlar uygulama içinde kalır; bir gürültü dosyası, onu nereye kaydettiyseniz oraya gider.
+- **.exe (veya AppImage) herhangi bir klasörde durabilir** ve istediğiniz zaman taşıyabilirsiniz: hiçbir şey konumuna bağlı değildir. Kendi kendine asla taşınmaz.
+- **Daha önceki bir sürümden geliyorsanız:** Ayarları bir kez `%APPDATA%\aGoldenNoise` (Linux `~/.config/aGoldenNoise`) buraya taşınır;
+  eski klasör, kopya kontrol edilmeden sonra kaldırılır. Daha önceki bir sürümün kullandığı ve hâlâ dosyalar içeren bir dosyalar klasörü kullanılmaya devam eder (hiçbir şey kendi kendine taşınmaz).
+- **Anahtarlar (yapay zeka anahtarlarınız) şifreli olarak saklanır:** Windows'ta hesabınız için Windows'un kendi koruması (DPAPI) ile, Linux'ta
+  sistem anahtarlığında (anahtarlık yoksa: sadece uygulama çalışırken, bu yüzden bir sonraki seferde yeniden girmeniz gerekir), Android'de Android Keystore'da.
+  Daha önceki bir sürümün düz metin olarak sakladığı bir anahtar, ilk okunduğunda şifrelenir.
+- **Gürültü dosyaları** onları nereye kaydettiyseniz oraya gider (Müzik klasörünüzü önerir).
 
-## Bilgisayarınızda Neleri Değiştiriyor
+## Bilgisayarınızda neleri etkiler
 
 ### Windows
 | | |
 |---|---|
-| **Okur** | Kendi ayarlarının dışındaki hiçbir şeyi okumaz. |
-| **aGoldenHub'dan Notlar** | Uygulama çalışırken, kendi `Settings` klasöründe iki küçük not dosyası ( `quit.txt` ve `raise.txt`) için saniyede yaklaşık iki kez kontrol yapar. `quit.txt`, [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) tarafından güncelleme, kaldırma veya uygulamayı kapatmadan önce bırakılır veya uygulamanın **Zorla Kapat** seçeneğini seçtiğinizde (açık olan kopya daha sonra normal şekilde kapanır). `raise.txt` ise, uygulamayı aGoldenHub'da zaten açıkken tıkladığınızda bırakılır (öne çıkar). Uygulama notu siler ve ondan hiçbir şey okumaz; ayrıca başlatıldığında kalan bir notu da siler. Hiçbir şey çevrimiçi gitmez. |
-| **Yazar** | Gürültü dosyasını kaydettiğiniz yere (Windows Müzik klasörünüzü önerir) ve `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (ayarlar, geçmiş, favoriler, hoparlörleriniz, bir tane eklerseniz Claude anahtarınız, şifrelenmiş). |
-| **Windows'ta Değişiklikler** | Yalnızca *Windows ile Başlat*'ı açarsanız: kullanıcınızın başlangıç listesinde bir girdi (Görev Yöneticisi → Başlangıç Uygulamaları), kapattığınızda kaldırılır. |
-| **Yönetici Hakları** | Asla istenmez. |
+| **Reads** | Kendi ayarları dışında hiçbir şey okumaz. |
+| **Notes from aGoldenHub** | Uygulama çalışırken, kendi `Settings` klasöründe iki küçük not dosyasını yaklaşık saniyede iki kez kontrol eder: `quit.txt`, [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) tarafından güncelleme, kaldırma veya uygulamayı kapatmadan önce bırakılır ya da **Force close** seçtiğinizde bu uygulamanın ikinci bir kopyası tarafından bırakılır (açık kopya o zaman normal şekilde kapanır) ve `raise.txt`, aGoldenHub tarafından zaten açıkken orada uygulamaya tıkladığınızda bırakılır (ön plana gelir). Uygulama notu siler ve içinden hiçbir şey okumaz; başlangıçta kalan bir notu da siler. Hiçbir şey çevrimiçi gitmez. |
+| **Writes** | Kaydettiğiniz gürültü dosyası (Windows Müzik klasörünüzü önerir) ve `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (ayarlar, geçmiş, favoriler, hoparlörleriniz, eklerseniz Claude anahtarınız, şifreli). |
+| **Changes to Windows** | Yalnızca *Start with Windows*'i açarsanız: kullanıcı başlangıç listenizde bir giriş (Görev Yöneticisi → Başlangıç uygulamaları), kapattığınızda kaldırılır. |
+| **Administrator rights** | Hiçbir zaman istenmez. |
 
 ### Linux
 | | |
 |---|---|
-| **Okur** | Kendi ayarlarının dışındaki hiçbir şeyi okumaz. |
-| **Yazar** | `~/aGolden/aGoldenNoise/Settings` (ayarlar, geçmiş, favoriler, hoparlörleriniz, eğer eklerseniz Claude anahtarınız, şifrelenmiş) ve kaydettiğiniz gürültü dosyası (Müzik klasörünüzü önerir). Bir güncelleme seçtiğinizde: yeni `.AppImage` çalıştırmakta olduğunuzun yanına indirilir ve onun üzerine yeniden adlandırılır. |
-| **Sisteminizde yaptığı değişiklikler** | Yalnızca *Oturum açtığımda başlat* seçeneğini açarsanız: `~/.config/autostart` içinde bir dosya, kapatıldığında kaldırılır. |
-| **Yönetici hakları** | Asla istenmez. |
+| **Reads** | Kendi ayarları dışında hiçbir şey okumaz. |
+| **Writes** | `~/aGolden/aGoldenNoise/Settings` (ayarlar, geçmiş, favoriler, hoparlörleriniz, ekleme durumunda Claude anahtarınız, şifreli) ve gürültü dosyasını kaydettiğiniz konum (Müzik klasörünüzü önerir). Seçtiğiniz bir güncelleme yüklenirken: yeni `.AppImage`, çalıştırdığınız dosyanın yanına indirilir ve üzerine yeniden adlandırılır. |
+| **Changes to your system** | Yalnızca *Start when I sign in* seçeneğini etkinleştirirseniz: `~/.config/autostart` içinde bir dosya oluşturulur ve seçeneği devre dışı bıraktığınızda kaldırılır. |
+| **Administrator rights** | Hiçbir zaman istenmez. |
 
 ### Android
 | | |
 |---|---|
-| **Okur** | Kendi ayarlarının dışındaki hiçbir şeyi okumaz. |
-| **Yazar** | Kaydettiğiniz gürültü dosyasını ve kendi özel depolama alanını. |
-| **İzinler** | İnternet (güncelleme kontrolleri ve hoparlör araması); kendi güncellemelerini yükler (Android sorar). |
+| **Okur** | Kendi ayarlarının dışında hiçbir şeyi okumaz. |
+| **Yazar** | Sizin kaydettiğiniz gürültü dosyasına ve kendi özel depolama alanına yazar. |
+| **İzinler** | İnternet (güncelleme denetimleri ve hoparlör araması); kendi güncellemelerini yükler (Android sorar). |
 
-## İnternet Üzerinden Ne Gönderir
+## İnternet üzerinden ne gönderir
 
-**Kendi başına:** hiçbir şey. Yalnızca *Güncellemeleri Kontrol Et* (Windows ve Linux) veya aşağı çekme (Android) tuşuna bastığınızda veya uygulamayı açtığınızda *Uygulama açıldığında güncellemeleri kontrol et* seçeneğini etkinleştirdiğinizde güncelleme kontrolü yapar. Kendi kendine yükleme yapmaz: Güncelle tuşuna basarsınız, *Güncellemeleri Kontrol Et* tuşuna bastığımda hemen yükle* seçeneğini etkinleştirmediğiniz sürece (o zaman başlattığınız bir kontrol bulduğu şeyi yükler).
+**Kendi başına:** Hiçbir şey. Sadece *Güncellemeleri kontrol et* düğmesine bastığınızda (Windows ve Linux) veya aşağı çektiğinizde (Android) güncellemeleri kontrol eder; ayrıca *Uygulama açıldığında güncellemeleri kontrol et* seçeneğini açtıysanız her açılışta kontrol eder. Kendi kendine asla kurulum yapmaz: *Güncellemeleri kontrol et'e bastığımda hemen yükle* seçeneğini açmadığınız sürece siz Yükle düğmesine basarsınız (açarsanız, başlattığınız kontrol bulduğunu yükler).
 
-- **Windows'ta,** yerleşik yazım denetleyicisi kapalıdır, bu nedenle uygulama açıldığında herhangi bir yazım sözlüğü indirilmez.
+- **Windows'ta,** yerleşik yazım denetimi kapalıdır, bu yüzden uygulama açıldığında yazım sözlüğü indirilmez.
 
-Geri kalan her şey yalnızca özelliği kullandığınızda gerçekleşir:
+Diğer her şey, özelliği kullandığınızda gerçekleşir:
 
-- **Güncelleme kontrolleri:** `github.com`: bu deponun "en son sürüm" adresinin işaret ettiği yer (yani en son sürüm) ve güncelleme yaptığınızda dosyanın düz indirme bağlantısı. GitHub, ikisini de saatlik sınıra dahil etmez; eğer hiç "çok fazla" derse, uygulama size tekrar denemeniz gereken zamanı söyler.
-- **Özellikleri Ara (isteğe bağlı):** yazdığınız hoparlör markası / modeli `api.anthropic.com`'a (Claude'un web aramasıyla) ve kendi Claude API anahtarınıza.
+- **Güncelleme kontrolleri:** `github.com`: bu repodaki "en yeni sürüm" adresinin işaret ettiği yer (yani en yeni sürüm) ve güncellediğinizde dosyanın düz indirme bağlantısı. GitHub, bunların hiçbirini saatlik sınırına dahil etmez; eğer bir gün "çok fazla" derse, uygulama tekrar denemek için zamanı size bildirir.
+- **Özellikleri kontrol et (isteğe bağlı):** yazdığınız hoparlör markasını / modelini `api.anthropic.com`'a (Claude'un web aramasıyla) ve kendi Claude API anahtarınıza gönderir.
+- **✨ AI, kullandığınızda:** ✨ düğmesinin gönderdiğini söylediği şey, seçtiğiniz yapay zekaya gider: `api.anthropic.com` (Claude), `openrouter.ai` (OpenRouter), yazdığınız adres (Diğer hizmet) veya bu bilgisayardan hiçbir yere (Bu PC'de, `127.0.0.1:11434`). **Test** ve **Yenile** o hizmetin model listesini ister.
+- **WebDAV / Nextcloud'a yedekleme (sadece o yeri eklediyseniz):** ayarlar kopyası, girdiğiniz kullanıcı adı ve uygulama şifresiyle birlikte yazdığınız adrese gider.
 
-- **aGoldenHub kartı ve çubuğu** (Ayarlar → aGoldenHub): kart, diğer herkese açık aGolden uygulamalarından birini gösterir ve [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) bağlantısını içerir; **Uygulamanın alt kısmında aGoldenHub çubuğunu göster** (başlangıçta kapalı) bunların içinden geçen bir çubuk ekler. Her ikisi de
-  düz bağlantıdır: herhangi bir şey yüklenmez veya tıklayana kadar gönderilmez.
+- **aGoldenHub kartı ve çubuğu** (Ayarlar → aGoldenHub): kart, diğer halka açık aGolden uygulamalarından birini,
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) bağlantısıyla gösterir; **Uygulamanın alt kısmında aGoldenHub çubuğunu göster** (ilk başta kapalı) bunlar arasında gezinen bir çubuk ekler. İkisi de
+  düz bağlantılardır: birine tıklamadan hiçbir şey yüklenmez veya gönderilmez.
 
-Bu, kodda bulunan adreslerin tam listesidir. Hesap, reklam, analiz veya günlük sunucusu yoktur. Eklediğiniz bir Claude API anahtarı cihazınızda kalır ve yalnızca `api.anthropic.com`'a gider (her yanıt kendi Claude Konsol hesabınızda birkaç sent tutar).
+Bu, koddaki adreslerin tamamıdır, kendinizin yazdıklarıyla birlikte. Hesap yok, reklam yok, analiz yok ve günlük sunucusu yok. Bir yapay zeka anahtarı eklerseniz, o anahtar cihazınızda kalır ve yalnızca ait olduğu hizmete gider (bir Claude yanıtı, kendi Claude Console hesabınızda birkaç sent tutar).
 
-## Açılır Pencereler ve Komut Penceresi
+## Açılır pencereler ve komut pencereleri
 
-Her soru ve mesaj, uygulamanın kendi görünümünde kendi açılır penceresidir. Bir komut penceresi yalnızca iki durumda görünür ve uygulama içi bir açılır pencere önce ne yapacağını belirtir: bir güncelleme yüklenirken (**v…'ye Güncelle**, **Zorla Güncelle** veya **Güncellemeleri Kontrol Et'e bastığımda hemen yükle**: Windows'un kendi komut istemi uygulamanın kapanmasını bekler, yeni sürümü eski .exe dosyasının yerine koyar, uygulamayı yeniden açar ve kendisini kapatır) ve Tehlike Bölgesi'ndeki **Uygulamayı Sıfırla** / **Kaldır** seçeneklerinde (işlemi uygulama kapandıktan sonra tamamlar).
+Her soru ve mesaj, kendi görünümüne sahip olan uygulamanın kendi açılır penceresidir. Bir komut penceresi yalnızca iki durumda görünür ve uygulama içi bir açılır pencere, ne yaptığını belirterek bunu önceden bildirir: bir güncelleme yüklenirken (**Update to v…**, **Force update** veya **Install right away when I press Check for updates**: Windows'un kendi komut istemcisi uygulamanın kapanmasını bekler, yeni sürümü eski .exe'nin yerine koyar, uygulamayı yeniden açar ve kendini kapatır) ve Tehlike bölgesindeki **Reset the app** / **Uninstall** için (işlem, uygulama kapandıktan sonra tamamlanır).
 
-**Zorla Kapat** (zaten açık bir tane varken ikinci bir kopya açtığınızda sunulur): açık kopya yönetici olarak çalışıyorsa ve Windows kapatmasına izin vermiyorsa, bir açılır pencere bunu söyler ve önce sorar. Yalnızca **Evet**'e tıkladıktan sonra uygulama bir kez Windows PowerShell'i penceresiz başlatır, Windows'tan yönetici hakları ister (Windows kendi sorusunu gösterir) ve o kopyayı kapatır; başka hiçbir şey çalıştırılmaz. **Hayır** her şeyi olduğu gibi bırakır.
+**Force close** (zaten açık bir kopya varken ikinci bir kopya açtığınızda önerilir): Açık kopya yönetici olarak çalışıyorsa ve Windows kapatmayı reddediyorsa, bir açılır pencere bunu belirtir ve önce sorar. Yalnızca **Yes** seçildikten sonra uygulama, Windows PowerShell'i bir kez, pencere olmadan başlatır, Windows'tan yönetici yetkileri ister (Windows kendi sorusunu gösterir) ve o kopyayı kapatır; başka hiçbir şey çalıştırılmaz. **No** seçeneği her şeyi olduğu gibi bırakır.
 
-**Çıkış Yap…?** sorusu (**Çıkış Yapmadan Önce Sor** açık olduğunda gösterilir) bir **Tekrar Sorma** kutusuna sahiptir: işaretlemek ve **Çıkış Yap**'a basmak **Çıkış Yapmadan Önce Sor**'u kapatır ve Ayarlar tekrar açar. Başka hiçbir açılır pencerede böyle bir kutu yoktur; Tehlike Bölgesi ve dosyaları taşıyan veya silen her şey her seferinde sorar.
+**Quit …?** sorusu (**Ask before quitting** açıkken gösterilir) bir **Don't ask again** kutusu içerir: Bu kutuyu işaretleyip **Quit** tuşuna bastığınızda **Ask before quitting** kapatılır ve Ayarlar bunu yeniden açar. Başka hiçbir açılır pencerede böyle bir kutu yoktur; Tehlike bölgesi ve dosyaları taşıyan veya silen her şey her seferinde sorar.
 
-## Kendi Kontrolünüz
+## Kendiniz kontrol edin
 
-- **Kod:** Uygulamanın çalıştığı her şey bu depoda (`desktop/` ve `web/` Windows ve Linux için, `android/` Android için).
-- **GitHub tarafından oluşturuldu:** Her sürüm, bu koddan ([`.github/workflows/build.yml`](.github/workflows/build.yml)), GitHub'ın kendi makinelerinde GitHub Actions tarafından oluşturulur; hiçbir şey elle yüklenmez. Her sürüm, commit'i adlandırır ve tam derlemeye bağlantı verir.
-- **İmzalı onaylar:** GitHub, her dosyayı oluşturan derlemenin kaydını imzalar. [GitHub CLI](https://cli.github.com) ile:
+- **Kod:** uygulamanın çalıştırdığı her şey bu repoda (`desktop/` ve `web/` Windows ve Linux için, `android/` Android için).
+- **GitHub tarafından derlendi:** her sürüm, bu koddan GitHub Actions tarafından ([`.github/workflows/build.yml`](.github/workflows/build.yml)) oluşturulur ve GitHub'ın kendi makinelerinde yapılır; hiçbir şey elle yüklenmez. Her sürüm, commit'i adlandırır ve tam derlemeye bağlantı verir.
+- **İmzalı belgeler:** GitHub, hangi derlemenin hangi dosyayı oluşturduğunun kaydını imzalar. [GitHub CLI](https://cli.github.com) ile:
 
   ```
   gh attestation verify aGoldenNoise.exe -R SirGoldenTaco/agoldennoise-public
@@ -151,10 +163,10 @@ Her soru ve mesaj, uygulamanın kendi görünümünde kendi açılır penceresid
   gh attestation verify aGoldenNoise.AppImage -R SirGoldenTaco/agoldennoise-public
   ```
 
-- **SHA-256 ve VirusTotal:** Her sürüm, her dosyanın SHA-256 değerini listeler ve VirusTotal taramasını (yaklaşık 70 antivirüs motoru) içeren bağlantıları içerir.
-- **Günlük sunucusu yok:** Uygulama, günlük veya rapor göndermek için bir adrese sahip değildir.
-- **Android imzalama anahtarı** yalnızca aGolden genel sürümlerine aittir; sertifikası hiçbir kişiyi (`CN=aGolden public edition`) belirtmez.
-- **Kendiniz oluşturun:** Depoyu çatallayın ve *Uygulamaları oluştur* iş akışını çalıştırın veya PC'nizde:
+- **SHA-256 and VirusTotal:** her sürüm, her dosyanın SHA-256 değerini ve VirusTotal tarama bağlantısını (yaklaşık 70 antivirüs motoru) listeler.
+- **Günlük sunucusu yok:** uygulamanın, günlükleri veya raporları göndereceği bir adresi yoktur.
+- **Android imzalama anahtarı** yalnızca aGolden halka açık sürümlerine aittir; sertifikası hiçbir kişiyi adlandırmaz (`CN=aGolden public edition`).
+- **Kendiniz derleyin:** repoyu fork'layın ve *Build apps* iş akışını çalıştırın veya bilgisayarınızda:
 
   Windows (Node.js 22):
 
@@ -165,7 +177,7 @@ Her soru ve mesaj, uygulamanın kendi görünümünde kendi açılır penceresid
   npm run dist
   ```
 
-Linux (Node.js 22):
+  Linux (Node.js 22):
 
   ```
   cd desktop
@@ -174,50 +186,46 @@ Linux (Node.js 22):
   npm run dist:linux
   ```
 
-Android (JDK 17, Android SDK, Gradle 8.9):
+  Android (JDK 17, Android SDK, Gradle 8.9):
 
   ```
   cd android
   gradle :app:assembleRelease
   ```
 
-## Removing it
+## Kaldırma
 
-> ⚠️ **Uygulamayı Sıfırla** ve **Kaldır** geri alınamaz: geçmişinizi, favorilerinizi, kaydedilmiş hoparlörlerinizi, Claude anahtarınızı ve ayarlarınızı silerler. **Kaydettiğiniz dosyalar kalır** aşağıdaki kutuyu işaretlemediğiniz sürece.
+> ⚠️ **Uygulamayı Sıfırla** ve **Kaldır** işlemleri geri alınamaz: geçmişinizi, favorilerinizi, kaydedilmiş konuşmacılarınızı, Claude anahtarınızı ve ayarlarınızı silerler. Aşağıdaki kutuyu işaretlememeniz durumunda **kaydettiğiniz dosyalar korunur**.
 
-**Uygulamadan:** Ayarlar → **Tehlike Bölgesi** (koyu kırmızı, açılana kadar katlanmış). Bir düğmeye 3 kez basın, ardından uygulama bir kez daha sorar ve nelerin gideceğini, nelerin kalacağını tam olarak gösterir; Evet demediğiniz sürece hiçbir şey olmaz.
+**Uygulamadan:** Ayarlar → **Tehlike bölgesi** (koyu kırmızı, açana kadar katlanmış durumda). Bir düğmeye 3 kez basın, ardından uygulama bir kez daha sorar ve tam olarak neyin gideceğini ve neyin kalacağını gösterir; Evet demeniz dışında hiçbir işlem gerçekleşmez.
 
-- **Uygulamayı Sıfırla** `Settings` klasörünü boşaltır ve tekrar açar.
-- **Kaldır** `Settings` ve `bin` klasörlerini, kısayollarını ve Windows ile birlikte başlatmayı (Linux: oturum açmada) kaldırır, ardından size
-  .exe dosyasının nerede olduğunu söyler (o da yalnızca uygulamanın klasörü içinde oturuyorsa silinir; aksi takdirde kendiniz silin).
-  **Oluşturduğunuz gürültü dosyaları kalır**, **Ayrıca kaydedilmiş dosyalarımı sil (N dosya, X MB)** kutusunu işaretlemediğiniz sürece (başlangıçta işaretli değil). Kendi seçtiğiniz bir klasör her zaman kalır. Uygulamanın klasörü yalnızca içinde hiçbir şey kalmadığında gider.
+- **Uygulamayı Sıfırla**, `Settings` klasörünü boşaltır ve tekrar açar.
+- **Kaldır**, `Settings` ve `bin` klasörlerini, kısayollarını ve Windows ile başlatma özelliğini (Linux: oturum açarken) kaldırır, ardından .exe dosyasının nerede olduğunu bildirir (yalnızca uygulama klasörünün içindeyse o da silinir; aksi halde kendiniz silin). **Oluşturduğunuz Gürültü dosyaları korunur**, ancak **Kaydettiğim dosyaları da sil (N dosya, X MB)** kutusunu işaretlerseniz (ilk açılışta işaretli değildir) farklıdır. Kendi seçtiğiniz bir klasör her zaman korunur. Uygulama klasörü yalnızca içinde hiçbir şey kalmadıysa gider.
 
-**Elle:**
+**Manuel olarak:**
 
-**Windows:** Kapatın (tepsiden de) ve nereye koyduysanız `aGoldenNoise.exe` dosyasını silin, ardından `C:\Users\<you>\aGolden\aGoldenNoise`
-(sizin kaydettikleriniz `Files` klasöründe bulunur: isterseniz saklayın). *Windows ile birlikte başlatmayı* etkinleştirdiyseniz, önce kapatın.
+**Windows:** Kapatın (görev çubuğundan da) ve `aGoldenNoise.exe` dosyasını nereye koyduysanız oradan silin, ardından `C:\Users\<you>\aGolden\aGoldenNoise` klasörünü silin (içindeki `Files` klasörü kaydettiğiniz içerikleri barındırır: isterseniz koruyun). *Windows ile başlat* özelliğini açtıysanız, önce kapatın.
 
-**Linux:** Kapatın (tepsiden de) ve `aGoldenNoise.AppImage` dosyasını silin, ardından `~/aGolden/aGoldenNoise`. *Oturum açtığımda başlatmayı* etkinleştirdiyseniz,
-önce kapatın (veya `~/.config/autostart` içindeki dosyasını silin). Sistem anahtar zincirinizde saklanan bir anahtar, masaüstünüzün anahtar zinciri uygulamasıyla silene kadar orada kalır.
+**Linux:** Kapatın (görev çubuğundan da) ve `aGoldenNoise.AppImage` dosyasını silin, ardından `~/aGolden/aGoldenNoise` klasörünü silin. *Oturum açtığımda başlat* özelliğini açtıysanız, önce kapatın (veya `~/.config/autostart` içindeki dosyasını silin). Sistem anahtarlığınızda saklanan bir anahtar, masaüstünüzün anahtarlık uygulamasıyla kaldırmadığınız sürece orada kalır.
 
-**Android:** Ayarlar → Tehlike Bölgesi → **Kaldır** (aynı kutuyla: işaretlendiğinde, `Documents/aGoldenApps/aGoldenNoise` içindeki kaydedilmiş dosyalarınız hemen silinir, hatta Android'in kendi kaldırma işlemini iptal etseniz bile) veya herhangi bir uygulamayı kaldırmanız gibi (simgeye uzun basın → Kaldır): ayarlarınız ve anahtarlarınız onunla birlikte gider; `Documents/aGoldenApps/aGoldenNoise` içinde kaydettiğiniz dosyalar kalır.
+**Android:** Ayarlar → Tehlike bölgesi → **Kaldır** (aynı kutuyla: işaretlendiğinde, `Documents/aGoldenApps/aGoldenNoise` içindeki kayıtlı dosyalarınız, ardından Android'in kendi kaldırma işlemini iptal etseniz bile hemen silinir) veya herhangi bir uygulama gibi kaldırın (simgesine uzun basın → Kaldır): ayarları ve anahtarları onunla gider; `Documents/aGoldenApps/aGoldenNoise` içinde kaydettiğiniz dosyalar kalır.
 
 ## Notlar
 
-- Windows 10 / 11 (64-bit), Linux (64-bit) ve Android 8 veya daha yeni.
+- Windows 10 / 11 (64-bit), Linux (64-bit) ve Android 8 veya üzeri.
 - Uzun WAV dosyaları çok büyüktür (saat başına yüzlerce MB); MP3 çok daha küçüktür.
-- MP3 kodlaması lamejs'i kullanır (LGPL, `web/lamejs-LICENSE.txt` bölümüne bakın).
-- Bir hobi projesi, herhangi bir garanti olmaksızın, olduğu gibi sağlanmıştır.
-- Bir hata buldunuz mu? [Yeni bir sorun açın](../../issues/new/choose) (kişisel bilgilerinizi dışarıda tutun). Bir güvenlik sorunu mu? [SECURITY.md](.github/SECURITY.md) bölümüne bakın.
+- MP3 kodlaması lamejs kullanır (LGPL, bkz. `web/lamejs-LICENSE.txt`).
+- Bir hobi projesidir, olduğu gibi sunulur, garanti verilmemektedir.
+- Bir hata mı buldunuz? [Bir sorun açın](../../issues/new/choose) (kişisel bilgileri içerisine dahil etmeyin). Bir güvenlik sorunu mu var? [SECURITY.md](.github/SECURITY.md) dosyasına bakın.
 
 ## Ne değişti
 
-See [CHANGELOG.md](CHANGELOG.md). Her sürüm, önceki sürüştürülmüş dosyaları ve satır satır karşılaştırma bağlantısını içeren bir liste içerir.
+[CHANGELOG.md](CHANGELOG.md) dosyasına bakın. Her sürüm, bir önceki sürümden bu yana değiştirilen dosyaları da, satır satır karşılaştırma bağlantısıyla birlikte listeler.
 
-## Licence
+## Lisans
 
 [MIT](LICENSE).
 
-## About
+## Hakkında
 
-Windows, Linux ve Android'de boşluk veya tıklama olmadan döngüye giren uzun, kahverengi, pembe veya beyaz gürültü dosyası oluşturur. Hesap gerekmez, izleme yapılmaz.
+Windows, Linux ve Android'de kesintisiz ve tıkırtısız döngüye sahip tek bir uzun kahverengi, pembe veya beyaz gürültü dosyası oluşturur. Hesap yok, izleme yok.

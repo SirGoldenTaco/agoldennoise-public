@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
     private volatile Uri saveUri;
     private volatile String saveId;
     private volatile boolean saveStop;
+    private volatile String saveErr;          // the first thing that went wrong while saving (then the save never says Done; 12-17 sweep)
 
     private synchronized boolean saveClose() {
         java.io.OutputStream o = saveOut;
@@ -82,6 +83,7 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Object() {
             @android.webkit.JavascriptInterface public void theme(String s) { runOnUiThread(() -> agBars(s)); }
         }, "agAndroid");
+        web.setWebChromeClient(new android.webkit.WebChromeClient() { @Override public boolean onConsoleMessage(android.webkit.ConsoleMessage m) {  return super.onConsoleMessage(m); } });
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -184,6 +186,8 @@ public class MainActivity extends Activity {
         public void saveBegin(String name, String mime, String id) {
             saveId = id;
             saveClose();
+            saveErr = null;
+            synchronized (pending) { pending.reset(); }
             try {
                 Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
@@ -201,7 +205,8 @@ public class MainActivity extends Activity {
             try {
                 byte[] d = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
                 synchronized (pending) { pending.write(d, 0, d.length); }
-            } catch (Exception ignored) {
+            } catch (Throwable e) {                    // a piece lost (e.g. out of memory): the file would be short, so it fails
+                if (saveErr == null) saveErr = "write";
             }
         }
 
@@ -213,6 +218,8 @@ public class MainActivity extends Activity {
                 try {
                     byte[] d;
                     synchronized (pending) { d = pending.toByteArray(); pending.reset(); }
+                    if (saveErr != null) throw new java.io.IOException(saveErr);
+                    if (d.length == 0) throw new java.io.IOException("write");      // nothing arrived to be written
                     long n = (long) times;
                     int last = -1;
                     saveStop = false;
@@ -223,8 +230,11 @@ public class MainActivity extends Activity {
                         if (n > 1 && pct != last) { last = pct; js("window.__saveProgress&&window.__saveProgress(" + pct + ")"); }
                     }
                     saveOut.flush();
-                } catch (Exception e) {
-                    out = "{\"ok\":false,\"error\":\"" + (saveStop ? "stopped" : "write") + "\"}";
+                } catch (Throwable e) {
+                    String m = String.valueOf(e.getMessage());
+                    String why = saveStop ? "stopped" : m.contains("ENOSPC") || m.contains("No space") ? "full" : "write";
+                    if (saveErr == null) saveErr = why;
+                    out = "{\"ok\":false,\"error\":\"" + why + "\"}";
                 }
                 callback(id, true, out);
             }).start();
@@ -232,9 +242,11 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void saveEnd(String id) {
-            boolean ok = saveClose();
+            // Done only if the file was still open, every piece was written and it closed without an error (12-17 sweep)
+            boolean open = saveOut != null, ok = saveClose() && open && saveErr == null;
+            String why = saveErr != null ? saveErr : "write";
             saveUri = null;
-            callback(id, true, "{\"ok\":" + ok + "}");
+            callback(id, true, ok ? "{\"ok\":true}" : "{\"ok\":false,\"error\":\"" + why + "\"}");
         }
 
         /** Gives up: stops writing and removes the unfinished file. */

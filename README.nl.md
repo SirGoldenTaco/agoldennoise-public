@@ -1,23 +1,24 @@
-<!-- source-sha256: f92a7265d82b215426cd41d9afec7c165d1dec4d18c221588cf1a4d7103bab35 -->
+<!-- source-sha256: 3d04fa3d28f73fd8a67272500b623b195feefe21a1ed060bf19fcacb10b87f35 -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
 
 # aGoldenNoise
 
-Maakt één lang geluidsbestand (bruin, roze, wit en meer) dat naadloos herhaald wordt, zonder pauzes of klikken, op Windows, Linux en Android. Zet het op een USB-stick en laat je speakers het in een lus afspelen.
+Maakt één lang geluidsbestand (bruin, roze, wit en meer) dat naadloos en zonder klikken in een lus speelt, op Windows, Linux en Android. Zet het op een USB-stick en laat je speakers het op herhaling afspelen.
 
-Gratis en open source. De downloads zijn gebouwd vanuit de code in dit repository door GitHub, en je kunt dat zelf controleren (zie [Checking it yourself](#checking-it-yourself)).
+Gratis en open source. De downloads worden gebouwd vanuit de code in deze repository door GitHub, en je kunt dat zelf controleren (zie [Zelf controleren](#checking-it-yourself)).
 
 > [!WARNING]
-> **Bij verkeerd gebruik kan dit je speakers beschadigen.** Urenlange ruis, vooral bruine ruis met diepe bas, luid volume of een lage cut die lager is dan wat je speakers aankunnen, forceren de woofer en de versterker hard. Ze kunnen oververhit raken, kraken of permanent beschadigd raken. Om veilig te blijven: voeg je speakers toe onder **My speakers** en zet *Keep Randomize and Nudge inside what's safe for the speakers in use* aan (eerst uitgeschakeld), of, zonder speakers toegevoegd, zet *Keep the bass safe when no speakers are added* aan (Instellingen → Speakers, eerst uitgeschakeld), begin met een laag volume en stop als je kraken, rammelen of vervorming hoort (laat ze afkoelen voordat je verder speelt). Speakers die urenlang spelen moeten op een open, luchtige plek staan. Je bent verantwoordelijk voor het volume en de instellingen die je kiest.
+> **Onjuist gebruikt, kan dit je speakers beschadigen.** Uren aan geluid, vooral bruin geluid met diepe bas, luid volume of een lage cutoff die lager is ingesteld dan wat je speakers kunnen afspelen, belast de woofer en de versterker zwaar. Ze kunnen oververhitten, ruisen of permanent beschadigd raken. Om veilig te blijven: voeg je speakers toe onder **Mijn speakers** en schakel *Houd Randomize en Nudge binnen wat veilig is voor de gebruikte speakers* in (standaard uit), of, zonder toegevoegde speakers, schakel *Houd de bas veilig wanneer er geen speakers zijn toegevoegd* in (Instellingen → Luidsprekers, standaard uit), begin met een laag volume en stop als je ruisen, trillen of vervorming hoort (laat ze afkoelen voordat je opnieuw speelt). Speakers die urenlang aan blijven, moeten in een open, luchtige plek staan. Je bent verantwoordelijk voor het volume en de instellingen die je kiest.
 
-## Languages
+## Talen
 
 [English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Português (Brasil)](README.pt-BR.md) · [Italiano](README.it.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-15 talen: Engels, Frans, Spaans, Duits, Portugees (Brazilië), Italiaans, Nederlands, Pools, Russisch,
-Oekraïens, Turks, Japans, Koreaans, Vereenvoudigd Chinees en Traditioneel Chinees. Alle talen behalve Engels zijn vertaald met een lokaal AI-model en vervolgens gecontroleerd: enkele regels kunnen in het Engels blijven staan of wat stijfjes klinken. Correcties zijn welkom (open een issue).
+15 talen: English, Français, Español, Deutsch, Português (Brasil), Italiano, Nederlands, Polski, Русский,
+Українська, Türkçe, 日本語, 한국어, 简体中文 and 繁體中文. Alle talen behalve English zijn vertaald met een lokaal AI-model en
+daarna gecontroleerd: enkele regels kunnen in English blijven of iets stug overkomen. Correcties zijn welkom (open een issue).
 
-De app opent in de taal van uw apparaat als deze beschikbaar is, anders in het Engels. **Instellingen → Taal** wijzigt dit op elk moment: een menu dat u kunt inklappen, met een zoekvak, waarbij elke taal in zijn eigen naam wordt weergegeven. Alle tekst bevindt zich in de app zelf (`web/lang/`): er wordt niets online vertaald en niets gedownload.
+De app opent in de taal van je apparaat als die beschikbaar is, anders in het Engels. **Instellingen → Taal** wijzigt dit op elk moment: een menu dat je kunt vouwen, met een zoekvak, waarbij elke taal in zijn eigen naam wordt geschreven. Alle tekst zit in de app zelf (`web/lang/`): er wordt niets online vertaald en er wordt niets gedownload.
 
 ## Speciale dank
 
@@ -29,125 +30,132 @@ De app opent in de taal van uw apparaat als deze beschikbaar is, anders in het E
 ## Voorbeeld
 
 <table>
-<tr><td align="center" valign="top"><a href="docs/screenshots/noise-make-dark.png"><img src="docs/screenshots/noise-make-dark.png" width="420" alt="Geluid maken"></a><br><b>Geluid maken</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-make-light.png"><img src="docs/screenshots/noise-make-light.png" width="420" alt="Licht thema"></a><br><b>Licht thema</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/noise-make-dark.png"><img src="docs/screenshots/noise-make-dark.png" width="420" alt="Een geluid maken"></a><br><b>Een geluid maken</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-make-light.png"><img src="docs/screenshots/noise-make-light.png" width="420" alt="Licht thema"></a><br><b>Licht thema</b></td></tr>
 <tr><td align="center" valign="top"><a href="docs/screenshots/noise-settings-dark.png"><img src="docs/screenshots/noise-settings-dark.png" width="420" alt="Instellingen"></a><br><b>Instellingen</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-phone-amoled.png"><img src="docs/screenshots/noise-phone-amoled.png" width="220" alt="Op Android (AMOLED)"></a><br><b>Op Android (AMOLED)</b></td></tr>
 </table>
 
-<sub>De screenshots zijn de eigen interface van de app, gemaakt met deze code (het kleine *Web* / *Android* label naast de naam geeft de preview-modus aan waarin ze zijn gemaakt).</sub>
+<sub>De schermafbeeldingen zijn de eigen interface van de app, gemaakt met deze code (het kleine *Web* / *Android*-label naast de naam is de voorschouwmodus waarin ze zijn gemaakt).</sub>
 
 ## Eerste start
 
-De eerste keer dat je het opent (en één keer na een update), doorloopt een korte **Start setup** elke instelling, één scherm per keer. Er verandert niets tenzij je het verandert; **Sla de start setup over** laat alles zoals het is, en Instellingen → Start setup → **Voer de start setup opnieuw uit** toont het opnieuw. **Vraag voor het afsluiten** (Instellingen, uit) zorgt ervoor dat de X en Afsluiten eerst om bevestiging vragen.
+De eerste keer dat je het opent (en een keer na een update), loopt een korte **Startopstelling** door alle instellingen, scherm voor scherm. Er verandert niets tenzij jij iets verandert; **Startopstelling overslaan** laat alles zoals het is, en Instellingen → Startopstelling → **Startopstelling opnieuw uitvoeren** toont het opnieuw. **Vragen bij afsluiten** (Instellingen, uit) zorgt ervoor dat het X-icoon en Afsluiten eerst vragen.
 
 ## Wat het doet
 
-- **Seven sounds:** Diep, Bruin, Roze, Grijs, Wit, Blauw en Violet, met een *Kleur* schuifregelaar (dB per octaaf).
-- **Texture and shape:** Glad, Plat, Velvet of Knetter met *Dichtheid*; filtersteilheid en karakter.
-- **🎲 Randomize, 〰 Nudge, Reset:** en vergrendel elke instelling (rechtsklik / lang indrukken) zodat Randomize deze ongemoeid laat; **▶ Luister** naar een voorbeeld.
-- **Sound codes:** elk geluid heeft een code zoals `AGN1-…`: kopieer deze om te bewaren of te delen, plak er een om de instellingen terug te krijgen. Het bestand van een aangepast geluid is vernoemd naar de code.
-- **History:** met ★ favorieten.
-- **Any length, seamless:** 1, 8, 10, 12 of 24 uur of je eigen lengte, als MP3, MP3 van hoge kwaliteit of WAV.
-- **My speakers (optional):** voeg de jouwe handmatig toe of zoek hun specificaties op (met je eigen Claude API key); *Maak het veilig* houdt Randomize en Nudge binnen wat veilig is voor hen.
-- **AI stays out of sight until you want it.** Settings → **Show AI features** staat standaard uit: totdat je het inschakelt, verschijnt er nergens AI in de app, staat elke AI-instelling uit en wordt er nooit iets naar een AI gestuurd.
-- **Keep the bass safe when no speakers are added (optional, off):** Settings → Speakers. Wanneer het is ingeschakeld en er geen speakers in gebruik zijn, knipt het voorbeeld en het bestand de diepste bas onder 40 Hz af (er staat een regel onder **Create the file**); je Low cut instelling zelf wordt niet gewijzigd. Onder wat speakers kunnen afspelen, maakt de diepste bas geen geluid en beweegt en verwarmt alleen de woofer.
-- **Updates:** *Check for updates* (Settings → Updates; Android: naar beneden trekken). *Check for updates when the app opens* is optioneel. *Install right away when I press Check for updates* (Settings → Updates, off) installeert een versie die een controle die je bent gestart vindt.
-- **Your look:** Licht, Donker en AMOLED thema's, tekstgrootte, tray-opties en *Start with Windows* (Linux: *Start when I sign in*), allemaal uit. Op Linux heeft het tray-icoon AppIndicator-ondersteuning nodig (op GNOME, een extensie).
+- **Zeven geluiden:** Diep, Bruin, Roze, Grijs, Wit, Blauw en Violet, met een *Kleur*-schuifregelaar (dB per octaaf).
+- **Textuur en vorm:** Glad, Plat, Velvet of Gekraak met *Dichtheid*; filtersteilheid en karakter.
+- **🎲 Randomize, 〰 Nudge, Terugzetten:** en vergrendel elke instelling (rechtermuisknop / lang indrukken) zodat Randomize deze niet aanpast; **▶ Luister** naar een voorbeeld.
+- **Geluidscodes:** elk geluid heeft een code zoals `AGN1-…`: kopieer deze om het te bewaren of te delen, plak er een om de instellingen terug te krijgen. Het bestand van een aangepast geluid is vernoemd naar de code.
+- **Geschiedenis:** met ★ favorieten.
+- **▶ Speel het af vanuit de app:** het tabblad Play speelt het huidige geluid af zonder bestand en blijft afspelen in het systeemvak: volume, ⛶ Volledig scherm en een slaptimer die uitfaded. **Speel op een schema, elke dag** (Uit): van één tijdstip naar een ander; de app moet draaien (het systeemvak telt), er is niets in Windows geïnstalleerd om deze te activeren. **Afkoelnotitie** (Uit): na 3 tot 5 uur zonder pauze suggereert het een pauze van 15 minuten, en stopt het geluid nooit zelfstandig.
+- **Meng een tweede geluid** met het niveau, en **🔁 Hoor de naad van de lus** (de laatste 3 seconden direct in de eerste 3) voordat je een bestand maakt.
+- **💾 Opslaan op USB:** kies je USB-stick één keer; daarna gaat het bestand direct daarop, zonder bestandskiezer (de app geeft dit aan als deze niet is aangesloten).
+- **Elke lengte, naadloos:** 1, 8, 10, 12 of 24 uur of je eigen lengte, als MP3, hoogwaardige MP3 of WAV.
+- **Mijn speakers (optioneel):** voeg de jouwe handmatig toe of zoek de specificaties op (✨ Specificaties opzoeken: een AI die het web kan doorzoeken, Claude met je eigen sleutel); *Maak het veilig* houdt Randomize en Nudge binnen wat veilig is voor hen.
+- **✨ AI (optioneel, Uit: Instellingen → AI/Internet start op Uit).** ✨ Specificaties opzoeken vereist een die het web kan doorzoeken (Claude). Wie antwoordt is aan jou: **Claude** (je eigen sleutel, `api.anthropic.com`), **OpenRouter** (je eigen sleutel, `openrouter.ai`; gratis modellen worden uitgevoerd door providers die wat je verstuurt mogelijk bewaren, en de kaart zegt dit) of **Andere dienst** (elk OpenAI-compatibel adres en sleutel dat je intypt) of **Op deze PC** (Ollama op `127.0.0.1:11434`: niets verlaat je computer). Elke kaart zegt waar het naartoe gaat en wat er wordt verzonden.
+- **AI blijft onzichtbaar totdat je het wilt.** Instellingen → **AI-functies tonen** start op Uit: totdat je het aanzet, wordt er nergens in de app iets over AI getoond, is elke AI-instelling uit, en wordt er nooit iets naar een AI verzonden.
+- **Houd de bas veilig als er geen luidsprekers zijn toegevoegd (optioneel, Uit):** Instellingen → Luidsprekers. Als dit aan staat en er geen luidsprekers in gebruik zijn, snijden het voorbeeld en het bestand de diepste bas onder de 40 Hz (een regel onder **Maak het bestand** zegt dit); je eigen instelling voor Lage afsnijding wordt niet gewijzigd. Onder wat luidsprekers kunnen afspelen, maakt de diepste bas geen geluid en beweegt en verhit alleen de woofer.
+- **Back-up (optioneel, Uit):** kopieën van de instellingen van deze app op de locaties die je kiest: een map (mappen van OneDrive, Google Drive en Dropbox werken ook), een USB-stick, of WebDAV / Nextcloud (een adres dat je intypt). Je sleutels komen in een kopie alleen als je deze vergrendelt met een wachtwoord (AES-256-GCM).
+- **Instellingen → Logs:** de app bewaart een korte lijst met zijn eigen fouten alleen op deze computer (`Settings\logs\errors.txt`, maximaal 512 KB); er wordt niets verzonden. **Exporteer mijn logs** bewaart een kopie met je gebruikersnaam, de naam van deze computer, je thuismap, e-mail en internetadressen en sleutels eruit gehaald, en toont deze voordat je het opslaat.
+- **Updates:** *Controleer op updates* (Instellingen → Updates; Android: omlaag vegen). *Controleer op updates bij het openen van de app* is optioneel. *Installeer direct als ik op Controleer op updates druk* (Instellingen → Updates, Uit) installeert een versie die een controle die je hebt gestart vindt.
+- **Je uiterlijk:** Lichte, Donkere en AMOLED-thema's, tekstgrootte, systeemvakopties en *Start met Windows* (Linux: *Start wanneer ik inlog*), allemaal uit. Op Linux heeft het icoon in het systeemvak AppIndicator-ondersteuning nodig (op GNOME, een extensie).
 
-**Everything starts off.** Elke schakelaar in Settings staat de eerste keer dat je het opent uit, en de app gaat niet online totdat je op iets drukt. Het thema volgt de licht/donker-instelling van je apparaat totdat je er een kiest.
-De speakerlimieten (*Keep Randomize and Nudge inside what's safe for the speakers in use*), *Keep the bass safe when no speakers are added* en elke per-speaker-vergrendeling staan ook uit.
+**Alles staat standaard uit.** Elke schakelaar in Instellingen staat de eerste keer dat je de app opent uit, en de app gaat niet online totdat je iets aanraakt. Het thema volgt de lichte / donkere instelling van je apparaat totdat je er een kiest.
+De luidsprekerbeperkingen (*Houd Randomize en Nudge binnen wat veilig is voor de gebruikte luidsprekers*), *Houd de bas veilig als er geen luidsprekers zijn toegevoegd* en elke vergrendeling per luidspreker staan ook standaard uit.
 
 ## Downloaden en uitvoeren
 
 ### Windows 10 / 11 (64-bit)
 1. Download **`aGoldenNoise.exe`** van de [nieuwste release](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest).
 2. Voer het uit. Er hoeft niets geïnstalleerd te worden.
-3. Het bestand is niet code-ondertekend (dat kost elk jaar geld), dus Windows kan zeggen *"Windows heeft je PC beschermd"*: klik **Meer informatie → Desondanks uitvoeren**. Om er zeker van te zijn dat het bestand daadwerkelijk van deze code is gebouwd, zie [Zelf controleren](#checking-it-yourself).
+3. Het bestand is niet code-ondertekend (dat kost elk jaar geld), dus Windows kan *"Windows heeft je pc beschermd"* tonen: klik op **Meer info → Alsnog uitvoeren**. Om zeker te zijn dat het bestand echt is gebouwd uit deze code, zie [Zelf controleren](#checking-it-yourself).
 
 ### Linux (64-bit)
-1. Download **`aGoldenNoise.AppImage`** van de [nieuwste versie](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest).
-2. Maak het uitvoerbaar: rechtsklik → Eigenschappen → *Sta toe dat het bestand als programma wordt uitgevoerd*, of `chmod +x aGoldenNoise.AppImage`.
-3. Open het. Er is niets te installeren, geen beheerdersrechten nodig. Als het niet opent, start het dan vanaf een terminal om te zien waarom; sommige systemen hebben FUSE 2 nodig voor AppImages (Ubuntu 24.04 of nieuwer: `sudo apt install libfuse2t64`).
+1. Download **`aGoldenNoise.AppImage`** van de [nieuwste release](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest).
+2. Maak het uitvoerbaar: rechtermuisknop → Eigenschappen → *Bestand als programma uitvoeren toestaan*, of `chmod +x aGoldenNoise.AppImage`.
+3. Open het. Er hoeft niets geïnstalleerd te worden en er zijn geen beheerdersrechten nodig. Als het niet opent, start het dan vanuit een terminal om te zien waarom; sommige systemen hebben FUSE 2 nodig voor AppImages (Ubuntu 24.04 of nieuwer: `sudo apt install libfuse2t64`).
 
 ### Android 8 of nieuwer
 1. Download **`aGoldenNoise.apk`** van de [nieuwste release](https://github.com/SirGoldenTaco/agoldennoise-public/releases/latest) op je telefoon.
-2. Open het en sta je browser toe apps te installeren wanneer Android dit vraagt.
-3. Installeer. Updates komen enkel van deze repo.
+2. Open het en geef je browser toestemming om apps te installeren wanneer Android dit vraagt.
+3. Installeer. Updates komen uitsluitend uit deze repo.
 
-Of installeer het via [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), dat elke aGolden app installeert en bijwerkt.
+Of installeer het via [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public), die elke aGolden-app installeert en bijwerkt.
 
-De .exe en de AppImage draaien vanaf elke map die je kiest, en je kunt ze op elk moment verplaatsen: de app bewaart alles in
-zijn eigen map (zie [Where it keeps things](#where-it-keeps-things)), nooit ernaast.
+De .exe en de AppImage draaien vanuit elke map waarin je ze plaatst, en je kunt ze op elk moment verplaatsen: wat de app bewaart, staat in
+zijn eigen map (zie [Waar het dingen bewaart](#where-it-keeps-things)), nooit ernaast.
 
 ## Waar het dingen bewaart
 
 - **Windows:** alles wat de app bewaart, staat in één map van je eigen Windows-account, `C:\Users\<you>\aGolden\aGoldenNoise`:
-  `Settings` (de instellingen, geschiedenis, favorieten, je speakers, je Claude key als je die toevoegt) en, als de app een helperprogramma nodig heeft, `bin` (gecontroleerd aan de hand van de
-  SHA-256 vóór elke start; er wordt niets uitgevoerd vanuit een tijdelijke map). Alleen je account kan het openen, dus elk account
-  op een gedeelde pc heeft zijn eigen.
+  `Instellingen` (de instellingen, geschiedenis, favorieten, je speakers, je AI-sleutels als je er welke toevoegt, de USB-sleutel waarnaar Save to USB schrijft (`usb.json`), de foutenlijst (`logs`) en back-upkopieën die op deze computer worden bewaard) en, als de app een hulpprogramma nodig heeft, `bin` (gecontroleerd op basis van de SHA-256 vóór elke start; er wordt niets uitgevoerd vanuit een tijdelijke map). Alleen je account kan deze openen, dus elk account op een gedeelde PC heeft de zijne.
 - **Linux:** hetzelfde, in `~/aGolden/aGoldenNoise`.
-- **Android:** instellingen en keys blijven binnen de app; een noise-bestand gaat naar waar je het opslaat.
-- **Het .exe (of AppImage) kan in elke map staan** en je kunt het op elk moment verplaatsen: er hangt niets af van waar het staat. Het verplaatst zichzelf nooit.
-- **Van een eerdere versie:** de instellingen worden hier één keer verplaatst vanuit `%APPDATA%\aGoldenNoise` (Linux `~/.config/aGoldenNoise`);
-  de oude map wordt pas verwijderd nadat de kopie is gecontroleerd. Een map met bestanden die een eerdere versie gebruikte en die nog bestanden bevat, blijft gebruikt worden (er wordt niets zelf verplaatst).
-- **Keys (je Claude API key) worden versleuteld bewaard:** op Windows met de eigen bescherming van Windows voor je account (DPAPI), op Linux in de
-  systeem keyring (zonder keyring: alleen terwijl de app draait, dus je voert het de volgende keer opnieuw in), op Android in de Android Keystore.
-  Een key die in een eerdere versie in platte tekst werd bewaard, wordt de eerste keer dat deze wordt gelezen versleuteld.
-- **Noise-bestanden** gaan naar waar je ze opslaat (het stelt je Muziekmap voor).
+- **Android:** instellingen en sleutels blijven binnen de app; een ruisbestand gaat naar de locatie waar je het opslaat.
+- **De .exe (of AppImage) kan in elke map staan** en je kunt hem op elk moment verplaatsen: niets hangt af van de locatie. Hij verplaatst zichzelf nooit.
+- **Kom je van een eerdere versie:** de instellingen worden een keer hierheen verplaatst vanuit `%APPDATA%\aGoldenNoise` (Linux `~/.config/aGoldenNoise`);
+  de oude map wordt alleen verwijderd nadat de kopie is gecontroleerd. Een bestandenmap die een eerdere versie gebruikte en nog steeds bestanden bevat, blijft in gebruik (niets verplaatst zichzelf).
+- **Sleutels (je AI-sleutels) worden versleuteld bewaard:** op Windows met de eigen bescherming van Windows voor je account (DPAPI), op Linux in de systeemkeyring (zonder keyring: alleen terwijl de app draait, dus je voert hem de volgende keer opnieuw in), op Android in de Android Keystore.
+  Een sleutel die een eerdere versie in platte tekst bewaarde, wordt versleuteld de eerste keer dat hij wordt gelezen.
+- **Ruisbestanden** gaan naar de locatie waar je ze opslaat (de app suggereert je Muziekmap).
 
-## Waar het op je PC mee in aanraking komt
+## Wat het op je PC raakt
 
 ### Windows
 | | |
 |---|---|
 | **Leest** | Niets buiten de eigen instellingen. |
-| **Notities van aGoldenHub** | Terwijl de app draait, zoekt hij ongeveer twee keer per seconde naar twee kleine notitiebestanden in zijn eigen `Settings` map: `quit.txt`, achtergelaten door [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) voordat hij de app bijwerkt, verwijdert of sluit, of door een tweede kopie van deze app wanneer je daar **Geforceerd sluiten** kiest (de geopende kopie sluit dan op de normale manier), en `raise.txt`, achtergelaten door aGoldenHub wanneer je daar op de app klikt terwijl deze al open is (hij komt naar voren). De app verwijdert de notitie en leest er niets van; hij verwijdert ook een achtergebleven bestand bij het opstarten. Er gaat niets online. |
-| **Schrijft** | Het geluidsbestand waar je het opslaat (Windows stelt je Muziekmap voor), en `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (instellingen, geschiedenis, favorieten, je speakers, je Claude sleutel als je die toevoegt, versleuteld). |
-| **Wijzigingen aan Windows** | Alleen als je *Starten met Windows* inschakelt: één item in de opstartlijst van je gebruiker (Taakbeheer → Opstartapps), verwijderd wanneer je het uitschakelt. |
-| **Administratorrechten** | Nooit gevraagd. |
+| **Notities van aGoldenHub** | Terwijl de app draait, kijkt het ongeveer twee keer per seconde naar twee kleine notitiebestanden in de eigen `Settings`-map: `quit.txt`, achtergelaten door [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) voordat het de app bijwerkt, deinstalleert of sluit, of door een tweede kopie van deze app wanneer je **Force close** kiest (de open kopie sluit dan op de normale manier), en `raise.txt`, achtergelaten door aGoldenHub wanneer je de app daar klikt terwijl deze al open is (die komt dan naar voren). De app verwijdert de notitie en leest niets uit; het verwijdert ook een achtergebleven notitie bij het opstarten. Er gaat niets online. |
+| **Schrijft** | Het geluidsbestand waar je het opslaat (Windows suggereert je Muziekmap), en `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (instellingen, geschiedenis, favorieten, je speakers, je Claude-sleutel als je er een toevoegt, versleuteld). |
+| **Wijzigingen aan Windows** | Alleen als je *Start with Windows* aanzet: één item in de opstartlijst van je gebruiker (Taakbeheer → Opstarttoepassingen), verwijderd wanneer je het uitzet. |
+| **Beheerdersrechten** | Worden nooit gevraagd. |
 
 ### Linux
 | | |
 |---|---|
 | **Leest** | Niets buiten de eigen instellingen. |
-| **Schrijft** | `~/aGolden/aGoldenNoise/Settings` (instellingen, geschiedenis, favorieten, je speakers, je Claude sleutel als je die toevoegt, versleuteld), en het geluidsbestand waar je het opslaat (het stelt je Muziekmap voor). Tijdens een update die je kiest: de nieuwe `.AppImage` wordt naast de huidige gedownload en overschrijft deze. |
-| **Wijzigingen aan je systeem** | Alleen als je *Start bij inloggen* inschakelt: één bestand in `~/.config/autostart`, verwijderd wanneer je het uitschakelt. |
-| **Administratorrechten** | Nooit gevraagd. |
+| **Schrijft** | `~/aGolden/aGoldenNoise/Settings` (instellingen, geschiedenis, favorieten, je speakers, je Claude-sleutel als je er een toevoegt, versleuteld) en het geluidsbestand waar je het opslaat (het suggereert je Muziekmap). Tijdens een door jou gekozen update: het nieuwe `.AppImage` wordt gedownload naast de versie die je draait en daarover hernoemd. |
+| **Wijzigingen aan je systeem** | Alleen als je *Start bij aanmelden* inschakelt: één bestand in `~/.config/autostart`, verwijderd als je het uitschakelt. |
+| **Beheerdersrechten** | Worden nooit gevraagd. |
 
 ### Android
 | | |
 |---|---|
 | **Leest** | Niets buiten de eigen instellingen. |
-| **Schrijft** | Het ruisbestand waarin je het opslaat, en zijn eigen privéopslag. |
-| **Rechten** | Internet (voor updatecontroles en het zoeken naar een luidspreker); installeren van eigen updates (Android vraagt). |
+| **Schrijft** | Het geluidsbestand waar je het opslaat, en de eigen privé-opslag. |
+| **Machtigingen** | Internet (controles op updates en de zoekopdracht voor de speaker); installeren van eigen updates (Android vraagt hierom). |
 
-## Wat het via het internet verstuurt
+## Wat het via internet verstuurt
 
-**Op zichzelf:** niets. Het controleert alleen op updates wanneer je op *Controleren op updates* drukt (Windows en Linux) of omlaag trekt (Android), of elke keer dat het opent als je *Controleren op updates bij het openen van de app* inschakelt. Het installeert nooit zelf: je drukt op Bijwerken, tenzij je *Direct installeren wanneer ik op Controleren op updates druk* inschakelt (dan installeert een controle die je start wat het vindt).
+**Op zichzelf:** niets. Het controleert alleen op updates wanneer je *Controleer op updates* (Windows en Linux) of omlaag trekt (Android), of elke keer dat het opent als je *Controleer op updates bij het openen van de app* inschakelt. Het installeert nooit vanzelf: je drukt op Update, tenzij je *Installeer direct wanneer ik Controleer op updates druk* inschakelt (dan installeert een controle die je start wat het vindt).
 
-- **Op Windows** is de ingebouwde spellingcontrole uitgeschakeld, dus er wordt geen spellingwoordenboek gedownload wanneer de app opent.
+- **Op Windows** is de ingebouwde spellingscontrole uit, dus er wordt geen spellingswoordenboek gedownload wanneer de app opent.
 
-Alles anders gebeurt alleen wanneer je de functie gebruikt:
+Alles else gebeurt alleen wanneer je de functie gebruikt:
 
-- **Updatecontroles:** `github.com`: waar het adres van de "nieuwste release" van deze repo naar verwijst (dat is de nieuwste versie), en de directe downloadlink van het bestand wanneer je bijwerkt. GitHub rekent geen van beide mee voor de uurgrens; als het ooit "te veel" zegt, laat de app je weten wanneer je het opnieuw kunt proberen.
-- **Specificaties opzoeken (optioneel):** het merk/model van de luidspreker dat je hebt ingetypt naar `api.anthropic.com` (met de webzoekopdracht van Claude) en je eigen Claude API-sleutel.
+- **Updatecontroles:** `github.com`: waar het adres van de "nieuwste release" van deze repo naar wijst (dat is de nieuwste versie), en de gewone downloadlink van het bestand wanneer je update. GitHub telt geen van beide mee voor het uurlimiet; als het ooit "te veel" zegt, vertelt de app je het tijdstip om het opnieuw te proberen.
+- **Specificaties opzoeken (optioneel):** het door jou getypte luidsprekermerk/model naar `api.anthropic.com` (met de webzoeken van Claude) en je eigen Claude API-sleutel.
+- **✨ AI, wanneer je het gebruikt:** wat de ✨-knop zegt dat het verstuurt, gaat naar de AI die je hebt gekozen: `api.anthropic.com` (Claude), `openrouter.ai` (OpenRouter), het adres dat je hebt getypt (Andere dienst), of nergens buiten deze computer (Op deze PC, `127.0.0.1:11434`). **Test** en **Vernieuw** vragen die dienst om de lijst met modellen.
+- **Back-up naar WebDAV / Nextcloud (alleen als je die plek toevoegt):** de kopie van de instellingen gaat naar het adres dat je hebt getypt, met de gebruikersnaam en appwachtwoord die je hebt gegeven.
 
-- **De aGoldenHub-kaart en -balk** (Instellingen → aGoldenHub): de kaart toont een van de andere publieke aGolden-apps, met een link naar [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Toon de aGoldenHub-balk onderaan de app** (standaard uitgeschakeld) voegt een balk toe die erdoorheen gaat. Beide zijn gewone links: er wordt niets geladen of verzonden totdat je op een klikt.
+- **De aGoldenHub-kaart en balk** (Instellingen → aGoldenHub): de kaart toont een van de andere openbare aGolden-apps, met een link naar
+  [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public); **Toon de aGoldenHub-balk onderaan de app** (standaard uit) voegt een balk toe die door ze heen gaat. Beide zijn
+  gewone links: er wordt niets geladen of verzonden totdat je erop klikt.
 
-Dit is de volledige lijst van adressen in de code. Er is geen account, geen advertenties, geen analyses en geen logserver. Een Claude API-sleutel, als je die toevoegt, blijft op je apparaat en gaat alleen naar `api.anthropic.com` (elk antwoord kost een paar cent op je eigen Claude Console-account).
+Dit is de volledige lijst met adressen in de code, met de adressen die je zelf typt. Er is geen account, geen advertenties, geen analyse en geen logserver. Een AI-sleutel, als je er een toevoegt, blijft op je apparaat en gaat alleen naar de dienst waartoe het behoort (een Claude-antwoord kost een paar cent op je eigen Claude Console-account).
 
-## Pop-ups en opdrachtvensters
+## Pop-ups en commando-vensters
 
-Elke vraag en bericht is een eigen pop-up van de app, met een eigen uitstraling. Een opdrachtvenster verschijnt slechts in twee gevallen, en een pop-up in de app kondigt dit eerst aan, met wat het doet: tijdens de installatie van een update (**Update naar v…**, **Geforceerde update**, of **Direct installeren wanneer ik op Controleer op updates druk**: de eigen opdrachtprompt van Windows wacht tot de app sluit, plaatst de nieuwe versie in plaats van de oude .exe, opent de app opnieuw en sluit zichzelf), en voor **App resetten** / **Verwijderen** in de Gevaarzone (het voltooit de taak zodra de app is gesloten).
+Elke vraag en bericht is een eigen pop-up van de app, in zijn eigen stijl. Een commando-venster wordt alleen in twee gevallen getoond, en een in-app pop-up zegt dit eerst, met wat het doet: terwijl een update wordt geïnstalleerd (**Update to v…**, **Force update**, of **Install right away when I press Check for updates**: het eigen commando-venster van Windows wacht tot de app is gesloten, plaatst de nieuwe versie ter vervanging van de oude .exe, opent de app opnieuw en sluit zichzelf), en voor **Reset the app** / **Uninstall** in de Danger zone (het voltooit de klus zodra de app is gesloten).
 
-**Geforceerd sluiten** (aangeboden wanneer je een tweede exemplaar opent terwijl er al één openstaat): als het openstaande exemplaar als administrator wordt uitgevoerd en Windows weigert het te sluiten, geeft een pop-up dit aan en vraagt het eerst. Pas na **Ja** start de app één keer Windows PowerShell zonder venster, om Windows om beheerdersrechten te vragen (Windows toont zijn eigen vraag) en dat exemplaar te sluiten; er wordt niets anders uitgevoerd. **Nee** laat alles zoals het is.
+**Force close** (aangeboden als je een tweede kopie opent terwijl er al één open is): als de open kopie als beheerder draait en Windows het sluiten weigert, zegt een pop-up dit en vraagt het eerst. Pas na **Yes** start de app Windows PowerShell één keer, zonder venster, om Windows om beheerdersrechten te vragen (Windows toont zijn eigen vraag) en die kopie te sluiten; er wordt niets anders uitgevoerd. **No** laat alles zoals het is.
 
-De vraag **Sluiten…?** (weergegeven wanneer **Vraag voor het sluiten** is ingeschakeld) heeft een vakje **Niet nogmaals vragen**: het aanvinken en drukken op **Sluiten** schakelt **Vraag voor het sluiten** uit, en Instellingen schakelt het weer in. Geen andere pop-up heeft zo'n vakje; de Gevaarzone en alles wat bestanden verplaatst of verwijdert vragen elke keer.
+De vraag **Quit …?** (getoond wanneer **Ask before quitting** aan staat) heeft een **Don't ask again**-vakje: dit aanvinken en **Quit** indrukken zet **Ask before quitting** uit, en Instellingen zet het weer aan. Geen andere pop-up heeft zo'n vakje; de Danger zone en alles wat bestanden verplaatst of verwijdert, vraagt elke keer.
 
 ## Zelf controleren
 
-- **The code:** alles waar de app op draait staat in deze repo (`desktop/` en `web/` voor Windows en Linux, `android/` voor Android).
-- **Gebouwd door GitHub:** elke release wordt gemaakt door GitHub Actions vanuit deze code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), op de eigen machines van GitHub; er wordt niets handmatig geüpload. Elke release noemt de commit en linkt naar de exacte build.
-- **Ondertekende verklaringen:** GitHub ondertekent een overzicht van welke build elk bestand heeft gemaakt. Met de [GitHub CLI](https://cli.github.com):
+- **De code:** alles wat de app uitvoert, staat in deze repo (`desktop/` en `web/` voor Windows en Linux, `android/` voor Android).
+- **Gemaakt door GitHub:** elke release wordt door GitHub Actions gemaakt uit deze code ([`.github/workflows/build.yml`](.github/workflows/build.yml)), op de eigen machines van GitHub; er wordt niets handmatig geüpload. Elke release noemt de commit en bevat een link naar de exacte build.
+- **Ondertekende attestaties:** GitHub ondertekent een record van welke build elk bestand heeft gemaakt. Met de [GitHub CLI](https://cli.github.com):
 
   ```
   gh attestation verify aGoldenNoise.exe -R SirGoldenTaco/agoldennoise-public
@@ -155,10 +163,10 @@ De vraag **Sluiten…?** (weergegeven wanneer **Vraag voor het sluiten** is inge
   gh attestation verify aGoldenNoise.AppImage -R SirGoldenTaco/agoldennoise-public
   ```
 
-- **SHA-256 en VirusTotal:** bij elke release staat de SHA-256 van elk bestand vermeld en een link naar de VirusTotal scan (ongeveer 70 antivirus engines) (L1).
-- **Geen logserver:** de app heeft geen adres waarnaar logs of rapporten worden gestuurd.
-- **De Android signing key** behoort uitsluitend tot de aGolden publieke edities; het certificaat vermeldt geen persoon (`CN=aGolden public edition`).
-- **Zelf bouwen:** fork de repo en voer de *Build apps* workflow uit, of op uw PC:
+- **SHA-256 en VirusTotal:** elke release bevat de SHA-256 van elk bestand en een link naar de VirusTotal-scan (ongeveer 70 antivirus-engines).
+- **Geen logserver:** de app heeft geen adres waarnaar logs of rapporten worden verzonden.
+- **De Android-signeringskey** is uitsluitend voor de aGolden publieke edities; het certificaat noemt geen persoon (`CN=aGolden public edition`).
+- **Zelf bouwen:** fork de repo en voer de *Build apps*-workflow uit, of op je PC:
 
   Windows (Node.js 22):
 
@@ -169,7 +177,7 @@ De vraag **Sluiten…?** (weergegeven wanneer **Vraag voor het sluiten** is inge
   npm run dist
   ```
 
-Linux (Node.js 22):
+  Linux (Node.js 22):
 
   ```
   cd desktop
@@ -178,52 +186,56 @@ Linux (Node.js 22):
   npm run dist:linux
   ```
 
-Android (JDK 17, Android SDK, Gradle 8.9):
+  Android (JDK 17, Android SDK, Gradle 8.9):
 
   ```
   cd android
   gradle :app:assembleRelease
   ```
 
-## Removing it
+## Het verwijderen
 
-> ⚠️ **Reset the app** en **Verwijderen** kunnen niet ongedaan gemaakt worden: ze verwijderen je geschiedenis, favorieten, opgeslagen sprekers, je Claude sleutel en de instellingen. **Bestanden die je hebt opgeslagen blijven bestaan** tenzij je de onderstaande vakje aanvinkt.
+> ⚠️ **Terugzetten** en **Uninstall** zijn niet ongedaan te maken: ze verwijderen je geschiedenis, favorieten, opgesproken sprekers, je Claude-sleutel en de bijbehorende instellingen. **Bestanden die je hebt opgeslagen blijven behouden**, tenzij je het vakje hieronder aanvinkt.
 
-**Vanuit de app:** Instellingen → **Gevaarlijke zone** (donkerrood, ingeklapt tot je het opent). Druk 3 keer op een knop, dan vraagt de app het nog een keer en laat precies zien wat er gaat en wat er blijft; er gebeurt niets tenzij je Ja zegt.
+**Via de app:** Instellingen → **Danger zone** (donkerrood, ingeklapt totdat je het opent). Druk drie keer op een knop, waarna de app
+je nogmaals vraagt en precies toont wat er gaat en wat er blijft; er gebeurt niets tenzij je Ja zegt.
 
-- **Reset the app** leegt de `Settings` map en opent deze opnieuw.
-- **Uninstall** verwijdert de `Settings` en `bin` mappen, de snelkoppelingen en bij het opstarten van Windows (Linux: bij inloggen), en vertelt je
-  waar de .exe zich bevindt (die wordt ook verwijderd als hij zich in de map van de app bevindt; anders moet je hem zelf verwijderen).
-  **Geluidsbestanden die je hebt gemaakt blijven bestaan**, tenzij je **Ook mijn opgeslagen bestanden verwijderen (N bestanden, X MB)** aanvinkt (standaard niet aangevinkt). Een map die je zelf hebt gekozen blijft altijd bestaan. De map van de app verdwijnt alleen als er niets meer in zit.
+- **Terugzetten** leegt de `Settings`-map en opent deze opnieuw.
+- **Uninstall** verwijdert de `Settings`- en `bin`-map, de snelkoppelingen en het opstarten met Windows (Linux: bij inloggen), en vertelt je
+  waar de .exe zich bevindt (deze wordt alleen ook verwijderd als deze zich in de map van de app bevindt; anders moet je deze zelf verwijderen).
+  **Ruisbestanden die je hebt gemaakt blijven behouden**, tenzij je **Ook mijn opgeslagen bestanden verwijderen (N bestanden, X MB)** aanvinkt (standaard niet aangevinkt). Een map die
+  je zelf hebt gekozen, blijft altijd behouden. De map van de app wordt alleen verwijderd als er niets meer in overblijft.
 
 **Handmatig:**
 
-**Windows:** Sluit het (ook van het systeemvak) en verwijder `aGoldenNoise.exe` waar je het ook hebt geplaatst, en verwijder vervolgens `C:\Users\<you>\aGolden\aGoldenNoise`
-(de `Files` map bevat wat je hebt opgeslagen: bewaar deze als je hem wilt behouden). Als je *Starten met Windows* hebt ingeschakeld, schakel dit dan eerst uit.
+**Windows:** Sluit de app (ook via het systeemvak) en verwijder `aGoldenNoise.exe` waar je deze ook hebt geplaatst, daarna `C:\Users\<you>\aGolden\aGoldenNoise`
+(de `Files`-map bevat wat je hebt opgeslagen: behoud deze als je dat wilt). Als je *Start with Windows* hebt ingeschakeld, schakel dit eerst uit.
 
-**Linux:** Sluit het (ook van het systeemvak) en verwijder `aGoldenNoise.AppImage`, en vervolgens `~/aGolden/aGoldenNoise`. Als je *Starten bij inloggen* hebt ingeschakeld,
-schakel dit dan eerst uit (of verwijder het bestand in `~/.config/autostart`). Een sleutel die in je systeem keyring is opgeslagen, blijft daar totdat je hem verwijdert met de keyring-app van je desktopomgeving.
+**Linux:** Sluit de app (ook via het systeemvak) en verwijder `aGoldenNoise.AppImage`, daarna `~/aGolden/aGoldenNoise`. Als je *Start when I sign in* hebt ingeschakeld,
+schakel dit eerst uit (of verwijder het bijbehorende bestand in `~/.config/autostart`). Een sleutel die in je systeemkeyring is opgeslagen, blijft daar totdat je deze
+verwijdert met de keyring-app van je desktopomgeving.
 
-**Android:** Instellingen → Gevaarlijke zone → **Verwijderen** (met hetzelfde vakje: wanneer aangevinkt, worden je opgeslagen bestanden in
-`Documents/aGoldenApps/aGoldenNoise` direct verwijderd, zelfs als je vervolgens de eigen verwijderingsprocedure van Android annuleert), of verwijder het zoals elke andere app (houd het pictogram ingedrukt → Verwijderen): de instellingen en sleutels verdwijnen hiermee; bestanden die je hebt opgeslagen in
-`Documents/aGoldenApps/aGoldenNoise` blijven bestaan.
+**Android:** Instellingen → Danger zone → **Uninstall** (met hetzelfde vakje: als dit is aangevinkt, worden je opgeslagen bestanden in
+`Documents/aGoldenApps/aGoldenNoise` direct verwijderd, zelfs als je de eigen uninstall van Android daarna annuleert), of verwijder de app
+zoals elke andere app (lang op het pictogram drukken → Uninstall): de instellingen en sleutels gaan hiermee weg; bestanden die je hebt opgeslagen in
+`Documents/aGoldenApps/aGoldenNoise` blijven behouden.
 
-## Notes
+## Opmerkingen
 
-- Windows 10 / 11 (64-bits), Linux (64-bits) en Android 8 of nieuwer.
-- Lange WAV-bestanden zijn erg groot (honderden MB per uur); MP3 is veel kleiner.
+- Windows 10 / 11 (64-bit), Linux (64-bit) en Android 8 of nieuwer.
+- Lange WAV-bestanden zijn zeer groot (honderden MB per uur); MP3 is veel kleiner.
 - MP3-codering gebruikt lamejs (LGPL, zie `web/lamejs-LICENSE.txt`).
-- Een hobbyproject, aangeboden zoals het is, zonder garantie.
-- Een bug gevonden? [Maak een issue aan](../../issues/new/choose) (houd persoonlijke gegevens eruit). Een beveiligingsprobleem? Bekijk [SECURITY.md](.github/SECURITY.md).
+- Een hobbyproject, verstrekt zoals het is, zonder garantie.
+- Een bug gevonden? [Open een issue](../../issues/new/choose) (houd persoonlijke gegevens eruit). Een beveiligingsprobleem? Zie [SECURITY.md](.github/SECURITY.md).
 
-## Wat er veranderd is
+## Wat is er veranderd
 
-Bekijk [CHANGELOG.md](CHANGELOG.md). Elke release bevat ook een lijst met de gewijzigde bestanden ten opzichte van de vorige versie, met een link naar de regel-voor-regel vergelijking.
+Zie [CHANGELOG.md](CHANGELOG.md). Elke release bevat ook een lijst met de bestanden die sinds de vorige release zijn gewijzigd, met een link naar de regelsgewijze vergelijking.
 
-## Licence
+## Licentie
 
-[MIT-licentie](LICENSE).
+[MIT](LICENSE).
 
-## About
+## Over
 
-Maakt één lang bestand met bruin, roze of wit geluid dat lusvormig afspeelt zonder onderbreking of klik, op Windows, Linux en Android. Geen account, geen tracking.
+Maakt één lang bruin, roze of wit ruisbestand dat naadloos en zonder klikken in een lus speelt, op Windows, Linux en Android. Geen account, geen tracking.
