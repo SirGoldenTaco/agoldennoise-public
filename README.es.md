@@ -1,4 +1,4 @@
-<!-- source-sha256: 3d04fa3d28f73fd8a67272500b623b195feefe21a1ed060bf19fcacb10b87f35 -->
+<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
 > Esta página se tradujo automáticamente y puede contener errores. La página en inglés es la referencia: [README.md](README.md).
 
 # aGoldenNoise
@@ -126,7 +126,7 @@ su propia carpeta (ver [Dónde guarda las cosas](#where-it-keeps-things)), nunca
 | | |
 |---|---|
 | **Lecturas** | Nada fuera de sus propias configuraciones. |
-| **Escrituras** | El archivo de ruido donde lo guardes y su almacenamiento privado. |
+| **Escrituras** | El archivo de ruido donde lo guardes y su almacenamiento privado. Solo con la copia de seguridad activada: copias de su configuración en la carpeta que elijas. |
 | **Permisos** | Internet (verificaciones de actualización y búsqueda del altavoz); instalación de sus propias actualizaciones (Android lo solicitará). |
 
 ## Lo que envía por internet

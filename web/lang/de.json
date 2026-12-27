@@ -72,6 +72,7 @@
  "My speakers": "Meine Lautsprecher",
  "Noise": "Rauschen",
  "Off": "Aus",
+ "Off: it only checks when you pull down. A check asks GitHub for the newest version.": "Aus: Es wird nur geprüft, wenn Sie nach unten ziehen. Eine Prüfung fragt GitHub nach der neuesten Version.",
  "Off: it only checks when you press Check for updates. A check asks GitHub for the newest version.": "Aus: Es wird nur geprüft, wenn Sie nach Updates suchen. Eine Prüfung fragt GitHub nach der neuesten Version.",
  "Off: nothing about AI shows anywhere in the app, and nothing is ever sent to an AI. On: the AI settings below appear, each one still off until you turn it on.": "Aus: Nichts über KI wird in der App angezeigt und nichts wird jemals an eine KI gesendet. Ein: Die KI-Einstellungen unten erscheinen, die jeweils ausgeschaltet bleiben, bis Sie sie einschalten.",
  "Opus {1}": "Opus {1}",
@@ -303,5 +304,6 @@
  "Restarting…": "Wird neu gestartet…",
  "v{1} · pull down to check for updates": "v{1} · nach unten ziehen, um auf Updates zu prüfen",
  "Pull down to check for updates": "Nach unten ziehen, um auf Updates zu prüfen",
- "Preview": "Vorschau"
+ "Preview": "Vorschau",
+ "Plays this sound from the app, with no file and no key.": "Spielt diesen Klang direkt in der App ab, ohne Datei und ohne Stick."
 }

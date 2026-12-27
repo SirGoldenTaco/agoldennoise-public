@@ -72,6 +72,7 @@
  "My speakers": "Мои динамики",
  "Noise": "Шум",
  "Off": "Выкл",
+ "Off: it only checks when you pull down. A check asks GitHub for the newest version.": "Выкл: проверка происходит, только когда вы потянете вниз. Проверка запрашивает у GitHub последнюю версию.",
  "Off: it only checks when you press Check for updates. A check asks GitHub for the newest version.": "Выкл: проверка обновлений происходит только при нажатии кнопки «Проверить обновления». Проверка запрашивает у GitHub последнюю версию.",
  "Off: nothing about AI shows anywhere in the app, and nothing is ever sent to an AI. On: the AI settings below appear, each one still off until you turn it on.": "Выкл: нигде в приложении не отображается информация об ИИ, и ничего не отправляется ИИ. Вкл: появляются настройки ИИ ниже, каждая из которых выключена, пока вы не включите ее.",
  "Opus {1}": "Opus {1}",
@@ -303,5 +304,6 @@
  "Restarting…": "Перезапуск…",
  "v{1} · pull down to check for updates": "v{1} · потяните вниз, чтобы проверить обновления",
  "Pull down to check for updates": "Потяните вниз, чтобы проверить наличие обновлений",
- "Preview": "Предпросмотр"
+ "Preview": "Предпросмотр",
+ "Plays this sound from the app, with no file and no key.": "Воспроизводит этот звук из приложения, без файла и без флешки."
 }

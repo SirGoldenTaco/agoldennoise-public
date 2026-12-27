@@ -72,6 +72,7 @@
  "My speakers": "내 스피커",
  "Noise": "노이즈",
  "Off": "끔",
+ "Off: it only checks when you pull down. A check asks GitHub for the newest version.": "끔: 아래로 당길 때만 확인합니다. 확인은 GitHub에 최신 버전을 요청합니다.",
  "Off: it only checks when you press Check for updates. A check asks GitHub for the newest version.": "끔: 업데이트 확인을 누를 때만 확인합니다. 확인은 GitHub에 최신 버전을 요청합니다.",
  "Off: nothing about AI shows anywhere in the app, and nothing is ever sent to an AI. On: the AI settings below appear, each one still off until you turn it on.": "끔: 앱 어디에도 AI 관련 내용이 표시되지 않으며, AI로 전송되는 것도 없습니다. 켜짐: 아래 AI 설정이 나타나며, 각 설정은 켜질 때까지 꺼져 있습니다.",
  "Opus {1}": "Opus {1}",
@@ -303,5 +304,6 @@
  "Restarting…": "재시작 중…",
  "v{1} · pull down to check for updates": "v{1} · 아래로 당겨 업데이트 확인",
  "Pull down to check for updates": "아래로 당겨서 업데이트 확인",
- "Preview": "미리보기"
+ "Preview": "미리보기",
+ "Plays this sound from the app, with no file and no key.": "파일이나 USB 없이 앱에서 이 소리를 재생합니다."
 }

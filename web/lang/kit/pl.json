@@ -201,7 +201,6 @@
  "A copy of how things are now is made first, so this can be undone. The app restarts its page afterwards.": "Najpierw powstaje kopia obecnego stanu, więc można to cofnąć. Potem aplikacja odświeży swoją stronę.",
  "Copies · {1} of {2} kept": "Kopie · przechowywane {1} z {2}",
  "Search the copies": "Szukaj w kopiach",
- "Backup comes with the phone version.": "Kopia zapasowa pojawi się w wersji na telefon.",
  "Loading…": "Wczytywanie…",
  "Backup isn't in this version of the app yet.": "Kopii zapasowej nie ma jeszcze w tej wersji aplikacji.",
  "Copies of this app's settings, in the places you pick": "Kopie ustawień tej aplikacji w wybranych przez Ciebie miejscach",
@@ -459,5 +458,18 @@
  "Smooth, small GIFs from videos and links": "Płynne, małe GIF-y z filmów i linków",
  "Long brown, pink or white noise files that loop": "Długie pliki szumu brązowego, różowego lub białego, które zapętlają się",
  "Memes from popular templates or your own pictures": "Memy z popularnych szablonów lub własnych zdjęć",
- "A video editor with a timeline and an export queue": "Edytor wideo z linią czasu i kolejką eksportu"
+ "A video editor with a timeline and an export queue": "Edytor wideo z linią czasu i kolejką eksportu",
+ "Click the percentage to go back to 100%.": "Kliknij procent, aby wrócić do 100%.",
+ "Every setting goes back to how it was on the first start, and what {1} keeps (sign-ins, lists, history) is deleted. Files you saved (in Documents/aGoldenApps or the folder you picked) stay.": "Wszystkie ustawienia wracają do stanu z pierwszego uruchomienia, a to, co przechowuje {1} (logowania, listy, historia), zostaje usunięte. Zapisane pliki (w Documents/aGoldenApps lub wybranym folderze) zostają.",
+ "{1} closes; open it again to start fresh.": "{1} się zamknie; otwórz ponownie, aby zacząć od nowa.",
+ "Android asks once more, then removes {1} and what it keeps (settings, sign-ins, lists). Files you saved stay on the phone, in {2} or the folder you picked, unless you tick the box.": "Android zapyta jeszcze raz, a potem usunie {1} i to, co przechowuje (ustawienia, logowania, listy). Zapisane pliki zostają na telefonie, w {2} lub wybranym folderze, chyba że zaznaczysz pole.",
+ "Your saved files are deleted now, even if you then cancel Android's uninstall.": "Zapisane pliki zostaną usunięte teraz, nawet jeśli potem anulujesz odinstalowanie w Androidzie.",
+ "{1} of {2}": "{1} z {2}",
+ "Couldn't move {1}:": "Nie udało się przenieść ({1}):",
+ "A folder on this device": "Folder na tym urządzeniu",
+ "this device": "to urządzenie",
+ "didn't work: that folder isn't there yet": "nie udało się: ten folder jeszcze nie istnieje",
+ "Every copy is also kept inside the app. Uninstalling the app deletes those: turn on a folder or WebDAV to keep them.": "Każda kopia jest też przechowywana w aplikacji. Odinstalowanie aplikacji je usuwa: włącz folder lub WebDAV, aby je zachować.",
+ "{1} {2} is available (you have {3}).": "Dostępna jest wersja {1} {2} (masz {3}).",
+ "{1} is updated.": "Zaktualizowano: {1}."
 }

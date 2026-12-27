@@ -1,4 +1,4 @@
-<!-- source-sha256: 3d04fa3d28f73fd8a67272500b623b195feefe21a1ed060bf19fcacb10b87f35 -->
+<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
 > Cette page a été traduite automatiquement et peut contenir des erreurs. La page en anglais fait foi : [README.md](README.md).
 
 # aGoldenNoise
@@ -8,7 +8,7 @@ Crée un long fichier de bruit (brun, rose, blanc et plus) qui boucle sans coupu
 Gratuit et open source. Les téléchargements sont générés à partir du code de ce dépôt par GitHub, et vous pouvez le vérifier vous-même (voir [Vérifier vous-même](#checking-it-yourself)).
 
 > [!WARNING]
-> **Utilisé de manière inappropriée, cela peut endommager vos haut-parleurs.** Des heures de bruit, en particulier le bruit brun avec des basses profondes, un volume élevé ou une coupure basse réglée plus bas que ce que vos haut-parleurs peuvent produire, sollicitent fortement le woofer et l'amplificateur. Ils peuvent surchauffer, grésiller ou être endommagés de manière permanente. Pour rester en sécurité : ajoutez vos haut-parleurs sous **Mes haut-parleurs** et activez *Garder Randomize et Nudge dans les limites sûres pour les haut-parleurs utilisés* (désactivé par défaut), ou, sans haut-parleurs ajoutés, activez *Garder les basses sûres lorsque aucun haut-parleur n'est ajouté* (Réglages → Haut-parleurs, désactivé par défaut), commencez à un volume faible et arrêtez si vous entendez des grésillements, des vibrations ou des distorsions (laissez-les refroidir avant de rejouer). Les haut-parleurs laissés en lecture pendant des heures doivent être placés dans un endroit ouvert et aéré. Vous êtes responsable du volume et des réglages que vous choisissez.
+> **Utilisé de manière inappropriée, cela peut endommager vos haut-parleurs.** Des heures de bruit, en particulier le bruit brun avec des basses profondes, un volume élevé ou une coupure basse réglée plus bas que ce que vos haut-parleurs peuvent produire, sollicitent fortement le woofer et l'amplificateur. Ils peuvent surchauffer, grésiller ou être endommagés de manière permanente. Pour rester en sécurité : ajoutez vos haut-parleurs sous **Mes haut-parleurs** et activez *Garder Randomize et Nudge dans les limites sûres pour les haut-parleurs utilisés* (désactivé par défaut), ou, sans haut-parleurs ajoutés, activez *Garder les basses sûres lorsque aucun haut-parleur n'est ajouté* (Paramètres → Haut-parleurs, désactivé par défaut), commencez à un volume faible et arrêtez si vous entendez des grésillements, des vibrations ou des distorsions (laissez-les refroidir avant de rejouer). Les haut-parleurs laissés en lecture pendant des heures doivent être placés dans un endroit ouvert et aéré. Vous êtes responsable du volume et des réglages que vous choisissez.
 
 ## Langues
 
@@ -18,7 +18,7 @@ Gratuit et open source. Les téléchargements sont générés à partir du code 
 Українська, Türkçe, 日本語, 한국어, 简体中文 and 繁體中文. Toutes sauf l'anglais ont été traduites avec un modèle IA local puis
 vérifiées : quelques lignes peuvent rester en anglais ou sembler un peu rigides. Les corrections sont les bienvenues (ouvrez un problème).
 
-L'application s'ouvre dans la langue de votre appareil si elle est disponible, sinon en anglais. **Réglages → Language** permet de la modifier à tout moment : un menu repliable, avec une boîte de recherche, chaque langue écrite dans sa propre langue. Tout le texte est dans l'application elle-même (`web/lang/`) : rien n'est traduit en ligne et rien n'est téléchargé.
+L'application s'ouvre dans la langue de votre appareil si elle est disponible, sinon en anglais. **Paramètres → Language** permet de la modifier à tout moment : un menu repliable, avec une boîte de recherche, chaque langue écrite dans sa propre langue. Tout le texte est dans l'application elle-même (`web/lang/`) : rien n'est traduit en ligne et rien n'est téléchargé.
 
 ## Remerciements spéciaux
 
@@ -31,14 +31,14 @@ L'application s'ouvre dans la langue de votre appareil si elle est disponible, s
 
 <table>
 <tr><td align="center" valign="top"><a href="docs/screenshots/noise-make-dark.png"><img src="docs/screenshots/noise-make-dark.png" width="420" alt="Créer un son"></a><br><b>Créer un son</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-make-light.png"><img src="docs/screenshots/noise-make-light.png" width="420" alt="Thème clair"></a><br><b>Thème clair</b></td></tr>
-<tr><td align="center" valign="top"><a href="docs/screenshots/noise-settings-dark.png"><img src="docs/screenshots/noise-settings-dark.png" width="420" alt="Réglages"></a><br><b>Réglages</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-phone-amoled.png"><img src="docs/screenshots/noise-phone-amoled.png" width="220" alt="Sur Android (AMOLED)"></a><br><b>Sur Android (AMOLED)</b></td></tr>
+<tr><td align="center" valign="top"><a href="docs/screenshots/noise-settings-dark.png"><img src="docs/screenshots/noise-settings-dark.png" width="420" alt="Paramètres"></a><br><b>Paramètres</b></td><td align="center" valign="top"><a href="docs/screenshots/noise-phone-amoled.png"><img src="docs/screenshots/noise-phone-amoled.png" width="220" alt="Sur Android (AMOLED)"></a><br><b>Sur Android (AMOLED)</b></td></tr>
 </table>
 
 <sub>Les captures d'écran sont l'interface propre de l'application, générée à partir de ce code (le petit libellé *Web* / *Android* à côté de son nom indique le mode d'aperçu dans lequel elles ont été prises).</sub>
 
 ## Premier lancement
 
-La première fois que vous l'ouvrez (et une fois après une mise à jour), une courte **Start setup** parcourt chaque réglage, un écran à la fois. Rien ne change à moins que vous ne le modifiiez ; **Skip the start setup** laisse tout en l'état, et Réglages → Start setup → **Run the start setup again** l'affiche à nouveau. **Ask before quitting** (Réglages, désactivé) fait en sorte que X et Quit demandent d'abord confirmation.
+La première fois que vous l'ouvrez (et une fois après une mise à jour), une courte **Start setup** parcourt chaque réglage, un écran à la fois. Rien ne change à moins que vous ne le modifiiez ; **Skip the start setup** laisse tout en l'état, et Paramètres → Start setup → **Run the start setup again** l'affiche à nouveau. **Ask before quitting** (Paramètres, désactivé) fait en sorte que X et Quit demandent d'abord confirmation.
 
 ## Ce qu'il fait
 
@@ -52,15 +52,15 @@ La première fois que vous l'ouvrez (et une fois après une mise à jour), une c
 - **💾 Enregistrer sur clé USB :** choisissez votre clé USB une fois ; après cela, le fichier va directement dessus, sans sélecteur de fichiers (l'application l'indique quand elle n'est pas branchée).
 - **Toute longueur, sans couture :** 1, 8, 10, 12 ou 24 heures ou votre propre longueur, en MP3, MP3 haute qualité ou WAV.
 - **Mes haut-parleurs (facultatif) :** ajoutez les vôtres manuellement ou consultez leurs spécifications (✨ Consulter les spécifications : une IA capable de rechercher sur le web, Claude avec votre propre clé) ; *Rendre sûr* maintient Aléatoire et Ajustement dans les limites sûres pour eux.
-- **✨ IA (facultatif, désactivé : Réglages → IA/Internet démarre sur Désactivé).** ✨ Consulter les spécifications nécessite une IA capable de rechercher sur le web (Claude). C'est à vous de choisir qui répond : **Claude** (votre propre clé, `api.anthropic.com`), **OpenRouter** (votre propre clé, `openrouter.ai` ; les modèles gratuits sont exécutés par des fournisseurs qui peuvent conserver ce que vous envoyez, et la carte l'indique), **Autre service** (n'importe quelle adresse et clé compatibles OpenAI que vous saisissez) ou **Sur cet ordinateur** (Ollama sur `127.0.0.1:11434` : rien ne quitte votre ordinateur). Chaque carte indique où cela va et ce qui est envoyé.
-- **L'IA reste invisible jusqu'à ce que vous la vouliez.** Réglages → **Afficher les fonctions d'IA** démarre sur désactivé : jusqu'à ce que vous l'activiez, rien sur l'IA n'apparaît nulle part dans l'application, tous les réglages IA sont désactivés, et rien n'est jamais envoyé à une IA.
-- **Garder les basses sûres quand aucun haut-parleur n'est ajouté (facultatif, désactivé) :** Réglages → Haut-parleurs. Pendant qu'il est activé et qu'aucun haut-parleur n'est utilisé, l'aperçu et le fichier coupent les basses les plus profondes en dessous de 40 Hz (une ligne sous **Créer le fichier** l'indique) ; votre propre réglage de Coupe basse n'est pas modifié. En dessous de ce que les haut-parleurs peuvent jouer, les basses les plus profondes ne font aucun son et ne font que bouger et chauffer le woofer.
+- **✨ IA (facultatif, désactivé : Paramètres → IA/Internet démarre sur Désactivé).** ✨ Consulter les spécifications nécessite une IA capable de rechercher sur le web (Claude). C'est à vous de choisir qui répond : **Claude** (votre propre clé, `api.anthropic.com`), **OpenRouter** (votre propre clé, `openrouter.ai` ; les modèles gratuits sont exécutés par des fournisseurs qui peuvent conserver ce que vous envoyez, et la carte l'indique), **Autre service** (n'importe quelle adresse et clé compatibles OpenAI que vous saisissez) ou **Sur cet ordinateur** (Ollama sur `127.0.0.1:11434` : rien ne quitte votre ordinateur). Chaque carte indique où cela va et ce qui est envoyé.
+- **L'IA reste invisible jusqu'à ce que vous la vouliez.** Paramètres → **Afficher les fonctions d'IA** démarre sur désactivé : jusqu'à ce que vous l'activiez, rien sur l'IA n'apparaît nulle part dans l'application, tous les réglages IA sont désactivés, et rien n'est jamais envoyé à une IA.
+- **Garder les basses sûres quand aucun haut-parleur n'est ajouté (facultatif, désactivé) :** Paramètres → Haut-parleurs. Pendant qu'il est activé et qu'aucun haut-parleur n'est utilisé, l'aperçu et le fichier coupent les basses les plus profondes en dessous de 40 Hz (une ligne sous **Créer le fichier** l'indique) ; votre propre réglage de Coupe basse n'est pas modifié. En dessous de ce que les haut-parleurs peuvent jouer, les basses les plus profondes ne font aucun son et ne font que bouger et chauffer le woofer.
 - **Sauvegarde (facultatif, désactivé) :** des copies des réglages de cette application dans les emplacements que vous choisissez : un dossier (les dossiers OneDrive, Google Drive et Dropbox fonctionnent aussi), une clé USB, ou WebDAV / Nextcloud (une adresse que vous saisissez). Vos clés vont dans une copie uniquement lorsque vous la verrouillez avec un mot de passe (AES-256-GCM).
-- **Réglages → Journaux :** l'application conserve une courte liste de ses propres erreurs uniquement sur cet ordinateur (`Settings\logs\errors.txt`, au maximum 512 Ko) ; rien n'est envoyé. **Exporter mes journaux** enregistre une copie avec votre nom d'utilisateur, le nom de cet ordinateur, votre dossier personnel, vos adresses e-mail et internet et vos clés retirées, et l'affiche avant que vous ne l'enregistriiez.
-- **Mises à jour :** *Vérifier les mises à jour* (Réglages → Mises à jour ; Android : tirer vers le bas). *Vérifier les mises à jour au démarrage de l'application* est facultatif. *Installer immédiatement quand j'appuie sur Vérifier les mises à jour* (Réglages → Mises à jour, désactivé) installe une version qu'une vérification que vous avez lancée trouve.
+- **Paramètres → Journaux :** l'application conserve une courte liste de ses propres erreurs uniquement sur cet ordinateur (`Settings\logs\errors.txt`, au maximum 512 Ko) ; rien n'est envoyé. **Exporter mes journaux** enregistre une copie avec votre nom d'utilisateur, le nom de cet ordinateur, votre dossier personnel, vos adresses e-mail et internet et vos clés retirées, et l'affiche avant que vous ne l'enregistriiez.
+- **Mises à jour :** *Vérifier les mises à jour* (Paramètres → Mises à jour ; Android : tirer vers le bas). *Vérifier les mises à jour au démarrage de l'application* est facultatif. *Installer immédiatement quand j'appuie sur Vérifier les mises à jour* (Paramètres → Mises à jour, désactivé) installe une version qu'une vérification que vous avez lancée trouve.
 - **Votre apparence :** thèmes Clair, Sombre et AMOLED, taille du texte, options de la zone de notification et *Démarrer avec Windows* (Linux : *Démarrer quand je me connecte*), tous désactivés. Sur Linux, l'icône de la zone de notification nécessite le support AppIndicator (sur GNOME, une extension).
 
-**Tout est désactivé au départ.** Chaque interrupteur dans Réglages est désactivé la première fois que vous ouvrez l'application, et l'application ne passe pas en ligne tant que vous n'avez pas appuyé sur quelque chose. Le thème suit le réglage clair / sombre de votre appareil jusqu'à ce que vous en choisissiez un.
+**Tout est désactivé au départ.** Chaque interrupteur dans Paramètres est désactivé la première fois que vous ouvrez l'application, et l'application ne passe pas en ligne tant que vous n'avez pas appuyé sur quelque chose. Le thème suit le réglage clair / sombre de votre appareil jusqu'à ce que vous en choisissiez un.
 Les limites du haut-parleur (*Garder Randomize et Nudge dans les limites sûres pour les haut-parleurs utilisés*), *Garder les basses sûres lorsqu'aucun haut-parleur n'est ajouté* et chaque verrouillage par haut-parleur sont également désactivés au départ.
 
 ## Télécharger et exécuter
@@ -126,7 +126,7 @@ son propre dossier (voir [Où elle conserve les choses](#where-it-keeps-things))
 | | |
 |---|---|
 | **Lecture** | Rien en dehors de ses propres paramètres. |
-| **Écriture** | Le fichier de bruit où vous l'enregistrez, et son stockage privé. |
+| **Écriture** | Le fichier de bruit où vous l'enregistrez, et son stockage privé. Seulement si la sauvegarde est activée : des copies de ses paramètres dans le dossier que vous choisissez. |
 | **Autorisations** | Internet (vérifications de mises à jour et recherche du haut-parleur) ; installation de ses propres mises à jour (Android demande). |
 
 ## Ce qu'il envoie sur Internet
@@ -142,7 +142,7 @@ Tout le reste ne se produit que lorsque vous utilisez la fonctionnalité :
 - **✨ IA, lorsque vous l'utilisez :** ce que le bouton ✨ indique comme étant envoyé part vers l'IA que vous avez choisie : `api.anthropic.com` (Claude), `openrouter.ai` (OpenRouter), l'adresse que vous avez saisie (Autre service), ou nulle part en dehors de cet ordinateur (Sur cet ordinateur, `127.0.0.1:11434`). **Tester** et **Actualiser** demandent à ce service sa liste de modèles.
 - **Sauvegarde vers WebDAV / Nextcloud (uniquement si vous ajoutez cet emplacement) :** la copie des réglages part vers l'adresse que vous avez saisie, avec le nom d'utilisateur et le mot de passe d'application que vous avez fournis.
 
-- **La carte et la barre aGoldenHub** (Réglages → aGoldenHub) : la carte affiche l'une des autres applications publiques aGolden, avec un lien vers
+- **La carte et la barre aGoldenHub** (Paramètres → aGoldenHub) : la carte affiche l'une des autres applications publiques aGolden, avec un lien vers
   [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) ; **Afficher la barre aGoldenHub en bas de l'application** (désactivée au départ) ajoute une barre qui parcourt ces applications. Les deux sont
   de simples liens : rien n'est chargé ni envoyé tant que vous n'avez pas cliqué sur l'un d'eux.
 
@@ -154,7 +154,7 @@ Chaque question et message est une fenêtre contextuelle propre à l'application
 
 **Force close** (proposé lorsque vous ouvrez une deuxième copie alors qu'une est déjà ouverte) : si la copie ouverte s'exécute en tant qu'administrateur et que Windows refuse de la fermer, une fenêtre contextuelle l'indique et demande d'abord. Ce n'est qu'après **Yes** que l'application lance Windows PowerShell une seule fois, sans fenêtre, pour demander à Windows les droits d'administrateur (Windows affiche sa propre question) et fermer cette copie ; rien d'autre n'est exécuté. **No** laisse tout en l'état.
 
-La question **Quit …?** (affichée lorsque **Ask before quitting** est activé) comporte une case **Don't ask again** : en la cochant et en appuyant sur **Quit**, **Ask before quitting** est désactivé, et Réglages le réactive. Aucune autre fenêtre contextuelle n'a de telle case ; la zone Danger et tout ce qui déplace ou supprime des fichiers demandent à chaque fois.
+La question **Quit …?** (affichée lorsque **Ask before quitting** est activé) comporte une case **Don't ask again** : en la cochant et en appuyant sur **Quit**, **Ask before quitting** est désactivé, et Paramètres le réactive. Aucune autre fenêtre contextuelle n'a de telle case ; la zone Danger et tout ce qui déplace ou supprime des fichiers demandent à chaque fois.
 
 ## Vérification par vos soins
 
@@ -202,7 +202,7 @@ La question **Quit …?** (affichée lorsque **Ask before quitting** est activé
 
 > ⚠️ **Réinitialiser** et **Désinstaller** ne peuvent pas être annulés : ils suppriment votre historique, vos favoris, vos orateurs enregistrés, votre clé Claude et ses réglages. **Les fichiers que vous avez enregistrés restent** sauf si vous cochez la case ci-dessous.
 
-**Depuis l'application :** Réglages → **Zone de danger** (rouge foncé, repliée jusqu'à ce que vous l'ouvriez). Appuyez sur un bouton 3 fois, puis l'application
+**Depuis l'application :** Paramètres → **Zone de danger** (rouge foncé, repliée jusqu'à ce que vous l'ouvriez). Appuyez sur un bouton 3 fois, puis l'application
 demande une dernière fois et montre exactement ce qui part et ce qui reste ; rien ne se passe si vous ne dites pas Oui.
 
 - **Réinitialiser** vide son dossier `Settings` et le rouvre.
@@ -220,7 +220,7 @@ demande une dernière fois et montre exactement ce qui part et ce qui reste ; ri
 désactivez-le d'abord (ou supprimez son fichier dans `~/.config/autostart`). Une clé conservée dans votre trousseau système y reste jusqu'à ce que vous la supprimiez
 avec l'application de trousseau de votre bureau.
 
-**Android :** Réglages → Zone de danger → **Désinstaller** (avec la même case : lorsqu'elle est cochée, vos fichiers enregistrés dans
+**Android :** Paramètres → Zone de danger → **Désinstaller** (avec la même case : lorsqu'elle est cochée, vos fichiers enregistrés dans
 `Documents/aGoldenApps/aGoldenNoise` sont supprimés immédiatement, même si vous annulez ensuite la désinstallation d'Android), ou désinstallez-le
 comme n'importe quelle application (appui long sur son icône → Désinstaller) : ses réglages et clés partent avec ; les fichiers que vous avez enregistrés dans
 `Documents/aGoldenApps/aGoldenNoise` restent.

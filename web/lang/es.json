@@ -72,6 +72,7 @@
  "My speakers": "Mis altavoces",
  "Noise": "Ruido",
  "Off": "Apagado",
+ "Off: it only checks when you pull down. A check asks GitHub for the newest version.": "Apagado: solo comprueba cuando deslizas hacia abajo. Una comprobación pregunta a GitHub por la última versión.",
  "Off: it only checks when you press Check for updates. A check asks GitHub for the newest version.": "Apagado: solo comprueba cuando pulses Buscar actualizaciones. Una comprobación pregunta a GitHub por la última versión.",
  "Off: nothing about AI shows anywhere in the app, and nothing is ever sent to an AI. On: the AI settings below appear, each one still off until you turn it on.": "Apagado: nada sobre la IA aparece en la app, y nunca se envía nada a una IA. Encendido: aparecen los ajustes de IA a continuación, cada uno apagado hasta que lo actives.",
  "Opus {1}": "Opus {1}",
@@ -303,5 +304,6 @@
  "Restarting…": "Reiniciando…",
  "v{1} · pull down to check for updates": "v{1} · desliza hacia abajo para buscar actualizaciones",
  "Pull down to check for updates": "Desliza hacia abajo para buscar actualizaciones",
- "Preview": "Vista previa"
+ "Preview": "Vista previa",
+ "Plays this sound from the app, with no file and no key.": "Reproduce este sonido desde la app, sin archivo ni memoria USB."
 }

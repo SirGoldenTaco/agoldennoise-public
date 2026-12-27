@@ -72,6 +72,7 @@
  "My speakers": "Meus alto-falantes",
  "Noise": "Ruído",
  "Off": "Desligado",
+ "Off: it only checks when you pull down. A check asks GitHub for the newest version.": "Desligado: ele só verifica quando você puxa para baixo. Uma verificação solicita ao GitHub a versão mais recente.",
  "Off: it only checks when you press Check for updates. A check asks GitHub for the newest version.": "Desligado: ele só verifica quando você pressiona Verificar atualizações. Uma verificação solicita ao GitHub a versão mais recente.",
  "Off: nothing about AI shows anywhere in the app, and nothing is ever sent to an AI. On: the AI settings below appear, each one still off until you turn it on.": "Desligado: nada sobre IA aparece em nenhum lugar no app, e nada é enviado para uma IA. Ligado: as configurações de IA abaixo aparecem, cada uma ainda desligada até que você a ligue.",
  "Opus {1}": "Opus {1}",
@@ -303,5 +304,6 @@
  "Restarting…": "Reiniciando…",
  "v{1} · pull down to check for updates": "v{1} · puxe para baixo para verificar atualizações",
  "Pull down to check for updates": "Puxe para baixo para verificar atualizações",
- "Preview": "Pré-visualização"
+ "Preview": "Pré-visualização",
+ "Plays this sound from the app, with no file and no key.": "Toca este som pelo app, sem arquivo e sem pendrive."
 }

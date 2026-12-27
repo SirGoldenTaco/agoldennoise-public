@@ -1,4 +1,4 @@
-<!-- source-sha256: 3d04fa3d28f73fd8a67272500b623b195feefe21a1ed060bf19fcacb10b87f35 -->
+<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
 
 # aGoldenNoise
@@ -121,7 +121,7 @@ Veya her aGolden uygulamasını kuran ve güncelleyen [aGoldenHub](https://githu
 | | |
 |---|---|
 | **Okur** | Kendi ayarlarının dışında hiçbir şeyi okumaz. |
-| **Yazar** | Sizin kaydettiğiniz gürültü dosyasına ve kendi özel depolama alanına yazar. |
+| **Yazar** | Sizin kaydettiğiniz gürültü dosyasına ve kendi özel depolama alanına yazar. Yalnızca Yedekleme açıkken: ayarlarının kopyaları seçtiğiniz klasörde. |
 | **İzinler** | İnternet (güncelleme denetimleri ve hoparlör araması); kendi güncellemelerini yükler (Android sorar). |
 
 ## İnternet üzerinden ne gönderir

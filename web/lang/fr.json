@@ -72,6 +72,7 @@
  "My speakers": "Mes haut-parleurs",
  "Noise": "Bruit",
  "Off": "Désactivé",
+ "Off: it only checks when you pull down. A check asks GitHub for the newest version.": "Désactivé : la vérification se fait uniquement quand vous tirez vers le bas. Cette action demande à GitHub la dernière version.",
  "Off: it only checks when you press Check for updates. A check asks GitHub for the newest version.": "Désactivé : la vérification se fait uniquement lorsque vous cliquez sur Vérifier les mises à jour. Cette action demande à GitHub la dernière version.",
  "Off: nothing about AI shows anywhere in the app, and nothing is ever sent to an AI. On: the AI settings below appear, each one still off until you turn it on.": "Désactivé : aucune information sur l'IA n'apparaît dans l'application et rien n'est envoyé à une IA. Activé : les paramètres d'IA ci-dessous apparaissent, chacun étant désactivé jusqu'à ce que vous l'activiez.",
  "Opus {1}": "Opus {1}",
@@ -83,7 +84,7 @@
  "Rename": "Renommer",
  "Reset": "Réinitialiser",
  "Right-click a setting (long-press on the phone) to lock it: it turns dark red and Randomize, Nudge and Reset leave it alone.": "Cliquez avec le bouton droit sur un réglage (appuyez longuement sur téléphone) pour le verrouiller : il devient rouge foncé et les options Aléatoire, Ajuster et Réinitialiser le laissent intact.",
- "Settings": "Réglages",
+ "Settings": "Paramètres",
  "Shape": "Forme",
  "Show AI features": "Afficher les fonctions d'IA",
  "Show it in its folder": "L'afficher dans son dossier",
@@ -303,5 +304,6 @@
  "Restarting…": "Redémarrage…",
  "v{1} · pull down to check for updates": "v{1} · tirez vers le bas pour rechercher des mises à jour",
  "Pull down to check for updates": "Tirez vers le bas pour rechercher des mises à jour",
- "Preview": "Aperçu"
+ "Preview": "Aperçu",
+ "Plays this sound from the app, with no file and no key.": "Joue ce son depuis l'application, sans fichier ni clé."
 }

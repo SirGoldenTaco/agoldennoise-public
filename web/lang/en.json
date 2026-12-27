@@ -71,6 +71,7 @@
  "My speakers": "My speakers",
  "Noise": "Noise",
  "Off": "Off",
+ "Off: it only checks when you pull down. A check asks GitHub for the newest version.": "Off: it only checks when you pull down. A check asks GitHub for the newest version.",
  "Off: it only checks when you press Check for updates. A check asks GitHub for the newest version.": "Off: it only checks when you press Check for updates. A check asks GitHub for the newest version.",
  "Off: nothing about AI shows anywhere in the app, and nothing is ever sent to an AI. On: the AI settings below appear, each one still off until you turn it on.": "Off: nothing about AI shows anywhere in the app, and nothing is ever sent to an AI. On: the AI settings below appear, each one still off until you turn it on.",
  "Opus {1}": "Opus {1}",
@@ -302,5 +303,6 @@
  "Restarting…": "Restarting…",
  "v{1} · pull down to check for updates": "v{1} · pull down to check for updates",
  "Pull down to check for updates": "Pull down to check for updates",
- "Preview": "Preview"
+ "Preview": "Preview",
+ "Plays this sound from the app, with no file and no key.": "Plays this sound from the app, with no file and no key."
 }

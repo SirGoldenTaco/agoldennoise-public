@@ -1,4 +1,4 @@
-<!-- source-sha256: 3d04fa3d28f73fd8a67272500b623b195feefe21a1ed060bf19fcacb10b87f35 -->
+<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
 > Esta página foi traduzida automaticamente e pode conter erros. A página em inglês é a referência: [README.md](README.md).
 
 # aGoldenNoise
@@ -126,7 +126,7 @@ sua própria pasta (veja [Onde ele guarda as coisas](#where-it-keeps-things)), n
 | | |
 |---|---|
 | **Leituras** | Nada fora de suas próprias configurações. |
-| **Escritas** | O arquivo de ruído onde você o salva e seu próprio armazenamento privado. |
+| **Escritas** | O arquivo de ruído onde você o salva e seu próprio armazenamento privado. Somente com o Backup ativado: cópias das configurações na pasta que você escolher. |
 | **Permissões** | Internet (verificações de atualização e consulta do alto-falante); instalação de suas próprias atualizações (o Android solicita). |
 
 ## O que ele envia pela internet

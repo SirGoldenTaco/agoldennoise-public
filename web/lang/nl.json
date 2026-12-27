@@ -72,6 +72,7 @@
  "My speakers": "Mijn speakers",
  "Noise": "Ruis",
  "Off": "Uit",
+ "Off: it only checks when you pull down. A check asks GitHub for the newest version.": "Uit: het controleert alleen wanneer je omlaag trekt. Een controle vraagt GitHub om de nieuwste versie.",
  "Off: it only checks when you press Check for updates. A check asks GitHub for the newest version.": "Uit: het controleert alleen wanneer je op Controleer op updates drukt. Een controle vraagt GitHub om de nieuwste versie.",
  "Off: nothing about AI shows anywhere in the app, and nothing is ever sent to an AI. On: the AI settings below appear, each one still off until you turn it on.": "Uit: er wordt nergens in de app iets over AI getoond, en er wordt nooit iets naar een AI gestuurd. Aan: de AI-instellingen hieronder verschijnen, die elk nog steeds uit staan totdat je ze inschakelt.",
  "Opus {1}": "Opus {1}",
@@ -303,5 +304,6 @@
  "Restarting…": "Herstarten…",
  "v{1} · pull down to check for updates": "v{1} · sleep omlaag om op updates te controleren",
  "Pull down to check for updates": "Sleep omlaag om te controleren op updates",
- "Preview": "Voorbeeld"
+ "Preview": "Voorbeeld",
+ "Plays this sound from the app, with no file and no key.": "Speelt dit geluid vanuit de app, zonder bestand en zonder stick."
 }

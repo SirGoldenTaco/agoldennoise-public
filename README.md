@@ -125,7 +125,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 | | |
 |---|---|
 | **Reads** | Nothing outside its own settings. |
-| **Writes** | The noise file where you save it, and its own private storage. |
+| **Writes** | The noise file where you save it, and its own private storage. Only with Backup on: copies of its settings in the folder you pick. |
 | **Permissions** | Internet (update checks and the speaker lookup); install its own updates (Android asks). |
 
 ## What it sends over the internet

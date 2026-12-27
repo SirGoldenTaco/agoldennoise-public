@@ -72,6 +72,7 @@
  "My speakers": "私のスピーカー",
  "Noise": "ノイズ",
  "Off": "オフ",
+ "Off: it only checks when you pull down. A check asks GitHub for the newest version.": "オフ: 下に引っ張ったときにのみ確認します。確認は GitHub に最新バージョンを問い合わせます。",
  "Off: it only checks when you press Check for updates. A check asks GitHub for the newest version.": "オフ: アップデートの確認時にのみチェックします。チェックは GitHub に最新バージョンを問い合わせます。",
  "Off: nothing about AI shows anywhere in the app, and nothing is ever sent to an AI. On: the AI settings below appear, each one still off until you turn it on.": "オフ: アプリのどこにも AI に関する表示はなく、AI に何も送信されません。オン: 以下の AI 設定が表示されます。それぞれオフになっており、オンにすると有効になります。",
  "Opus {1}": "Opus {1}",
@@ -303,5 +304,6 @@
  "Restarting…": "再起動中…",
  "v{1} · pull down to check for updates": "v{1} · 下へ引っ張ってアップデートを確認",
  "Pull down to check for updates": "下にスワイプしてアップデートを確認",
- "Preview": "プレビュー"
+ "Preview": "プレビュー",
+ "Plays this sound from the app, with no file and no key.": "この音をアプリから再生します。ファイルもUSBメモリも不要です。"
 }

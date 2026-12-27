@@ -1,4 +1,4 @@
-<!-- source-sha256: 3d04fa3d28f73fd8a67272500b623b195feefe21a1ed060bf19fcacb10b87f35 -->
+<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
 > Questa pagina è stata tradotta automaticamente e può contenere errori. La pagina in inglese è il riferimento: [README.md](README.md).
 
 # aGoldenNoise
@@ -122,7 +122,7 @@ Il file .exe e l'AppImage vengono eseguiti da qualsiasi cartella in cui li collo
 | | |
 |---|---|
 | **Lettura** | Nulla al di fuori delle proprie impostazioni. |
-| **Scrittura** | Il file audio in cui viene salvato e la propria area di archiviazione privata. |
+| **Scrittura** | Il file audio in cui viene salvato e la propria area di archiviazione privata. Solo con il backup attivo: copie delle sue impostazioni nella cartella che scegli. |
 | **Permessi** | Internet (verifica degli aggiornamenti e ricerca del dispositivo audio); installazione dei propri aggiornamenti (Android lo richiede). |
 
 ## Cosa invia su internet

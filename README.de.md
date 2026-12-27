@@ -1,4 +1,4 @@
-<!-- source-sha256: 3d04fa3d28f73fd8a67272500b623b195feefe21a1ed060bf19fcacb10b87f35 -->
+<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
 > Diese Seite wurde maschinell übersetzt und kann Fehler enthalten. Maßgeblich ist die englische Seite: [README.md](README.md).
 
 # aGoldenNoise
@@ -126,7 +126,7 @@ eigenem Ordner (siehe [Wo es Dinge speichert](#where-it-keeps-things)), niemals 
 | | |
 |---|---|
 | **Liest** | Nichts außerhalb seiner eigenen Einstellungen. |
-| **Schreibt** | Die Noise-Datei, in der du sie speicherst, und seinen eigenen privaten Speicher. |
+| **Schreibt** | Die Noise-Datei, in der du sie speicherst, und seinen eigenen privaten Speicher. Nur bei eingeschaltetem Backup: Kopien seiner Einstellungen in dem Ordner, den du wählst. |
 | **Berechtigungen** | Internet (Update-Prüfungen und die Sprecher-Suche); Installation eigener Updates (Android fragt nach). |
 
 ## Was über das Internet gesendet wird

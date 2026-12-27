@@ -1,4 +1,4 @@
-<!-- source-sha256: 3d04fa3d28f73fd8a67272500b623b195feefe21a1ed060bf19fcacb10b87f35 -->
+<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
 
 # aGoldenNoise
@@ -121,7 +121,7 @@ zijn eigen map (zie [Waar het dingen bewaart](#where-it-keeps-things)), nooit er
 | | |
 |---|---|
 | **Leest** | Niets buiten de eigen instellingen. |
-| **Schrijft** | Het geluidsbestand waar je het opslaat, en de eigen privé-opslag. |
+| **Schrijft** | Het geluidsbestand waar je het opslaat, en de eigen privé-opslag. Alleen met Back-up aan: kopieën van de instellingen in de map die je kiest. |
 | **Machtigingen** | Internet (controles op updates en de zoekopdracht voor de speaker); installeren van eigen updates (Android vraagt hierom). |
 
 ## Wat het via internet verstuurt

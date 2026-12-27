@@ -72,6 +72,7 @@
  "My speakers": "我的喇叭",
  "Noise": "噪音",
  "Off": "關閉",
+ "Off: it only checks when you pull down. A check asks GitHub for the newest version.": "關閉：僅在您下拉時檢查。檢查會向 GitHub 請求最新版本。",
  "Off: it only checks when you press Check for updates. A check asks GitHub for the newest version.": "關閉：它僅在您按下檢查更新時檢查。檢查會向 GitHub 請求最新版本。",
  "Off: nothing about AI shows anywhere in the app, and nothing is ever sent to an AI. On: the AI settings below appear, each one still off until you turn it on.": "關閉：應用程式中不會顯示任何關於 AI 的資訊，且永遠不會將任何內容發送到 AI。開啟：將出現以下 AI 設定，每個設定在您開啟之前均為關閉狀態。",
  "Opus {1}": "Opus {1}",
@@ -303,5 +304,6 @@
  "Restarting…": "重新啟動中…",
  "v{1} · pull down to check for updates": "v{1} · 向下拉以檢查更新",
  "Pull down to check for updates": "下拉以檢查更新",
- "Preview": "預覽"
+ "Preview": "預覽",
+ "Plays this sound from the app, with no file and no key.": "直接在應用程式中播放此聲音，無需檔案和隨身碟。"
 }

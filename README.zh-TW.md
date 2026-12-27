@@ -1,4 +1,4 @@
-<!-- source-sha256: 3d04fa3d28f73fd8a67272500b623b195feefe21a1ed060bf19fcacb10b87f35 -->
+<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
 > 本頁面為機器翻譯，可能有錯誤。以英文頁面為準：[README.md](README.md)
 
 # aGoldenNoise
@@ -104,7 +104,7 @@
 |---|---|
 | **Reads** | 不會讀取自身設定以外的任何內容。 |
 | **Notes from aGoldenHub** | 在應用程式運行期間，它大約每秒檢查兩次自身 `Settings` 資料夾中的兩個小型備註檔案：`quit.txt`，由 [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) 在更新、解除安裝或關閉應用程式之前留下，或當您選擇此應用程式的 **Force close** 時，由第二份此應用程式副本留下（已開啟的副本將以正常方式結束），以及 `raise.txt`，由 aGoldenHub 在您於該處點擊已開啟的應用程式時留下（應用程式將置前）。應用程式會刪除該備註且不從中讀取任何內容；啟動時也會刪除殘留的備註。不會有任何資料上傳至網路。 |
-| **Writes** | 您儲存噪音檔案的位置（Windows 建議使用您的音樂資料夾），以及 `C:\Users\<you>\aGolden\aGoldenNoise\Settings`（設定、歷史記錄、最愛、您的喇叭、如果您添加的 Claude 金鑰，已加密）。 |
+| **寫入** | 您儲存噪音檔案的位置（Windows 建議使用您的音樂資料夾），以及 `C:\Users\<you>\aGolden\aGoldenNoise\Settings`（設定、歷史記錄、最愛、您的喇叭、如果您添加的 Claude 金鑰，已加密）。 |
 | **Changes to Windows** | 僅當您開啟 *Start with Windows* 時：使用者啟動清單中的一個項目（工作管理員 → 啟動應用程式），關閉時會移除。 |
 | **Administrator rights** | 永遠不會要求管理員權限。 |
 
@@ -120,7 +120,7 @@
 | | |
 |---|---|
 | **Reads** | 不讀取自身設定以外的任何內容。 |
-| **Writes** | 您儲存噪聲檔案的位置，以及其自身的私有儲存空間。 |
+| **寫入** | 您儲存噪聲檔案的位置，以及其自身的私有儲存空間。僅在開啟備份時：其設定的副本保存在您選擇的資料夾中。 |
 | **Permissions** | 網路（用於更新檢查和揚聲器查詢）；安裝其自身的更新（Android 會詢問）。 |
 
 ## 它透過網路傳送什麼

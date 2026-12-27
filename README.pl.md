@@ -1,4 +1,4 @@
-<!-- source-sha256: 3d04fa3d28f73fd8a67272500b623b195feefe21a1ed060bf19fcacb10b87f35 -->
+<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
 > Ta strona została przetłumaczona maszynowo i może zawierać błędy. Wersją odniesienia jest strona po angielsku: [README.md](README.md).
 
 # aGoldenNoise
@@ -125,7 +125,7 @@ Pliki .exe i AppImage działają z dowolnego folderu, w którym je umieścisz, i
 | | |
 |---|---|
 | **Odczyty** | Nic poza własnymi ustawieniami. |
-| **Zapisy** | Plik z szumem, w którym go zapisujesz, oraz własna pamięć prywatna. |
+| **Zapisy** | Plik z szumem, w którym go zapisujesz, oraz własna pamięć prywatna. Tylko przy włączonej kopii zapasowej: kopie ustawień w wybranym folderze. |
 | **Uprawnienia** | Internet (sprawdzanie aktualizacji i wyszukiwanie głośników); instalowanie własnych aktualizacji (Android o to pyta). |
 
 ## Co wysyła przez internet
