@@ -98,11 +98,8 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(web);
-        if (savedInstanceState != null) {
-            web.restoreState(savedInstanceState);
-        } else {
-            web.loadUrl("file:///android_asset/index.html");
-        }
+        // nothing to bring back when Android restarted the screen before the page was ever loaded: then load it (it stayed black)
+        if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) web.loadUrl("file:///android_asset/index.html");
     }
 
     private boolean openExternal(String url) {

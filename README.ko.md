@@ -1,4 +1,4 @@
-<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
+<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
 > 이 페이지는 기계 번역되었으며 오류가 있을 수 있습니다. 영어 페이지가 기준입니다: [README.md](README.md)
 
 # aGoldenNoise
@@ -106,6 +106,7 @@
 | **Reads** | 자체 설정 외에는 아무것도 읽지 않습니다. |
 | **Notes from aGoldenHub** | 앱이 실행되는 동안, 앱은 자체 `Settings` 폴더 내의 두 개의 작은 메모 파일을 약 2초에 한 번씩 확인합니다: `quit.txt`는 [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public)가 앱을 업데이트하거나, 제거하거나, 닫기 전에 남기거나, 또는 **Force close**를 선택할 때 이 앱의 두 번째 복사본이 남긴 것입니다(열려 있는 복사본은 그 후 정상적인 방식으로 종료됩니다). 그리고 `raise.txt`는 이미 열려 있는 상태에서 aGoldenHub에서 해당 앱을 클릭할 때 aGoldenHub가 남기는 것입니다(앱이 앞으로 올라옵니다). 앱은 메모를 삭제하고 그 안에서 아무것도 읽지 않으며, 시작 시 남은 메모도 삭제합니다. 온라인으로 전송되는 것은 아무것도 없습니다. |
 | **Writes** | 저장하는 노이즈 파일(Windows는 음악 폴더를 제안합니다)과 `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (설정, 기록, 즐겨찾기, 스피커, 추가하는 경우 Claude 키, 암호화됨). |
+| **시작 메뉴 항목** | 앱이 처음 알림을 표시할 때 Windows에 이 앱의 항목이 하나 만들어집니다. 앱은 시작할 때마다 이 항목(및 작업 표시줄에 고정된 사본)이 보관 중인 `.exe`를 여는지 확인하므로 업데이트 후에도 아이콘과 항목이 제대로 작동합니다. 시작 메뉴의 다른 것은 건드리지 않습니다. |
 | **Changes to Windows** | *Start with Windows*를 켤 경우에만: 사용자 시작 목록에 항목 하나가 추가됩니다(작업 관리자 → 시작 앱), 끄면 제거됩니다. |
 | **Administrator rights** | 절대 요청하지 않습니다. |
 

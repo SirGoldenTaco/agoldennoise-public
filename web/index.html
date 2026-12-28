@@ -4032,7 +4032,7 @@ body.ag-bk-open :not(#ag-bk):not(#ag-bk *){scrollbar-width:none!important}body.a
     L = [[now - 120000, "THIS-PC", ["here", "folder"]], [now - 6 * 3600e3, "THIS-PC", ["here", "folder"]], [now - 2 * 86400e3, "THIS-PC", ["here", "folder"]], [now - 3 * 86400e3, "THIS-PC", ["here"]]]
       .map(function (x, i) { return { id: "c" + i, at: x[0], device: x[1], places: x[2], locked: true, size: 14000 }; });
   }
-  async function refresh() { if (B) { try { V = await B.view(); L = await B.list(); } catch (e) {} } else if (!ANDROID && !/Electron|Edg\//.test(navigator.userAgent)) sample(); if (OPEN) draw(); }      // made-up data only in a plain browser, never in an app
+  async function refresh() { if (B) { try { V = await B.view(); if (OPEN && !FORM && !CMP) draw(); L = await B.list(); } catch (e) {} } else if (!ANDROID && !/Electron|Edg\//.test(navigator.userAgent)) sample(); if (OPEN) draw(); }      // made-up data only in a plain browser, never in an app
 
   /* ---------------------------------------------------------------- the save icon next to Settings */
   function fitBtn(b, row) {      // same place in every app: the last button of the top-right row, so right after Settings when it's there
@@ -4568,7 +4568,7 @@ html.agA :is(#toast,.toast,.agts-toast){bottom:calc(var(--agA-b) + 14px)!importa
   }
   function size() {      // the text size zooms the page; the bar grows with it only up to 125%, so it never takes the screen
     var z = parseFloat(R.style.zoom) || 1, w = Math.min(innerWidth, screen.width || innerWidth) / z, f = Math.min(z, 1.25) / z, c = R.classList;
-    c.toggle("agAt", w >= 700); c.toggle("agAn", w < 300); c.toggle("agAw", w >= 1000); R.style.setProperty("--agAf", f.toFixed(4)); if (tabs) tabs.style.zoom = f === 1 ? "" : f.toFixed(4);
+    c.toggle("agAt", w >= 700); c.toggle("agAn", w < 300); c.toggle("agAw", w >= 1000); if (R.style.getPropertyValue("--agAf") !== f.toFixed(4)) R.style.setProperty("--agAf", f.toFixed(4)); /* only a new value: up to Chromium 114 at least, setting the same one again counts as a change, which called this again, forever (a black page, 12-27) */ if (tabs) tabs.style.zoom = f === 1 ? "" : f.toFixed(4);
     var v = window.visualViewport, a = document.activeElement; c.toggle("agAkb", !!(a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|range|button|color)$/.test(a.type) && (full - (v ? v.height : innerHeight) > 160)));
   }
   var full = innerHeight, wide = innerWidth;

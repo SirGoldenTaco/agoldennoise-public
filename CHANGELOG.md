@@ -2,6 +2,14 @@
 
 Newest first. Each release on GitHub also lists the files changed since the one before.
 
+## 1.13
+
+- **Fixed on Android: a black page on phones whose Android System WebView is old** (version 114 or before), and sometimes after Android restarted the screen. If yours is black now, the app can't update itself: install this version by hand once.
+- **Fixed (Windows): the taskbar icon no longer goes blank after an update.** Windows took the icon from a Start menu entry that pointed at the old version's temporary folder. The entry now follows the .exe you keep, and starts the app again when you click it.
+- **Backup on your own server (WebDAV / Nextcloud): your computer and your phone list each other's copies.** Any of them can be compared or brought back. It also keeps only the number of copies you chose there.
+
+No new internet connections, and every new setting starts off.
+
 ## 1.12
 
 - **Check for updates works again on Windows and Linux.** In 1.9, 1.10 and 1.11 it always said it couldn't reach GitHub, whatever your connection. Those can't update themselves: close the app, download this version by hand once, and from then on it updates itself. (Android wasn't affected.)

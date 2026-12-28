@@ -1,4 +1,4 @@
-<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
+<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
 > Esta página se tradujo automáticamente y puede contener errores. La página en inglés es la referencia: [README.md](README.md).
 
 # aGoldenNoise
@@ -111,6 +111,7 @@ su propia carpeta (ver [Dónde guarda las cosas](#where-it-keeps-things)), nunca
 | **Reads** | Nada fuera de sus propios Ajustes. |
 | **Notes from aGoldenHub** | Mientras la aplicación se ejecuta, busca aproximadamente dos veces por segundo dos pequeños archivos de notas en su propia carpeta `Settings`: `quit.txt`, dejado por [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) antes de actualizar, desinstalar o cerrar la aplicación, o por una segunda copia de esta aplicación cuando eliges su **Force close** (la copia abierta entonces se cierra de la forma normal), y `raise.txt`, dejado por aGoldenHub cuando haces clic en la aplicación allí mientras ya está abierta (pasa al frente). La aplicación elimina la nota y no lee nada de ella; también elimina una nota residual al iniciar. Nada se envía a internet. |
 | **Writes** | El archivo de ruido donde lo guardes (Windows sugiere tu carpeta Música), y `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (ajustes, historial, favoritos, tus altavoces, tu clave de Claude si añades una, cifrada). |
+| **Entrada del menú Inicio** | Windows recibe una para la aplicación la primera vez que muestra un aviso. En cada inicio la aplicación comprueba que esa entrada (y una copia anclada a la barra de tareas) abra el `.exe` que usted conserva, para que su icono y la entrada sigan funcionando después de una actualización. No se toca nada más del menú Inicio. |
 | **Changes to Windows** | Solo si activas *Start with Windows*: una entrada en la lista de inicio de tu usuario (Administrador de tareas → Aplicaciones de inicio), eliminada cuando la desactivas. |
 | **Administrator rights** | Nunca se solicitan. |
 

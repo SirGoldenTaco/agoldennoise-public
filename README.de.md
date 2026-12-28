@@ -1,4 +1,4 @@
-<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
+<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
 > Diese Seite wurde maschinell übersetzt und kann Fehler enthalten. Maßgeblich ist die englische Seite: [README.md](README.md).
 
 # aGoldenNoise
@@ -111,6 +111,7 @@ eigenem Ordner (siehe [Wo es Dinge speichert](#where-it-keeps-things)), niemals 
 | **Reads** | Nichts außerhalb seiner eigenen Einstellungen. |
 | **Notes from aGoldenHub** | Während die App läuft, sucht sie etwa zweimal pro Sekunde nach zwei kleinen Notizdateien in ihrem eigenen `Settings`-Ordner: `quit.txt`, die von [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) hinterlassen wird, bevor die App aktualisiert, deinstalliert oder geschlossen wird, oder von einer zweiten Kopie dieser App, wenn Sie deren **Force close** auswählen (die offene Kopie beendet sich dann auf die normale Weise), und `raise.txt`, die von aGoldenHub hinterlassen wird, wenn Sie die App dort anklicken, während sie bereits geöffnet ist (sie kommt in den Vordergrund). Die App löscht die Notiz und liest nichts daraus; sie löscht auch eine zurückgebliebene Notiz beim Start. Nichts wird online gesendet. |
 | **Writes** | Die Noise-Datei, an dem Ort, an dem Sie sie speichern (Windows schlägt Ihren Musikordner vor), und `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (Einstellungen, Verlauf, Favoriten, Ihre Lautsprecher, Ihr Claude-Schlüssel, falls Sie einen hinzufügen, verschlüsselt). |
+| **Startmenü-Eintrag** | Windows bekommt einen für die App, wenn sie zum ersten Mal eine Meldung zeigt. Bei jedem Start prüft die App, ob dieser Eintrag (und eine an die Taskleiste angeheftete Kopie) die `.exe` öffnet, die Sie behalten, damit Symbol und Eintrag auch nach einem Update funktionieren. Sonst wird im Startmenü nichts angefasst. |
 | **Changes to Windows** | Nur, wenn Sie *Start with Windows* aktivieren: Ein Eintrag in der Autostartliste Ihres Benutzers (Task Manager → Startprogramme), der entfernt wird, wenn Sie es deaktivieren. |
 | **Administrator rights** | Wird nie angefordert. |
 

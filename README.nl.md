@@ -1,4 +1,4 @@
-<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
+<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
 
 # aGoldenNoise
@@ -106,6 +106,7 @@ zijn eigen map (zie [Waar het dingen bewaart](#where-it-keeps-things)), nooit er
 | **Leest** | Niets buiten de eigen instellingen. |
 | **Notities van aGoldenHub** | Terwijl de app draait, kijkt het ongeveer twee keer per seconde naar twee kleine notitiebestanden in de eigen `Settings`-map: `quit.txt`, achtergelaten door [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) voordat het de app bijwerkt, deinstalleert of sluit, of door een tweede kopie van deze app wanneer je **Force close** kiest (de open kopie sluit dan op de normale manier), en `raise.txt`, achtergelaten door aGoldenHub wanneer je de app daar klikt terwijl deze al open is (die komt dan naar voren). De app verwijdert de notitie en leest niets uit; het verwijdert ook een achtergebleven notitie bij het opstarten. Er gaat niets online. |
 | **Schrijft** | Het geluidsbestand waar je het opslaat (Windows suggereert je Muziekmap), en `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (instellingen, geschiedenis, favorieten, je speakers, je Claude-sleutel als je er een toevoegt, versleuteld). |
+| **Item in het menu Start** | Windows krijgt er een voor de app zodra die voor het eerst een melding toont. Bij elke start controleert de app of dit item (en een kopie die aan de taakbalk is vastgemaakt) de `.exe` opent die u bewaart, zodat het pictogram en het item ook na een update blijven werken. Verder wordt niets in het menu Start aangeraakt. |
 | **Wijzigingen aan Windows** | Alleen als je *Start with Windows* aanzet: één item in de opstartlijst van je gebruiker (Taakbeheer → Opstarttoepassingen), verwijderd wanneer je het uitzet. |
 | **Beheerdersrechten** | Worden nooit gevraagd. |
 

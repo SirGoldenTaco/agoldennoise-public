@@ -1,4 +1,4 @@
-<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
+<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
 
 # aGoldenNoise
@@ -106,6 +106,7 @@ Veya her aGolden uygulamasını kuran ve güncelleyen [aGoldenHub](https://githu
 | **Reads** | Kendi ayarları dışında hiçbir şey okumaz. |
 | **Notes from aGoldenHub** | Uygulama çalışırken, kendi `Settings` klasöründe iki küçük not dosyasını yaklaşık saniyede iki kez kontrol eder: `quit.txt`, [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) tarafından güncelleme, kaldırma veya uygulamayı kapatmadan önce bırakılır ya da **Force close** seçtiğinizde bu uygulamanın ikinci bir kopyası tarafından bırakılır (açık kopya o zaman normal şekilde kapanır) ve `raise.txt`, aGoldenHub tarafından zaten açıkken orada uygulamaya tıkladığınızda bırakılır (ön plana gelir). Uygulama notu siler ve içinden hiçbir şey okumaz; başlangıçta kalan bir notu da siler. Hiçbir şey çevrimiçi gitmez. |
 | **Writes** | Kaydettiğiniz gürültü dosyası (Windows Müzik klasörünüzü önerir) ve `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (ayarlar, geçmiş, favoriler, hoparlörleriniz, eklerseniz Claude anahtarınız, şifreli). |
+| **Başlat menüsü girdisi** | Uygulama ilk kez bir bildirim gösterdiğinde Windows'ta onun için bir girdi oluşur. Uygulama her açılışta bu girdinin (ve görev çubuğuna sabitlenmiş kopyasının) sakladığınız `.exe` dosyasını açtığını denetler; böylece simgesi ve girdi güncellemeden sonra da çalışır. Başlat menüsünde başka hiçbir şeye dokunulmaz. |
 | **Changes to Windows** | Yalnızca *Start with Windows*'i açarsanız: kullanıcı başlangıç listenizde bir giriş (Görev Yöneticisi → Başlangıç uygulamaları), kapattığınızda kaldırılır. |
 | **Administrator rights** | Hiçbir zaman istenmez. |
 

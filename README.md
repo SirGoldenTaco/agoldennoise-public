@@ -110,6 +110,7 @@ its own folder (see [Where it keeps things](#where-it-keeps-things)), never next
 | **Reads** | Nothing outside its own settings. |
 | **Notes from aGoldenHub** | While the app runs, it looks about twice a second for two small note files in its own `Settings` folder: `quit.txt`, left by [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) before it updates, uninstalls or closes the app, or by a second copy of this app when you choose its **Force close** (the open copy then quits the normal way), and `raise.txt`, left by aGoldenHub when you click the app there while it is already open (it comes to the front). The app deletes the note and reads nothing from it; it also deletes a leftover one when it starts. Nothing goes online. |
 | **Writes** | The noise file where you save it (Windows suggests your Music folder), and `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (settings, history, favorites, your speakers, your Claude key if you add one, encrypted). |
+| **Start menu entry** | Windows gets one for the app the first time it shows a notice. At each start the app checks that this entry (and a copy pinned to the taskbar) opens the `.exe` you keep, so its icon and the entry still work after an update. Nothing else in the Start menu is touched. |
 | **Changes to Windows** | Only if you turn on *Start with Windows*: one entry in your user's startup list (Task Manager → Startup apps), removed when you turn it off. |
 | **Administrator rights** | Never asked for. |
 

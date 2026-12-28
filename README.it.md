@@ -1,4 +1,4 @@
-<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
+<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
 > Questa pagina è stata tradotta automaticamente e può contenere errori. La pagina in inglese è il riferimento: [README.md](README.md).
 
 # aGoldenNoise
@@ -107,6 +107,7 @@ Il file .exe e l'AppImage vengono eseguiti da qualsiasi cartella in cui li collo
 | **Reads** | Nulla al di fuori delle proprie impostazioni. |
 | **Notes from aGoldenHub** | Mentre l'app è in esecuzione, cerca circa due volte al secondo due piccoli file di nota nella propria cartella `Impostazioni`: `quit.txt`, lasciato da [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) prima di aggiornare, disinstallare o chiudere l'app, o da una seconda copia di questa app quando scegli **Force close** (la copia aperta si chiude quindi nel modo normale), e `raise.txt`, lasciato da aGoldenHub quando fai clic sull'app lì mentre è già aperta (viene portata in primo piano). L'app elimina la nota e non ne legge nulla; elimina anche una nota residua all'avvio. Nulla viene inviato online. |
 | **Writes** | Il file di rumore in cui lo salvi (Windows suggerisce la cartella Musica) e `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (impostazioni, cronologia, preferiti, i tuoi altoparlanti, la tua chiave Claude se ne aggiungi una, cifrata). |
+| **Voce del menu Start** | Windows ne riceve una per l'app la prima volta che mostra un avviso. A ogni avvio l'app controlla che questa voce (e una copia aggiunta alla barra delle applicazioni) apra il file `.exe` che conservi, così l'icona e la voce funzionano anche dopo un aggiornamento. Nient'altro nel menu Start viene toccato. |
 | **Changes to Windows** | Solo se attivi *Start with Windows*: una voce nell'elenco di avvio del tuo utente (Gestione attività → App di avvio), rimossa quando la disattivi. |
 | **Administrator rights** | Mai richieste. |
 

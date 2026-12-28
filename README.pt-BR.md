@@ -1,4 +1,4 @@
-<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
+<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
 > Esta página foi traduzida automaticamente e pode conter erros. A página em inglês é a referência: [README.md](README.md).
 
 # aGoldenNoise
@@ -111,6 +111,7 @@ sua própria pasta (veja [Onde ele guarda as coisas](#where-it-keeps-things)), n
 | **Reads** | Nada fora de suas próprias configurações. |
 | **Notes from aGoldenHub** | Enquanto o app está em execução, ele verifica cerca de duas vezes por segundo dois pequenos arquivos de nota na própria pasta `Configurações`: `quit.txt`, deixado pelo [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) antes de atualizar, desinstalar ou fechar o app, ou por uma segunda cópia deste app quando você escolhe seu **Force close** (a cópia aberta então sai da maneira normal), e `raise.txt`, deixado pelo aGoldenHub quando você clica no app lá enquanto ele já está aberto (ele vem para a frente). O app exclui a nota e não lê nada dela; ele também exclui uma nota restante quando inicia. Nada vai para a internet. |
 | **Writes** | O arquivo de ruído onde você o salva (o Windows sugere sua pasta Música) e `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (configurações, histórico, favoritos, seus alto-falantes, sua chave Claude se você adicionar uma, criptografada). |
+| **Entrada no menu Iniciar** | O Windows recebe uma para o aplicativo na primeira vez que ele mostra um aviso. A cada início, o aplicativo verifica se essa entrada (e uma cópia fixada na barra de tarefas) abre o `.exe` que você guarda, para que o ícone e a entrada continuem funcionando depois de uma atualização. Nada mais no menu Iniciar é alterado. |
 | **Changes to Windows** | Apenas se você ativar *Start with Windows*: uma entrada na lista de inicialização do seu usuário (Gerenciador de Tarefas → Aplicativos de inicialização), removida quando você desativa. |
 | **Administrator rights** | Nunca solicitadas. |
 

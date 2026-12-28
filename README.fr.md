@@ -1,4 +1,4 @@
-<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
+<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
 > Cette page a été traduite automatiquement et peut contenir des erreurs. La page en anglais fait foi : [README.md](README.md).
 
 # aGoldenNoise
@@ -111,6 +111,7 @@ son propre dossier (voir [Où elle conserve les choses](#where-it-keeps-things))
 | **Reads** | Rien en dehors de ses propres réglages. |
 | **Notes from aGoldenHub** | Pendant que l'application est en cours d'exécution, elle recherche environ deux fois par seconde deux petits fichiers de notes dans son propre dossier `Settings` : `quit.txt`, laissé par [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) avant de mettre à jour, de désinstaller ou de fermer l'application, ou par une seconde copie de cette application lorsque vous choisissez sa **Force close** (la copie ouverte quitte alors de manière normale), et `raise.txt`, laissé par aGoldenHub lorsque vous cliquez sur l'application là-bas alors qu'elle est déjà ouverte (elle passe au premier plan). L'application supprime la note et ne lit rien dedans ; elle supprime également un fichier résiduel au démarrage. Rien n'est envoyé en ligne. |
 | **Writes** | Le fichier de bruit où vous l'enregistrez (Windows suggère votre dossier Musique), et `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (réglages, historique, favoris, vos haut-parleurs, votre clé Claude si vous en ajoutez une, chiffrée). |
+| **Entrée du menu Démarrer** | Windows en reçoit une pour l'application la première fois qu'elle affiche un avis. À chaque démarrage, l'application vérifie que cette entrée (et une copie épinglée à la barre des tâches) ouvre le `.exe` que vous gardez, pour que son icône et l'entrée fonctionnent encore après une mise à jour. Rien d'autre dans le menu Démarrer n'est touché. |
 | **Changes to Windows** | Uniquement si vous activez *Start with Windows* : une entrée dans la liste de démarrage de votre utilisateur (Gestionnaire des tâches → Applications de démarrage), supprimée lorsque vous la désactivez. |
 | **Administrator rights** | Jamais demandées. |
 

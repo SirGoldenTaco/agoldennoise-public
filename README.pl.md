@@ -1,4 +1,4 @@
-<!-- source-sha256: 4f8bba29eab4a4edf677d6e6141f7654833850411c44c6d4169551d394845782 -->
+<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
 > Ta strona została przetłumaczona maszynowo i może zawierać błędy. Wersją odniesienia jest strona po angielsku: [README.md](README.md).
 
 # aGoldenNoise
@@ -110,6 +110,7 @@ Pliki .exe i AppImage działają z dowolnego folderu, w którym je umieścisz, i
 | **Reads** | Nic poza własnymi ustawieniami. |
 | **Notes from aGoldenHub** | Podczas działania aplikacji co około pół sekundy sprawdza dwa małe pliki notatek we własnym folderze `Settings`: `quit.txt`, pozostawiony przez [aGoldenHub](https://github.com/SirGoldenTaco/agoldenhub-public) przed aktualizacją, odinstalowaniem lub zamknięciem aplikacji, albo przez drugą kopię tej aplikacji, gdy wybierzesz jej **Force close** (otwarta kopia zamyka się wtedy w normalny sposób), oraz `raise.txt`, pozostawiony przez aGoldenHub, gdy klikniesz aplikację tam, gdy jest już otwarta (przechodzi na pierwszy plan). Aplikacja usuwa notatkę i nie odczytuje z niej niczego; usuwa również pozostałą notatkę przy starcie. Nic nie jest wysyłane do sieci. |
 | **Writes** | Plik z szumem, w którym go zapisujesz (Windows sugeruje folder Muzyka), oraz `C:\Users\<you>\aGolden\aGoldenNoise\Settings` (ustawienia, historia, ulubione, Twoje głośniki, Twój klucz Claude, jeśli go dodasz, zaszyfrowane). |
+| **Wpis w menu Start** | Windows otrzymuje wpis dla aplikacji, gdy po raz pierwszy pokaże ona powiadomienie. Przy każdym uruchomieniu aplikacja sprawdza, czy ten wpis (i kopia przypięta do paska zadań) otwiera zachowany przez Ciebie plik `.exe`, aby ikona i wpis działały także po aktualizacji. Nic innego w menu Start nie jest zmieniane. |
 | **Changes to Windows** | Tylko jeśli włączysz *Start with Windows*: jeden wpis na liście autostartu użytkownika (Menedżer zadań → Aplikacje uruchamiane przy starcie), usuwany po wyłączeniu. |
 | **Administrator rights** | Nigdy nie są wymagane. |
 
