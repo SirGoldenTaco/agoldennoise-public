@@ -305,5 +305,8 @@
  "v{1} · pull down to check for updates": "v{1} · güncelleme kontrol etmek için aşağı çekin",
  "Pull down to check for updates": "Güncelleme kontrol etmek için aşağı çekin",
  "Preview": "Önizleme",
- "Plays this sound from the app, with no file and no key.": "Bu sesi uygulamadan çalar; dosya ve USB bellek gerekmez."
+ "Plays this sound from the app, with no file and no key.": "Bu sesi uygulamadan çalar; dosya ve USB bellek gerekmez.",
+ "Set your speakers to repeat one track.": "Hoparlörlerinizi tek parçayı yineleyecek şekilde ayarlayın.",
+ "Choose your USB key (or a folder on it)": "USB belleğinizi (veya içindeki bir klasörü) seçin",
+ "Save the sound file (pick your USB key to put it straight on it)": "Ses dosyasını kaydet (doğrudan üzerine koymak için USB belleğinizi seçin)"
 }

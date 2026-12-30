@@ -1,5 +1,7 @@
-<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
+<!-- source-sha256: 8b0943316bad643dda2b970feefcc512bb8f321c770c57b36afab0e6e2681878 -->
 > Esta página foi traduzida automaticamente e pode conter erros. A página em inglês é a referência: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenNoise" width="100%"></p>
 
 # aGoldenNoise
 
@@ -58,7 +60,7 @@ Na primeira vez que você abrir o aplicativo (e uma vez após uma atualização)
 - **Backup (opcional, desligado):** cópias das configurações deste app nos lugares que você escolher: uma pasta (pastas do OneDrive, Google Drive e Dropbox também funcionam), uma pen drive, ou WebDAV / Nextcloud (um endereço que você digita). Suas chaves vão para uma cópia apenas quando você a bloqueia com uma senha (AES-256-GCM).
 - **Configurações → Logs:** o app mantém uma lista curta de seus próprios erros apenas neste computador (`Settings\logs\errors.txt`, no máximo 512 KB); nada é enviado. **Exportar meus logs** salva uma cópia com seu nome de usuário, o nome deste computador, sua pasta inicial, e com e-mails e endereços de internet e chaves removidos, e mostra antes de você salvar.
 - **Atualizações:** *Verificar atualizações* (Configurações → Atualizações; Android: puxe para baixo). *Verificar atualizações ao abrir o app* é opcional. *Instalar imediatamente quando eu pressionar Verificar atualizações* (Configurações → Atualizações, desligado) instala uma versão que uma verificação iniciada por você encontra.
-- **Seu visual:** temas Claro, Escuro e AMOLED, tamanho do texto, opções da bandeja e *Iniciar com o Windows* (Linux: *Iniciar quando eu fizer login*), todos desligados. No Linux, o ícone da bandeja precisa de suporte a AppIndicator (no GNOME, uma extensão).
+- **Seu visual:** temas Claro, Escuro e AMOLED, tamanho do texto, movimento, opções da bandeja e *Iniciar com o Windows* (Linux: *Iniciar quando eu fizer login*), todos desligados. No Linux, o ícone da bandeja precisa de suporte a AppIndicator (no GNOME, uma extensão).
 
 **Tudo começa desligado.** Todas as chaves em Configurações estão desligadas na primeira vez que você abre o app, e o app não vai para a internet até você pressionar algo. O tema segue a configuração de claro / escuro do seu dispositivo até você escolher um.
 Os limites do alto-falante (*Manter Randomize e Nudge dentro do que é seguro para os alto-falantes em uso*), *Manter os graves seguros quando nenhum alto-falante é adicionado* e todos os bloqueios por alto-falante também começam desligados.
@@ -232,7 +234,7 @@ como qualquer aplicativo (pressione e segure seu ícone → Desinstalar): suas c
 - Arquivos WAV longos são muito grandes (centenas de MB por hora); MP3 é muito menor.
 - A codificação MP3 usa lamejs (LGPL, veja `web/lamejs-LICENSE.txt`).
 - Um projeto de hobby, fornecido como está, sem garantia.
-- Encontrou um bug? [Abra uma issue](../../issues/new/choose) (mantenha detalhes pessoais fora dela). Um problema de segurança? Veja [SECURITY.md](.github/SECURITY.md).
+- Encontrou um bug? [Abra uma issue](../../issues/new/choose) (mantenha detalhes pessoais fora dela). Um problema de segurança? Veja [SECURITY.md](.github/SECURITY.md). No app: **Configurações → Sugerir uma ideia ou relatar um bug** (abre esta página; o app em si não envia nada).
 
 ## O que mudou
 

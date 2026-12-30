@@ -1,5 +1,7 @@
-<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
+<!-- source-sha256: 8b0943316bad643dda2b970feefcc512bb8f321c770c57b36afab0e6e2681878 -->
 > Questa pagina è stata tradotta automaticamente e può contenere errori. La pagina in inglese è il riferimento: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenNoise" width="100%"></p>
 
 # aGoldenNoise
 
@@ -58,7 +60,7 @@ La prima volta che lo apri (e una volta dopo un aggiornamento), una breve **Conf
 - **Backup (facoltativo, spento):** copie delle impostazioni di questa app nei luoghi che scegli: una cartella (le cartelle di OneDrive, Google Drive e Dropbox funzionano anche), una chiavetta USB, o WebDAV / Nextcloud (un indirizzo che digiti). Le tue chiavi vanno in una copia solo quando la blocchi con una password (AES-256-GCM).
 - **Impostazioni → Log:** l'app mantiene una breve lista dei propri errori solo su questo computer (`Settings\logs\errors.txt`, al massimo 512 KB); nulla viene inviato. **Esporta i miei log** salva una copia con il tuo nome utente, il nome di questo computer, la tua cartella home, l'email e gli indirizzi internet e le chiavi rimossi, e la mostra prima che tu la salvi.
 - **Aggiornamenti:** *Controlla aggiornamenti* (Impostazioni → Aggiornamenti; Android: trascina verso il basso). *Controlla aggiornamenti all'apertura dell'app* è facoltativo. *Installa subito quando premo Controlla aggiornamenti* (Impostazioni → Aggiornamenti, spento) installa una versione che un controllo avviato da te trova.
-- **Il tuo aspetto:** temi Light, Dark e AMOLED, dimensione del testo, opzioni della tray e *Avvia con Windows* (Linux: *Avvia quando mi accedo*), tutti spenti. Su Linux l'icona della tray richiede il supporto AppIndicator (su GNOME, un'estensione).
+- **Il tuo aspetto:** temi Light, Dark e AMOLED, dimensione del testo, movimento, opzioni della tray e *Avvia con Windows* (Linux: *Avvia quando mi accedo*), tutti spenti. Su Linux l'icona della tray richiede il supporto AppIndicator (su GNOME, un'estensione).
 
 **Tutto parte spento.** Ogni interruttore in Impostazioni è disattivato la prima volta che apri l'app, e l'app non va online finché non premi qualcosa. Il tema segue l'impostazione chiaro / scuro del tuo dispositivo finché non ne scegli uno.
 I limiti degli altoparlanti (*Keep Randomize and Nudge inside what's safe for the speakers in use*), *Keep the bass safe when no speakers are added* e ogni blocco per singolo altoparlante partono anch'essi disattivati.
@@ -228,7 +230,7 @@ come qualsiasi altra app (lungo-pressione sulla sua icona → Disinstalla): le s
 - I file WAV lunghi sono molto grandi (centinaia di MB all'ora); MP3 è molto più piccolo.
 - La codifica MP3 utilizza lamejs (LGPL, vedi `web/lamejs-LICENSE.txt`).
 - Un progetto hobbistico, fornito così com'è, senza garanzie.
-- Hai trovato un bug? [Apri un issue](../../issues/new/choose) (non includere dati personali). Un problema di sicurezza? Vedi [SECURITY.md](.github/SECURITY.md).
+- Hai trovato un bug? [Apri un issue](../../issues/new/choose) (non includere dati personali). Un problema di sicurezza? Vedi [SECURITY.md](.github/SECURITY.md). Nell'app: **Impostazioni → Suggerisci un'idea o segnala un bug** (apre questa pagina; l'app non invia nulla).
 
 ## Cosa è cambiato
 

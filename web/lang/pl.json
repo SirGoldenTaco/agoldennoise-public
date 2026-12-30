@@ -305,5 +305,8 @@
  "v{1} · pull down to check for updates": "v{1} · pociągnij w dół, aby sprawdzić aktualizacje",
  "Pull down to check for updates": "Przeciągnij w dół, aby sprawdzić dostępność aktualizacji",
  "Preview": "Podgląd",
- "Plays this sound from the app, with no file and no key.": "Odtwarza ten dźwięk z aplikacji, bez pliku i bez pendrive'a."
+ "Plays this sound from the app, with no file and no key.": "Odtwarza ten dźwięk z aplikacji, bez pliku i bez pendrive'a.",
+ "Set your speakers to repeat one track.": "Ustaw głośniki na powtarzanie jednego utworu.",
+ "Choose your USB key (or a folder on it)": "Wybierz pendrive (lub folder na nim)",
+ "Save the sound file (pick your USB key to put it straight on it)": "Zapisz plik dźwiękowy (wybierz pendrive, aby zapisać go od razu na nim)"
 }

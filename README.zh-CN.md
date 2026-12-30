@@ -1,5 +1,7 @@
-<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
+<!-- source-sha256: 8b0943316bad643dda2b970feefcc512bb8f321c770c57b36afab0e6e2681878 -->
 > 本页面为机器翻译，可能存在错误。以英文页面为准：[README.md](README.md)
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenNoise" width="100%"></p>
 
 # aGoldenNoise
 
@@ -56,7 +58,7 @@
 - **备份（可选，关闭）：** 将此应用程序的设置副本保存到您选择的位置：文件夹（OneDrive、Google Drive 和 Dropbox 文件夹也可用）、USB 驱动器，或 WebDAV / Nextcloud（您输入的地址）。您的密钥仅在您使用密码锁定副本时才会包含在内（AES-256-GCM）。
 - **设置 → 日志：** 应用程序仅在此计算机上保留其自身错误的简短列表（`Settings\logs\errors.txt`，最多 512 KB）；不发送任何内容。**导出我的日志** 保存一份副本，其中包含您的用户名、此计算机的名称、您的主文件夹，并移除电子邮件和互联网地址以及密钥，并在保存前显示它。
 - **更新：** *检查更新*（设置 → 更新；Android：下拉）。*应用程序启动时检查更新* 是可选的。*当我按下检查更新时立即安装*（设置 → 更新，关闭）安装由您发起的检查找到的版本。
-- **您的外观：** 浅色、深色和 AMOLED 主题、文本大小、托盘选项和 *随 Windows 启动*（Linux：*登录时启动*），全部默认关闭。在 Linux 上，托盘图标需要 AppIndicator 支持（在 GNOME 上，需要扩展）。
+- **您的外观：** 浅色、深色和 AMOLED 主题、文本大小、动效、托盘选项和 *随 Windows 启动*（Linux：*登录时启动*），全部默认关闭。在 Linux 上，托盘图标需要 AppIndicator 支持（在 GNOME 上，需要扩展）。
 
 **所有功能默认关闭。** 首次打开时，设置中的每个开关都处于关闭状态，且在你按下任何操作之前，应用不会联网。主题会跟随设备的浅色 / 深色设置，直到你手动选择一个。
 扬声器限制（*将随机化和微调保持在正在使用的扬声器安全范围内*）、*在未添加扬声器时保持低音安全* 以及每个扬声器的锁定功能也均默认关闭。
@@ -220,7 +222,7 @@
 - 长 WAV 文件体积非常大（每小时数百 MB）；MP3 文件则小得多。
 - MP3 编码使用 lamejs（LGPL，参见 `web/lamejs-LICENSE.txt`）。
 - 这是一个业余项目，按原样提供，不提供任何保修。
-- 发现 bug？[提交 issue](../../issues/new/choose)（请勿在其中包含个人详细信息）。存在安全问题？请参见 [SECURITY.md](.github/SECURITY.md)。
+- 发现 bug？[提交 issue](../../issues/new/choose)（请勿在其中包含个人详细信息）。存在安全问题？请参见 [SECURITY.md](.github/SECURITY.md)。在应用中：**设置 → 提出建议或报告错误**（会打开此页面；应用本身不发送任何内容）。
 
 ## 变更内容
 

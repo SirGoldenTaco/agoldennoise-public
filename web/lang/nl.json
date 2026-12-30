@@ -305,5 +305,8 @@
  "v{1} · pull down to check for updates": "v{1} · sleep omlaag om op updates te controleren",
  "Pull down to check for updates": "Sleep omlaag om te controleren op updates",
  "Preview": "Voorbeeld",
- "Plays this sound from the app, with no file and no key.": "Speelt dit geluid vanuit de app, zonder bestand en zonder stick."
+ "Plays this sound from the app, with no file and no key.": "Speelt dit geluid vanuit de app, zonder bestand en zonder stick.",
+ "Set your speakers to repeat one track.": "Zet je luidsprekers op één nummer herhalen.",
+ "Choose your USB key (or a folder on it)": "Kies je USB-stick (of een map erop)",
+ "Save the sound file (pick your USB key to put it straight on it)": "Het geluidsbestand opslaan (kies je USB-stick om het er direct op te zetten)"
 }

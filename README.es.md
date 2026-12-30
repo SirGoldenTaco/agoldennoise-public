@@ -1,5 +1,7 @@
-<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
+<!-- source-sha256: 8b0943316bad643dda2b970feefcc512bb8f321c770c57b36afab0e6e2681878 -->
 > Esta página se tradujo automáticamente y puede contener errores. La página en inglés es la referencia: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenNoise" width="100%"></p>
 
 # aGoldenNoise
 
@@ -58,7 +60,7 @@ La primera vez que lo abras (y una vez después de una actualización), una brev
 - **Copia de seguridad (opcional, apagado):** copias de los ajustes de esta aplicación en los lugares que elijas: una carpeta (las carpetas de OneDrive, Google Drive y Dropbox también funcionan), una memoria USB, o WebDAV / Nextcloud (una dirección que escribas). Tus claves van en una copia solo cuando la bloqueas con una contraseña (AES-256-GCM).
 - **Ajustes → Registros:** la aplicación mantiene una lista breve de sus propios errores solo en esta computadora (`Settings\logs\errors.txt`, como máximo 512 KB); no se envía nada. **Exportar mis registros** guarda una copia con tu nombre de usuario, el nombre de esta computadora, tu carpeta de inicio, correo electrónico y direcciones de internet y claves eliminadas, y la muestra antes de que la guardes.
 - **Actualizaciones:** *Buscar actualizaciones* (Ajustes → Actualizaciones; Android: desliza hacia abajo). *Buscar actualizaciones al abrir la aplicación* es opcional. *Instalar de inmediato cuando presiono Buscar actualizaciones* (Ajustes → Actualizaciones, apagado) instala una versión que una búsqueda que iniciaste encuentra.
-- **Tu apariencia:** temas Claro, Oscuro y AMOLED, tamaño del texto, opciones de la bandeja y *Iniciar con Windows* (Linux: *Iniciar cuando inicio sesión*), todo apagado. En Linux, el icono de la bandeja necesita soporte de AppIndicator (en GNOME, una extensión).
+- **Tu apariencia:** temas Claro, Oscuro y AMOLED, tamaño del texto, movimiento, opciones de la bandeja y *Iniciar con Windows* (Linux: *Iniciar cuando inicio sesión*), todo apagado. En Linux, el icono de la bandeja necesita soporte de AppIndicator (en GNOME, una extensión).
 
 **Todo empieza apagado.** Cada interruptor en Ajustes está desactivado la primera vez que lo abres, y la app no se conecta a internet hasta que presiones algo. El tema sigue la configuración de claro / oscuro de tu dispositivo hasta que elijas uno.
 Los límites del altavoz (*Mantener Randomize y Nudge dentro de lo seguro para los altavoces en uso*), *Mantener los graves seguros cuando no se añaden altavoces* y cada bloqueo por altavoz también empiezan desactivados.
@@ -236,7 +238,7 @@ como cualquier app (mantén pulsada su icono → Desinstalar): sus ajustes y cla
 - Los archivos WAV largos son muy grandes (cientos de MB por hora); el MP3 es mucho más pequeño.
 - La codificación MP3 utiliza lamejs (LGPL, ver `web/lamejs-LICENSE.txt`).
 - Un proyecto de aficionado, proporcionado tal cual, sin garantía.
-- ¿Encontraste un error? [Abre un issue](../../issues/new/choose) (no incluyas detalles personales). ¿Un problema de seguridad? Consulta [SECURITY.md](.github/SECURITY.md).
+- ¿Encontraste un error? [Abre un issue](../../issues/new/choose) (no incluyas detalles personales). ¿Un problema de seguridad? Consulta [SECURITY.md](.github/SECURITY.md). En la app: **Ajustes → Proponer una idea o informar de un error** (abre esta página; la app no envía nada).
 
 ## Qué cambió
 

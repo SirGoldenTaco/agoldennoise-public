@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenNoise" width="100%"></p>
+
 # aGoldenNoise
 
 Makes one long noise file (brown, pink, white and more) that loops with no gap or click, on Windows, Linux and Android. Put it on a USB key and let your speakers play it on repeat.
@@ -57,7 +59,7 @@ The first time you open it (and once after an update), a short **Start setup** g
 - **Backup (optional, off):** copies of this app's settings in the places you pick: a folder (OneDrive, Google Drive and Dropbox folders work too), a USB key, or WebDAV / Nextcloud (an address you type). Your keys go in a copy only when you lock it with a password (AES-256-GCM).
 - **Settings → Logs:** the app keeps a short list of its own errors on this computer only (`Settings\logs\errors.txt`, at most 512 KB); nothing is sent. **Export my logs** saves a copy with your user name, this computer's name, your home folder, email and internet addresses and keys taken out, and shows it before you save it.
 - **Updates:** *Check for updates* (Settings → Updates; Android: pull down). *Check for updates when the app opens* is optional. *Install right away when I press Check for updates* (Settings → Updates, off) installs a version that a check you started finds.
-- **Your look:** Light, Dark and AMOLED themes, text size, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
+- **Your look:** Light, Dark and AMOLED themes, text size, motion, tray options and *Start with Windows* (Linux: *Start when I sign in*), all off. On Linux the tray icon needs AppIndicator support (on GNOME, an extension).
 
 **Everything starts off.** Every switch in Settings is off the first time you open it, and the app doesn't go online until you press something. The theme follows your device's light / dark setting until you pick one.
 The speaker limits (*Keep Randomize and Nudge inside what's safe for the speakers in use*), *Keep the bass safe when no speakers are added* and every per-speaker lock start off too.
@@ -228,7 +230,7 @@ like any app (long-press its icon → Uninstall): its settings and keys go with 
 - Long WAV files are very big (hundreds of MB per hour); MP3 is much smaller.
 - MP3 encoding uses lamejs (LGPL, see `web/lamejs-LICENSE.txt`).
 - A hobby project, provided as is, without warranty.
-- Found a bug? [Open an issue](../../issues/new/choose) (keep personal details out of it). A security problem? See [SECURITY.md](.github/SECURITY.md).
+- Found a bug? [Open an issue](../../issues/new/choose) (keep personal details out of it). A security problem? See [SECURITY.md](.github/SECURITY.md). In the app: **Settings → Suggest or report a bug** (it opens this page; the app itself sends nothing).
 
 ## What changed
 

@@ -305,5 +305,8 @@
  "v{1} · pull down to check for updates": "v{1} · потягніть вниз, щоб перевірити наявність оновлень",
  "Pull down to check for updates": "Потягніть вниз, щоб перевірити наявність оновлень",
  "Preview": "Перегляд",
- "Plays this sound from the app, with no file and no key.": "Відтворює цей звук із застосунку, без файлу й без флешки."
+ "Plays this sound from the app, with no file and no key.": "Відтворює цей звук із застосунку, без файлу й без флешки.",
+ "Set your speakers to repeat one track.": "Увімкніть на колонках повтор однієї доріжки.",
+ "Choose your USB key (or a folder on it)": "Виберіть USB-накопичувач (або папку на ньому)",
+ "Save the sound file (pick your USB key to put it straight on it)": "Зберегти звуковий файл (виберіть USB-накопичувач, щоб записати прямо на нього)"
 }

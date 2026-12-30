@@ -304,5 +304,8 @@
  "v{1} · pull down to check for updates": "v{1} · pull down to check for updates",
  "Pull down to check for updates": "Pull down to check for updates",
  "Preview": "Preview",
- "Plays this sound from the app, with no file and no key.": "Plays this sound from the app, with no file and no key."
+ "Plays this sound from the app, with no file and no key.": "Plays this sound from the app, with no file and no key.",
+ "Set your speakers to repeat one track.": "Set your speakers to repeat one track.",
+ "Choose your USB key (or a folder on it)": "Choose your USB key (or a folder on it)",
+ "Save the sound file (pick your USB key to put it straight on it)": "Save the sound file (pick your USB key to put it straight on it)"
 }

@@ -305,5 +305,8 @@
  "v{1} · pull down to check for updates": "v{1} · trascina verso il basso per verificare gli aggiornamenti",
  "Pull down to check for updates": "Tira verso il basso per verificare gli aggiornamenti",
  "Preview": "Anteprima",
- "Plays this sound from the app, with no file and no key.": "Riproduce questo suono dall'app, senza file e senza chiavetta."
+ "Plays this sound from the app, with no file and no key.": "Riproduce questo suono dall'app, senza file e senza chiavetta.",
+ "Set your speakers to repeat one track.": "Imposta gli altoparlanti per ripetere una traccia.",
+ "Choose your USB key (or a folder on it)": "Scegli la chiavetta USB (o una cartella al suo interno)",
+ "Save the sound file (pick your USB key to put it straight on it)": "Salva il file audio (scegli la chiavetta USB per metterlo direttamente lì)"
 }

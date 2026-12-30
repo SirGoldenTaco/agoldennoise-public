@@ -305,5 +305,8 @@
  "v{1} · pull down to check for updates": "v{1} · 下へ引っ張ってアップデートを確認",
  "Pull down to check for updates": "下にスワイプしてアップデートを確認",
  "Preview": "プレビュー",
- "Plays this sound from the app, with no file and no key.": "この音をアプリから再生します。ファイルもUSBメモリも不要です。"
+ "Plays this sound from the app, with no file and no key.": "この音をアプリから再生します。ファイルもUSBメモリも不要です。",
+ "Set your speakers to repeat one track.": "スピーカーを1曲リピートに設定してください。",
+ "Choose your USB key (or a folder on it)": "USBメモリー（またはその中のフォルダー）を選択",
+ "Save the sound file (pick your USB key to put it straight on it)": "音声ファイルを保存（USBメモリーを選ぶと直接保存されます）"
 }

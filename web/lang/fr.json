@@ -305,5 +305,8 @@
  "v{1} · pull down to check for updates": "v{1} · tirez vers le bas pour rechercher des mises à jour",
  "Pull down to check for updates": "Tirez vers le bas pour rechercher des mises à jour",
  "Preview": "Aperçu",
- "Plays this sound from the app, with no file and no key.": "Joue ce son depuis l'application, sans fichier ni clé."
+ "Plays this sound from the app, with no file and no key.": "Joue ce son depuis l'application, sans fichier ni clé.",
+ "Set your speakers to repeat one track.": "Réglez vos enceintes sur la répétition d'une piste.",
+ "Choose your USB key (or a folder on it)": "Choisissez votre clé USB (ou un dossier dessus)",
+ "Save the sound file (pick your USB key to put it straight on it)": "Enregistrer le fichier son (choisissez votre clé USB pour l'y mettre directement)"
 }

@@ -28,7 +28,7 @@ const EXE_NAME = process.platform === "linux" ? "aGoldenNoise.AppImage" : "aGold
 let exeAssetUrl = null;
 
 function createWindow() {
-  const win = new BrowserWindow({
+  const win = new BrowserWindow({ ...require("./frame").opts(),
     width: 480,
     height: 860,
     minWidth: 340, minHeight: 420,

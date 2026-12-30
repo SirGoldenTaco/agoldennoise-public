@@ -1,5 +1,7 @@
-<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
+<!-- source-sha256: 8b0943316bad643dda2b970feefcc512bb8f321c770c57b36afab0e6e2681878 -->
 > Bu sayfa makine çevirisidir ve hatalar içerebilir. Esas alınan sayfa İngilizce olandır: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenNoise" width="100%"></p>
 
 # aGoldenNoise
 
@@ -58,7 +60,7 @@ Uygulama, cihazınızın diline sahipse o dilde, yoksa İngilizce olarak açıl�
 - **Yedekleme (isteğe bağlı, kapalı):** bu uygulamanın ayarlarının kopyaları, seçtiğiniz yerlerde: bir klasör (OneDrive, Google Drive ve Dropbox klasörleri de çalışır), bir USB anahtarı veya WebDAV / Nextcloud (girdiğiniz bir adres). Anahtarlarınız, bir şifreyle kilitlediğinizde yalnızca bir kopyada saklanır (AES-256-GCM).
 - **Ayarlar → Kayıtlar:** uygulama, kendi hatalarının kısa bir listesini yalnızca bu bilgisayarda tutar (`Settings\logs\errors.txt`, en fazla 512 KB); hiçbir şey gönderilmez. **Kayıtlarımı dışa aktar**, kullanıcı adınızla, bu bilgisayarın adıyla, ana dizininizle, e-posta ve internet adreslerinizle ve anahtarlarınız çıkarılmış bir kopyayı kaydeder ve kaydetmeden önce gösterir.
 - **Güncellemeler:** *Güncellemeleri kontrol et* (Ayarlar → Güncellemeler; Android: aşağı çekin). *Uygulama açıldığında güncellemeleri kontrol et* isteğe bağlıdır. *Güncellemeleri kontrol et'e bastığımda hemen yükle* (Ayarlar → Güncellemeler, kapalı), sizin başlattığınız bir kontrolün bulduğu bir sürümü yükler.
-- **Görünümünüz:** Açık, Koyu ve AMOLED temaları, metin boyutu, tepsi seçenekleri ve *Windows ile başlat* (Linux: *Giriş yaptığımda başlat*), tümü kapalı. Linux'ta tepsi simgesi AppIndicator desteğine ihtiyaç duyar (GNOME'da bir eklenti).
+- **Görünümünüz:** Açık, Koyu ve AMOLED temaları, metin boyutu, hareket, tepsi seçenekleri ve *Windows ile başlat* (Linux: *Giriş yaptığımda başlat*), tümü kapalı. Linux'ta tepsi simgesi AppIndicator desteğine ihtiyaç duyar (GNOME'da bir eklenti).
 
 **Her şey kapalı başlar.** Ayarlar'daki her anahtar, uygulamayı ilk açtığınızda kapalıdır ve bir şeye basmadığınız sürece uygulama çevrimiçi olmaz. Tema, bir seçim yapana kadar cihazınızın açık / koyu ayarını takip eder.
 Hoparlör sınırları (*Kullanılan hoparlörler için güvenli olan sınırlar içinde Randomize ve Nudge'u tut*), *Hoparlör eklenmediğinde bası güvenli tut* ve hoparlör başına her kilit de kapalı başlar.
@@ -217,7 +219,7 @@ Her soru ve mesaj, kendi görünümüne sahip olan uygulamanın kendi açılır 
 - Uzun WAV dosyaları çok büyüktür (saat başına yüzlerce MB); MP3 çok daha küçüktür.
 - MP3 kodlaması lamejs kullanır (LGPL, bkz. `web/lamejs-LICENSE.txt`).
 - Bir hobi projesidir, olduğu gibi sunulur, garanti verilmemektedir.
-- Bir hata mı buldunuz? [Bir sorun açın](../../issues/new/choose) (kişisel bilgileri içerisine dahil etmeyin). Bir güvenlik sorunu mu var? [SECURITY.md](.github/SECURITY.md) dosyasına bakın.
+- Bir hata mı buldunuz? [Bir sorun açın](../../issues/new/choose) (kişisel bilgileri içerisine dahil etmeyin). Bir güvenlik sorunu mu var? [SECURITY.md](.github/SECURITY.md) dosyasına bakın. Uygulamada: **Ayarlar → Fikir öner veya hata bildir** (bu sayfayı açar; uygulamanın kendisi hiçbir şey göndermez).
 
 ## Ne değişti
 

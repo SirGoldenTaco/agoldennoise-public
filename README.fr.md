@@ -1,5 +1,7 @@
-<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
+<!-- source-sha256: 8b0943316bad643dda2b970feefcc512bb8f321c770c57b36afab0e6e2681878 -->
 > Cette page a été traduite automatiquement et peut contenir des erreurs. La page en anglais fait foi : [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenNoise" width="100%"></p>
 
 # aGoldenNoise
 
@@ -58,7 +60,7 @@ La première fois que vous l'ouvrez (et une fois après une mise à jour), une c
 - **Sauvegarde (facultatif, désactivé) :** des copies des réglages de cette application dans les emplacements que vous choisissez : un dossier (les dossiers OneDrive, Google Drive et Dropbox fonctionnent aussi), une clé USB, ou WebDAV / Nextcloud (une adresse que vous saisissez). Vos clés vont dans une copie uniquement lorsque vous la verrouillez avec un mot de passe (AES-256-GCM).
 - **Paramètres → Journaux :** l'application conserve une courte liste de ses propres erreurs uniquement sur cet ordinateur (`Settings\logs\errors.txt`, au maximum 512 Ko) ; rien n'est envoyé. **Exporter mes journaux** enregistre une copie avec votre nom d'utilisateur, le nom de cet ordinateur, votre dossier personnel, vos adresses e-mail et internet et vos clés retirées, et l'affiche avant que vous ne l'enregistriiez.
 - **Mises à jour :** *Vérifier les mises à jour* (Paramètres → Mises à jour ; Android : tirer vers le bas). *Vérifier les mises à jour au démarrage de l'application* est facultatif. *Installer immédiatement quand j'appuie sur Vérifier les mises à jour* (Paramètres → Mises à jour, désactivé) installe une version qu'une vérification que vous avez lancée trouve.
-- **Votre apparence :** thèmes Clair, Sombre et AMOLED, taille du texte, options de la zone de notification et *Démarrer avec Windows* (Linux : *Démarrer quand je me connecte*), tous désactivés. Sur Linux, l'icône de la zone de notification nécessite le support AppIndicator (sur GNOME, une extension).
+- **Votre apparence :** thèmes Clair, Sombre et AMOLED, taille du texte, animations, options de la zone de notification et *Démarrer avec Windows* (Linux : *Démarrer quand je me connecte*), tous désactivés. Sur Linux, l'icône de la zone de notification nécessite le support AppIndicator (sur GNOME, une extension).
 
 **Tout est désactivé au départ.** Chaque interrupteur dans Paramètres est désactivé la première fois que vous ouvrez l'application, et l'application ne passe pas en ligne tant que vous n'avez pas appuyé sur quelque chose. Le thème suit le réglage clair / sombre de votre appareil jusqu'à ce que vous en choisissiez un.
 Les limites du haut-parleur (*Garder Randomize et Nudge dans les limites sûres pour les haut-parleurs utilisés*), *Garder les basses sûres lorsqu'aucun haut-parleur n'est ajouté* et chaque verrouillage par haut-parleur sont également désactivés au départ.
@@ -232,7 +234,7 @@ comme n'importe quelle application (appui long sur son icône → Désinstaller)
 - Les fichiers WAV longs sont très volumineux (des centaines de Mo par heure) ; le MP3 est beaucoup plus petit.
 - L'encodage MP3 utilise lamejs (LGPL, voir `web/lamejs-LICENSE.txt`).
 - Un projet de loisir, fourni en l'état, sans garantie.
-- Vous avez trouvé un bug ? [Ouvrir un ticket](../../issues/new/choose) (ne pas y inclure de détails personnels). Un problème de sécurité ? Voir [SECURITY.md](.github/SECURITY.md).
+- Vous avez trouvé un bug ? [Ouvrir un ticket](../../issues/new/choose) (ne pas y inclure de détails personnels). Un problème de sécurité ? Voir [SECURITY.md](.github/SECURITY.md). Dans l'app : **Paramètres → Proposer une idée ou signaler un bug** (ouvre cette page ; l'app elle-même n'envoie rien).
 
 ## Ce qui a changé
 

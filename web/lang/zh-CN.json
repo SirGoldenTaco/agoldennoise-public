@@ -305,5 +305,8 @@
  "v{1} · pull down to check for updates": "v{1} · 下拉以检查更新",
  "Pull down to check for updates": "下拉以检查更新",
  "Preview": "预览",
- "Plays this sound from the app, with no file and no key.": "直接在应用中播放此声音，无需文件和U盘。"
+ "Plays this sound from the app, with no file and no key.": "直接在应用中播放此声音，无需文件和U盘。",
+ "Set your speakers to repeat one track.": "请将音箱设为单曲循环。",
+ "Choose your USB key (or a folder on it)": "选择您的 U 盘（或其中的文件夹）",
+ "Save the sound file (pick your USB key to put it straight on it)": "保存声音文件（选择您的 U 盘即可直接存入）"
 }

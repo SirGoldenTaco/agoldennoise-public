@@ -1,5 +1,7 @@
-<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
+<!-- source-sha256: 8b0943316bad643dda2b970feefcc512bb8f321c770c57b36afab0e6e2681878 -->
 > Deze pagina is automatisch vertaald en kan fouten bevatten. De Engelse pagina is de referentie: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenNoise" width="100%"></p>
 
 # aGoldenNoise
 
@@ -58,7 +60,7 @@ De eerste keer dat je het opent (en een keer na een update), loopt een korte **S
 - **Back-up (optioneel, Uit):** kopieën van de instellingen van deze app op de locaties die je kiest: een map (mappen van OneDrive, Google Drive en Dropbox werken ook), een USB-stick, of WebDAV / Nextcloud (een adres dat je intypt). Je sleutels komen in een kopie alleen als je deze vergrendelt met een wachtwoord (AES-256-GCM).
 - **Instellingen → Logs:** de app bewaart een korte lijst met zijn eigen fouten alleen op deze computer (`Settings\logs\errors.txt`, maximaal 512 KB); er wordt niets verzonden. **Exporteer mijn logs** bewaart een kopie met je gebruikersnaam, de naam van deze computer, je thuismap, e-mail en internetadressen en sleutels eruit gehaald, en toont deze voordat je het opslaat.
 - **Updates:** *Controleer op updates* (Instellingen → Updates; Android: omlaag vegen). *Controleer op updates bij het openen van de app* is optioneel. *Installeer direct als ik op Controleer op updates druk* (Instellingen → Updates, Uit) installeert een versie die een controle die je hebt gestart vindt.
-- **Je uiterlijk:** Lichte, Donkere en AMOLED-thema's, tekstgrootte, systeemvakopties en *Start met Windows* (Linux: *Start wanneer ik inlog*), allemaal uit. Op Linux heeft het icoon in het systeemvak AppIndicator-ondersteuning nodig (op GNOME, een extensie).
+- **Je uiterlijk:** Lichte, Donkere en AMOLED-thema's, tekstgrootte, beweging, systeemvakopties en *Start met Windows* (Linux: *Start wanneer ik inlog*), allemaal uit. Op Linux heeft het icoon in het systeemvak AppIndicator-ondersteuning nodig (op GNOME, een extensie).
 
 **Alles staat standaard uit.** Elke schakelaar in Instellingen staat de eerste keer dat je de app opent uit, en de app gaat niet online totdat je iets aanraakt. Het thema volgt de lichte / donkere instelling van je apparaat totdat je er een kiest.
 De luidsprekerbeperkingen (*Houd Randomize en Nudge binnen wat veilig is voor de gebruikte luidsprekers*), *Houd de bas veilig als er geen luidsprekers zijn toegevoegd* en elke vergrendeling per luidspreker staan ook standaard uit.
@@ -227,7 +229,7 @@ zoals elke andere app (lang op het pictogram drukken → Uninstall): de instelli
 - Lange WAV-bestanden zijn zeer groot (honderden MB per uur); MP3 is veel kleiner.
 - MP3-codering gebruikt lamejs (LGPL, zie `web/lamejs-LICENSE.txt`).
 - Een hobbyproject, verstrekt zoals het is, zonder garantie.
-- Een bug gevonden? [Open een issue](../../issues/new/choose) (houd persoonlijke gegevens eruit). Een beveiligingsprobleem? Zie [SECURITY.md](.github/SECURITY.md).
+- Een bug gevonden? [Open een issue](../../issues/new/choose) (houd persoonlijke gegevens eruit). Een beveiligingsprobleem? Zie [SECURITY.md](.github/SECURITY.md). In de app: **Instellingen → Idee voorstellen of bug melden** (opent deze pagina; de app zelf verstuurt niets).
 
 ## Wat is er veranderd
 

@@ -1,5 +1,7 @@
-<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
+<!-- source-sha256: 8b0943316bad643dda2b970feefcc512bb8f321c770c57b36afab0e6e2681878 -->
 > Diese Seite wurde maschinell übersetzt und kann Fehler enthalten. Maßgeblich ist die englische Seite: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenNoise" width="100%"></p>
 
 # aGoldenNoise
 
@@ -58,7 +60,7 @@ Beim ersten Öffnen (und einmal nach einem Update) führt ein kurzes **Start set
 - **Sicherung (optional, aus):** Kopien der Einstellungen dieser App an den Orten, die Sie wählen: ein Ordner (Ordner von OneDrive, Google Drive und Dropbox funktionieren auch), ein USB-Stick oder WebDAV / Nextcloud (eine Adresse, die Sie eingeben). Ihre Schlüssel gehen nur in eine Kopie, wenn Sie sie mit einem Passwort sperren (AES-256-GCM).
 - **Einstellungen → Protokolle:** Die App führt eine kurze Liste ihrer eigenen Fehler nur auf diesem Computer (`Settings\logs\errors.txt`, maximal 512 KB); nichts wird gesendet. **Meine Protokolle exportieren** speichert eine Kopie mit Ihrem Benutzernamen, dem Namen dieses Computers, Ihrem Home-Ordner, E-Mail- und Internetadressen sowie Schlüsseln entfernt, und zeigt sie an, bevor Sie sie speichern.
 - **Updates:** *Nach Updates suchen* (Einstellungen → Updates; Android: nach unten ziehen). *Beim Öffnen nach Updates suchen* ist optional. *Sofort installieren, wenn ich auf Nach Updates suchen drücke* (Einstellungen → Updates, aus) installiert eine Version, die eine von Ihnen gestartete Prüfung findet.
-- **Ihr Look:** Light-, Dark- und AMOLED-Themen, Textgröße, Tray-Optionen und *Mit Windows starten* (Linux: *Beim Anmelden starten*), alles aus. Unter Linux benötigt das Tray-Symbol AppIndicator-Unterstützung (unter GNOME eine Erweiterung).
+- **Ihr Look:** Light-, Dark- und AMOLED-Themen, Textgröße, Bewegung, Tray-Optionen und *Mit Windows starten* (Linux: *Beim Anmelden starten*), alles aus. Unter Linux benötigt das Tray-Symbol AppIndicator-Unterstützung (unter GNOME eine Erweiterung).
 
 **Alles startet ausgeschaltet.** Jeder Schalter in Einstellungen ist beim ersten Öffnen deaktiviert, und die App geht nicht online, bis Sie etwas antippen. Das Thema folgt der Hell-/Dunkel-Einstellung Ihres Geräts, bis Sie eines auswählen.
 Die Lautsprecherbegrenzungen (*Keep Randomize and Nudge inside what's safe for the speakers in use*), *Keep the bass safe when no speakers are added* und jede einzelne Lautsprecher-Sperre sind ebenfalls standardmäßig deaktiviert.
@@ -229,7 +231,7 @@ wie jede andere (Icon lange drücken → Deinstallieren): Ihre Einstellungen und
 - Lange WAV-Dateien sind sehr groß (hunderte von MB pro Stunde); MP3 ist viel kleiner.
 - Die MP3-Kodierung verwendet lamejs (LGPL, siehe `web/lamejs-LICENSE.txt`).
 - Ein Hobbyprojekt, das ohne Gewähr bereitgestellt wird.
-- Einen Fehler gefunden? [Erstelle ein Issue](../../issues/new/choose) (persönliche Daten bitte weglassen). Ein Sicherheitsproblem? Siehe [SECURITY.md](.github/SECURITY.md).
+- Einen Fehler gefunden? [Erstelle ein Issue](../../issues/new/choose) (persönliche Daten bitte weglassen). Ein Sicherheitsproblem? Siehe [SECURITY.md](.github/SECURITY.md). In der App: **Einstellungen → Idee vorschlagen oder Fehler melden** (öffnet diese Seite; die App selbst sendet nichts).
 
 ## Was sich geändert hat
 

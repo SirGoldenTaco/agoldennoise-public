@@ -305,5 +305,8 @@
  "v{1} · pull down to check for updates": "v{1} · puxe para baixo para verificar atualizações",
  "Pull down to check for updates": "Puxe para baixo para verificar atualizações",
  "Preview": "Pré-visualização",
- "Plays this sound from the app, with no file and no key.": "Toca este som pelo app, sem arquivo e sem pendrive."
+ "Plays this sound from the app, with no file and no key.": "Toca este som pelo app, sem arquivo e sem pendrive.",
+ "Set your speakers to repeat one track.": "Configure suas caixas de som para repetir uma faixa.",
+ "Choose your USB key (or a folder on it)": "Escolha seu pen drive (ou uma pasta nele)",
+ "Save the sound file (pick your USB key to put it straight on it)": "Salvar o arquivo de som (escolha seu pen drive para colocá-lo direto nele)"
 }

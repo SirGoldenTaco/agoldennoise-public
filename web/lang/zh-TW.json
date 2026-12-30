@@ -305,5 +305,8 @@
  "v{1} · pull down to check for updates": "v{1} · 向下拉以檢查更新",
  "Pull down to check for updates": "下拉以檢查更新",
  "Preview": "預覽",
- "Plays this sound from the app, with no file and no key.": "直接在應用程式中播放此聲音，無需檔案和隨身碟。"
+ "Plays this sound from the app, with no file and no key.": "直接在應用程式中播放此聲音，無需檔案和隨身碟。",
+ "Set your speakers to repeat one track.": "請將喇叭設為單曲重複。",
+ "Choose your USB key (or a folder on it)": "選擇您的隨身碟（或其中的資料夾）",
+ "Save the sound file (pick your USB key to put it straight on it)": "儲存聲音檔（選擇您的隨身碟即可直接存入）"
 }

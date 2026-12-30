@@ -1,5 +1,7 @@
-<!-- source-sha256: 623aa7213b3860b4792b12a1f0fb91079ea122d78b9d514c383d40dd4d619129 -->
+<!-- source-sha256: 8b0943316bad643dda2b970feefcc512bb8f321c770c57b36afab0e6e2681878 -->
 > Ta strona została przetłumaczona maszynowo i może zawierać błędy. Wersją odniesienia jest strona po angielsku: [README.md](README.md).
+
+<p align="center"><img src="docs/screenshots/banner.png" alt="aGoldenNoise" width="100%"></p>
 
 # aGoldenNoise
 
@@ -58,7 +60,7 @@ Pierwszy raz, gdy otworzysz aplikację (oraz raz po aktualizacji), krótkie **Ko
 - **Kopia zapasowa (opcjonalnie, wyłączone):** kopie ustawień tej aplikacji w miejscach, które wybierzesz: folder (działają też foldery OneDrive, Google Drive i Dropbox), pendrive lub WebDAV / Nextcloud (adres, który wpiszesz). Twoje klucze trafiają do kopii tylko wtedy, gdy ją zabezpieczysz hasłem (AES-256-GCM).
 - **Ustawienia → Logi:** aplikacja przechowuje krótką listę własnych błędów tylko na tym komputerze (`Settings\logs\errors.txt`, maksymalnie 512 KB); nic nie jest wysyłane. **Eksportuj moje logi** zapisuje kopię z Twoim nazwiskiem użytkownika, nazwą tego komputera, folderem domowym, adresem e-mail i adresami internetowymi oraz kluczami usuniętymi, i pokazuje ją przed zapisaniem.
 - **Aktualizacje:** *Sprawdzaj dostępność aktualizacji* (Ustawienia → Aktualizacje; Android: pociągnij w dół). *Sprawdzaj dostępność aktualizacji przy uruchomieniu aplikacji* jest opcjonalne. *Instaluj od razu, gdy naciśniesz Sprawdź dostępność aktualizacji* (Ustawienia → Aktualizacje, wyłączone) instaluje wersję, którą znajdzie rozpoczęta przez Ciebie kontrola.
-- **Twój wygląd:** motywy Jasny, Ciemny i AMOLED, rozmiar tekstu, opcje zasobnika i *Uruchamiaj z Windows* (Linux: *Uruchamiaj, gdy się zaloguję*), wszystko wyłączone. Na Linux ikona zasobnika wymaga wsparcia AppIndicator (w GNOME rozszerzenie).
+- **Twój wygląd:** motywy Jasny, Ciemny i AMOLED, rozmiar tekstu, ruch, opcje zasobnika i *Uruchamiaj z Windows* (Linux: *Uruchamiaj, gdy się zaloguję*), wszystko wyłączone. Na Linux ikona zasobnika wymaga wsparcia AppIndicator (w GNOME rozszerzenie).
 
 **Wszystko zaczyna się w stanie wyłączonym.** Każdy przełącznik w Ustawieniach jest wyłączony przy pierwszym otwarciu aplikacji, a aplikacja nie łączy się z internetem, dopóki nie naciśniesz czegoś. Motyw podąża za ustawieniem jasnego / ciemnego trybu Twojego urządzenia, dopóki nie wybierzesz jednego.
 Ograniczenia głośników (*Keep Randomize and Nudge inside what's safe for the speakers in use*), *Keep the bass safe when no speakers are added* oraz wszystkie blokady dla poszczególnych głośników również zaczynają się w stanie wyłączonym.
@@ -231,7 +233,7 @@ jak każdą inną aplikację (przytrzymaj jej ikonę → Uninstall): jej ustawie
 - Długie pliki WAV są bardzo duże (setki MB na godzinę); MP3 jest znacznie mniejsze.
 - Kodowanie MP3 używa lamejs (LGPL, patrz `web/lamejs-LICENSE.txt`).
 - Projekt hobbystyczny, dostarczany „jaki jest”, bez gwarancji.
-- Znalazłeś błąd? [Otwórz zgłoszenie](../../issues/new/choose) (nie umieszczaj w nim danych osobowych). Problem bezpieczeństwa? Zobacz [SECURITY.md](.github/SECURITY.md).
+- Znalazłeś błąd? [Otwórz zgłoszenie](../../issues/new/choose) (nie umieszczaj w nim danych osobowych). Problem bezpieczeństwa? Zobacz [SECURITY.md](.github/SECURITY.md). W aplikacji: **Ustawienia → Zaproponuj pomysł lub zgłoś błąd** (otwiera tę stronę; sama aplikacja niczego nie wysyła).
 
 ## Co się zmieniło
 
